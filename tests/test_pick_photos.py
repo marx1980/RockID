@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from services.app.pick_photos import name_of, pick, rank, skipped
+from services.app.pick_photos import chosen, name_of, pick, rank
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,10 +27,12 @@ def test_the_photo_most_like_the_others_ranks_first():
     assert order[0] == str(angles[int(np.argmax(s.sum(1)))])
 
 
-def test_skipped_and_unreachable_photos_give_way_to_the_next(tmp_path):
+def test_a_chosen_photo_goes_first_and_an_unreachable_one_gives_way(tmp_path):
     rows = {i: {"asset_id": i, "author": "Europeana: A", "license": "CC0", "source_url": "s", "media_url": i} for i in "abc"}
     (tmp_path / "old.jpg").write_bytes(b"x")
-    got = pick({"min.a": ["a", "b", "c"]}, rows, {"a"}, tmp_path, lambda u: jpeg() if u == "c" else None)
+    ranked = {"min.a": ["a", "b", "c"]}
+    assert pick(ranked, rows, {"min.a": "b"}, tmp_path / "one", lambda u: jpeg())["min.a"]["id"] == "b"
+    got = pick(ranked, rows, {"min.a": "gone"}, tmp_path, lambda u: jpeg() if u == "c" else None)
     assert got["min.a"] == {"file": name_of("min.a", "c"), "id": "c", "by": "A", "license": "CC0", "url": "s"}
     assert [p.name for p in tmp_path.glob("*.jpg")] == [got["min.a"]["file"]]
     assert max(Image.open(tmp_path / got["min.a"]["file"]).size) == 720
@@ -42,9 +44,10 @@ def test_every_type_the_app_can_name_has_its_typical_photo_with_credit():
     vecs = np.fromfile(ROOT / "app/model/reference.f32", dtype="<f4").reshape(len(meta["items"]), meta["dim"])
     with (ROOT / "data_manifests/reference/reference.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["asset_id"]: r for r in csv.DictReader(fh)}
-    ranked, skip = rank(vecs, meta["items"]), skipped()
+    ranked, choices = rank(vecs, meta["items"]), chosen()
+    assert all(rows[a]["taxon_id"] == t for t, a in choices.items())
     assert set(photos) == set(ranked)
     assert {p.name for p in (ROOT / "app/photos").glob("*.jpg")} == {p["file"] for p in photos.values()}
     for taxon, p in photos.items():
-        assert p["id"] == next(i for i in ranked[taxon] if i in rows and i not in skip), taxon
+        assert p["id"] == choices.get(taxon, next(i for i in ranked[taxon] if i in rows)), taxon
         assert p["license"] == rows[p["id"]]["license"] and p["by"] and p["url"].startswith("http")

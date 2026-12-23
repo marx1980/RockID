@@ -3,8 +3,8 @@
   python -m services.app.pick_photos app/model/reference data_manifests/reference/reference.csv app/photos
 
 Typical = the highest average similarity to all other natural-form photos of the same type, on the
-vectors the identifier itself uses. Photos listed in packages/taxonomy/photo_skips.csv (checked by eye:
-labels, several stones, wrong look) are passed over. Writes one JPEG per type and index.json with the
+vectors the identifier itself uses. packages/taxonomy/photo_choices.csv overrides this with a photo
+chosen by eye, for types where the typical one misleads. Writes one JPEG per type and index.json with the
 credit each licence asks for. Photos that are already there are not fetched again.
 """
 import csv
@@ -36,9 +36,9 @@ def rank(vectors: np.ndarray, items: list[dict]) -> dict[str, list[str]]:
     return out
 
 
-def skipped() -> set[str]:
-    with (TAXONOMY_DIR / "photo_skips.csv").open(newline="", encoding="utf-8") as fh:
-        return {r["asset_id"] for r in csv.DictReader(fh)}
+def chosen() -> dict[str, str]:
+    with (TAXONOMY_DIR / "photo_choices.csv").open(newline="", encoding="utf-8") as fh:
+        return {r["taxon_id"]: r["asset_id"] for r in csv.DictReader(fh)}
 
 
 def name_of(taxon: str, asset_id: str) -> str:
@@ -57,12 +57,12 @@ def shrink(raw: bytes) -> bytes:
     return out.getvalue()
 
 
-def pick(ranked: dict[str, list[str]], rows: dict[str, dict], skip: set[str], out: Path, fetch) -> dict[str, dict]:
+def pick(ranked: dict[str, list[str]], rows: dict[str, dict], choices: dict[str, str], out: Path, fetch) -> dict[str, dict]:
     """fetch(url) returns the image bytes, or None. A photo that cannot be fetched gives way to the next one."""
     out.mkdir(parents=True, exist_ok=True)
     index = {}
     for taxon, ids in ranked.items():
-        for asset in [i for i in ids if i in rows and i not in skip][:TRIES]:
+        for asset in [i for i in [choices.get(taxon), *ids] if i in rows][:TRIES]:
             file = out / name_of(taxon, asset)
             if not file.exists():
                 try:
@@ -98,5 +98,5 @@ if __name__ == "__main__":
         def get(url: str) -> bytes | None:
             r = get_with_backoff(client, url)
             return r.content if r is not None and r.status_code == 200 else None
-        picked = pick(rank(vecs, meta["items"]), by_id, skipped(), target, get)
+        picked = pick(rank(vecs, meta["items"]), by_id, chosen(), target, get)
     print(f"{len(picked)} photos")
