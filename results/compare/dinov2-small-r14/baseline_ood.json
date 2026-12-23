@@ -1,0 +1,33 @@
+{
+ "cases": 56,
+ "ood_cases": 56,
+ "top1": 0.0,
+ "top3": 0.0,
+ "ranked_top1": 0.0,
+ "ranked_top3": 0.0,
+ "category_accuracy": 0.0,
+ "macro_f1": 0.0,
+ "per_class_recall": {},
+ "coverage": 0.0,
+ "selective_accuracy": 0.0,
+ "confident_error_rate": 1.0,
+ "unknown_false_accept_rate": 0.42857142857142855,
+ "ece": 0.822375,
+ "not_embedded": 0,
+ "status_counts": {
+  "identified": 24,
+  "uncertain": 16,
+  "unknown": 16
+ },
+ "form_counts": {
+  "natural": 52,
+  "tumbled": 1,
+  "polished": 3
+ },
+ "decision": {
+  "ood_similarity": 0.6591259628534317,
+  "accept_probability": 0.4,
+  "min_margin": 0.3,
+  "min_specimens": 1
+ }
+}

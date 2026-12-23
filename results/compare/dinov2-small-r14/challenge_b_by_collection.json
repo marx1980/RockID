@@ -1,0 +1,17 @@
+{
+ "collection in reference set": {
+  "cases": 99,
+  "top1": 0.303,
+  "top3": 0.455
+ },
+ "Wikimedia Commons": {
+  "cases": 135,
+  "top1": 0.356,
+  "top3": 0.504
+ },
+ "new collection": {
+  "cases": 36,
+  "top1": 0.5,
+  "top3": 0.639
+ }
+}

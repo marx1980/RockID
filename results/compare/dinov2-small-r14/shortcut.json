@@ -1,0 +1,59 @@
+{
+ "model": "onnx-community/dinov2-small",
+ "mask": 0,
+ "photos": 6501,
+ "specimen_out_top1": 0.257,
+ "collection_out_top1": 0.168,
+ "random_out_top1": 0.258,
+ "nn_same_collection": 0.299,
+ "nn_same_collection_chance": 0.037,
+ "by_collection": {
+  "Wikimedia Commons (any photographer)": {
+   "photos": 5468,
+   "specimen_out_top1": 0.229,
+   "collection_out_top1": 0.162,
+   "nn_same_collection": 0.261
+  },
+  "Smithsonian NMNH Mineral Sciences": {
+   "photos": 534,
+   "specimen_out_top1": 0.287,
+   "collection_out_top1": 0.127,
+   "nn_same_collection": 0.466
+  },
+  "Europeana: Department of Geology, TalTech": {
+   "photos": 215,
+   "specimen_out_top1": 0.512,
+   "collection_out_top1": 0.242,
+   "nn_same_collection": 0.484
+  },
+  "Europeana: University of Tartu, Natural History Museum": {
+   "photos": 143,
+   "specimen_out_top1": 0.594,
+   "collection_out_top1": 0.294,
+   "nn_same_collection": 0.636
+  },
+  "Europeana: The Estonian Museum of Natural History": {
+   "photos": 92,
+   "specimen_out_top1": 0.489,
+   "collection_out_top1": 0.391,
+   "nn_same_collection": 0.37
+  },
+  "Natural History Museum, London": {
+   "photos": 49,
+   "specimen_out_top1": 0.633,
+   "collection_out_top1": 0.163,
+   "nn_same_collection": 0.735
+  }
+ },
+ "taxa_left_out": [
+  "rock.aplite",
+  "rock.flint",
+  "rock.fulgurite",
+  "rock.gypsum-rock",
+  "rock.jade-rock",
+  "rock.meteorite-iron",
+  "rock.novaculite",
+  "rock.pseudotachylite",
+  "rock.tephrite"
+ ]
+}
