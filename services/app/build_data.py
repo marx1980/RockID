@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from packages.taxonomy.loader import TAXONOMY_DIR, load_taxonomy
+from packages.taxonomy.loader import TAXONOMY_DIR, extra_rows, extra_taxa, load_taxonomy
 
 
 def build() -> dict:
@@ -17,12 +17,15 @@ def build() -> dict:
             answers = [a.split("=", 1) for a in r["answers"].split("|")]
             groups[r["confusion_group"]] = {"q": r["test"], "a": [{"label": l, "taxon": t} for l, t in answers]}
     taxa = {}
-    for tid, t in tax.items():
-        p = props[tid]
+    # The added taxa are listed too: a model built from the current reference set can name them.
+    # `core` marks the mvp21 types, which are the ones offered in the label list.
+    for tid, t in {**tax, **extra_taxa()}.items():
+        p = props[tid] if tid in tax else extra_rows()[tid]
         taxa[tid] = {
             "name": t.canonical_name, "category": t.category.title(), "group": t.confusion_group,
             "makeup": p["formula_or_makeup"], "hardness": p["hardness"], "streak": p["streak"],
-            "luster": p["luster"], "class": p["class"], "features": p["features"].split("|"),
+            "luster": p["luster"], "class": p["class"], "features": [f for f in p["features"].split("|") if f],
+            **({"core": 1} if tid in tax else {}),
         }
     return {"taxonomy_version": "mvp21-v1", "taxa": taxa, "followups": groups}
 

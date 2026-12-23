@@ -6,7 +6,7 @@ from PIL import Image
 
 from packages.taxonomy.loader import Taxon
 from services.identifier.encoders import Encoder
-from services.identifier.knn import ReferenceIndex, aggregate, decide
+from services.identifier.knn import ReferenceIndex, decide, identify
 
 
 @dataclass
@@ -21,8 +21,9 @@ class Identifier:
         return self.encoder.provenance.version
 
     def identify(self, image: Image.Image) -> dict:
-        neighbors = self.index.search(self.encoder.embed(image), k=self.k)
-        decision = decide(aggregate(neighbors))
+        # Same steps as the phone app: vote on the form (natural, tumbled, polished), then rank taxa.
+        scores, _form, _form_p, _restricted = identify(self.index, self.encoder.embed(image), self.k)
+        decision = decide(scores)
         candidates = [
             {
                 "taxon_id": c.taxon_id,

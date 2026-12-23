@@ -20,7 +20,7 @@ from PIL import Image
 
 from services.ingestion.candidates import read_candidates
 from services.ingestion.decisions import DECISION_TO_USAGE, apply_decisions, load_decisions, load_forms
-from services.ingestion.leakage import fingerprint_bytes, min_phash_distance, Fingerprint
+from services.ingestion.leakage import Fingerprint, fingerprint_bytes
 from services.ingestion.licence import permits
 from services.ingestion.manifest import REFERENCE_COLUMNS, validate_rows
 from services.ingestion.http import get_with_backoff
@@ -52,6 +52,13 @@ def _existing(manifest: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(fh))
 
 
+def _nearest(fp: Fingerprint, known: list[tuple[str, int]]) -> tuple[str, int]:
+    """(asset_id, pHash distance) of the closest known photo under any rotation or mirror."""
+    variants = [int(v, 16) for v in fp.phash_variants]
+    return min(((aid, min((h ^ v).bit_count() for v in variants)) for aid, h in known),
+               key=lambda x: x[1], default=("", 65))
+
+
 def promote(
     client: httpx.Client, candidates_csv: str | Path, manifest: str | Path, images_dir: str | Path | None,
     retrieval_date: str | None = None, log=lambda *_: None, decisions_path: str | Path | None = None,
@@ -64,7 +71,8 @@ def promote(
         images_dir.mkdir(parents=True, exist_ok=True)
     rows = [{**r, "form": r.get("form") or "natural"} for r in _existing(manifest)]
     forms = load_forms(forms_path)
-    fingerprints: dict[str, Fingerprint] = {}  # asset_id -> fingerprint, for assets promoted this run
+    phashes = [(r["asset_id"], int(r["phash"], 16)) for r in rows if r.get("phash")]  # earlier runs and this one
+    specimen_taxon = {r["specimen_id"]: r["taxon_id"] for r in rows}
     quarantine: list[dict[str, str]] = []
     known_assets = {r["asset_id"] for r in rows}
     known_sha = {r["sha256"] for r in rows}
@@ -104,13 +112,11 @@ def promote(
         if fp.sha256 in known_sha:
             res.duplicates += 1
             continue
-        near = next((aid for aid, other in fingerprints.items()
-                     if min_phash_distance(fp, other) <= QUARANTINE_PHASH_DISTANCE), None)
-        if near:
+        near, distance = _nearest(fp, phashes)
+        if distance <= QUARANTINE_PHASH_DISTANCE:
             res.quarantined += 1
             quarantine.append({"asset_id": c.candidate_id, "taxon_id": c.taxon_id, "matched_asset_id": near,
-                               "phash_distance": str(min_phash_distance(fp, fingerprints[near])),
-                               "reason": "near_duplicate_image"})
+                               "phash_distance": str(distance), "reason": "near_duplicate_image"})
             continue
         row = {
             "asset_id": c.candidate_id, "taxon_id": c.taxon_id, "specimen_id": c.specimen_hint,
@@ -123,9 +129,13 @@ def promote(
             res.invalid += 1
             log(f"invalid {c.candidate_id}: {validate_rows([row])}")
             continue
+        if specimen_taxon.setdefault(c.specimen_hint, c.taxon_id) != c.taxon_id:  # would fail the whole manifest
+            res.invalid += 1
+            log(f"invalid {c.candidate_id}: specimen {c.specimen_hint} is already stored as {specimen_taxon[c.specimen_hint]}")
+            continue
         if images_dir:
             (images_dir / f"{fp.sha256}.jpg").write_bytes(raw)
-        fingerprints[c.candidate_id] = fp
+        phashes.append((c.candidate_id, int(fp.phash, 16)))
         rows.append(row)
         known_assets.add(c.candidate_id)
         known_sha.add(fp.sha256)

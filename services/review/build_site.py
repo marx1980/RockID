@@ -1,4 +1,5 @@
 """Build the review site: compact candidates.json + taxa.json + the review page.
+Standard library only: the review-site workflow runs this without installing requirements.
 
   python -m services.review.build_site data_manifests/candidates/candidates.csv site/
 """
@@ -7,7 +8,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from packages.taxonomy.loader import load_taxonomy
+from packages.taxonomy.loader import extra_taxa, load_taxonomy
 from services.ingestion.candidates import read_candidates
 from services.ingestion.decisions import load_decisions
 
@@ -32,8 +33,7 @@ def build_site(candidates_csv: str | Path, out_dir: str | Path, decisions_path: 
     ]
     (out / "candidates.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     taxa = {tid: {"n": t.canonical_name, "c": t.category} for tid, t in load_taxonomy().items()}
-    from services.ingestion.harvest import extra_info
-    taxa.update({tid: {"n": n, "c": c} for tid, (n, c) in extra_info().items()})
+    taxa.update({tid: {"n": t.canonical_name, "c": t.category} for tid, t in extra_taxa().items()})
     (out / "taxa.json").write_text(json.dumps(taxa, separators=(",", ":")), encoding="utf-8")
     if PAGE.exists():
         shutil.copy(PAGE, out / "index.html")

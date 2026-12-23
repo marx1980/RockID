@@ -107,3 +107,29 @@ def test_promote_retries_throttled_downloads(tmp_path):
     res = promote(httpx.Client(transport=httpx.MockTransport(handler)), cand, tmp_path / "r.csv", None,
                   retrieval_date="2026-11-13", sleep=lambda s: None)
     assert res.promoted == 1 and len(calls) == 3
+
+
+def test_near_duplicate_of_an_earlier_round_is_quarantined(tmp_path):
+    a = _texture(1)
+    files = {"https://img/1.jpg": _jpg(a), "https://img/2.jpg": _jpg(a.rotate(90, expand=True))}
+    cand, ref = tmp_path / "c.csv", tmp_path / "ref.csv"
+    write_candidates(cand, [_cand(1)])
+    assert promote(_client(files), cand, ref, None, retrieval_date="2026-11-13").promoted == 1
+    write_candidates(cand, [_cand(1), _cand(2)])
+    res = promote(_client(files), cand, ref, None, retrieval_date="2026-11-14")
+    assert res.promoted == 0 and res.quarantined == 1
+
+
+def test_specimen_already_stored_as_another_taxon_is_not_promoted(tmp_path):
+    from dataclasses import replace
+    files = {"https://img/1.jpg": _jpg(_texture(1)), "https://img/2.jpg": _jpg(_texture(2))}
+    cand, ref = tmp_path / "c.csv", tmp_path / "ref.csv"
+    write_candidates(cand, [replace(_cand(1), specimen_hint="same"), replace(_cand(2, "min.calcite"), specimen_hint="same")])
+    res = promote(_client(files), cand, ref, None, retrieval_date="2026-11-13")
+    assert res.promoted == 1 and res.invalid == 1 and validate_file(ref) == []
+
+
+def test_retry_after_accepts_an_http_date():
+    from services.ingestion.http import _retry_after
+    assert _retry_after("7", 2) == 7 and _retry_after(None, 2) == 2 and _retry_after("soon", 2) == 2
+    assert _retry_after("Wed, 21 Oct 2015 07:28:00 GMT", 2) == 0 and _retry_after("999", 2) == 120

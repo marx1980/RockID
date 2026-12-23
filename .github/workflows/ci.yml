@@ -23,11 +23,17 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Build the site as review-site does, before anything is installed
+        run: python -m services.review.build_site data_manifests/candidates/candidates.csv /tmp/site/review data_manifests/candidates/decisions.json
       - run: pip install -r requirements-dev.txt
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: npm install --prefix /tmp/browser --no-audit --no-fund playwright-core@1
       - run: pytest
+        env:
+          NODE_PATH: /tmp/browser/node_modules
+          CHROME_PATH: /usr/bin/google-chrome
       - run: python -m services.ingestion.manifest data_manifests/reference/reference.csv data_manifests/reference/example.csv
       - run: python -m services.ingestion.decisions data_manifests/candidates/candidates.csv data_manifests/candidates/decisions.json
       - run: python -m services.app.build_data /tmp/data.json && cmp /tmp/data.json app/data.json

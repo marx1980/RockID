@@ -7,6 +7,8 @@ on:
       - index.html
       - apps/review/**
       - services/review/**
+      - services/ingestion/candidates.py
+      - services/ingestion/decisions.py
       - packages/taxonomy/**
       - data_manifests/candidates/candidates.csv
       - .github/workflows/review-site.yml

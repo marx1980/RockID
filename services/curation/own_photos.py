@@ -19,13 +19,16 @@ from pathlib import Path
 import imagehash
 from PIL import Image
 
-from packages.taxonomy.loader import load_taxonomy
+from packages.taxonomy.loader import extra_taxon_ids, load_taxonomy
 
 ROOT = Path(__file__).resolve().parents[2]
 OWN = ROOT / "data_manifests/own_photos"
 REFERENCE = ROOT / "data_manifests/reference/reference.csv"
 SOURCE = "Own photos (Marko)"
 LICENSE = "Own work"
+# The photos are committed, so once merged they are fetched like any other reference photo.
+PAGE_URL = "https://github.com/marx1980/RockID/blob/main"
+RAW_URL = "https://raw.githubusercontent.com/marx1980/RockID/main"
 FORMS = {"natural", "tumbled", "polished"}
 OOD_COLUMNS = ["asset_id", "other_name", "taken_at", "predicted_status", "predicted_top1", "media_url"]
 
@@ -37,7 +40,7 @@ def _decode(photo: str) -> bytes:
 def ingest(export_paths: list[str], root: Path = ROOT) -> dict:
     own, ref_csv = root / "data_manifests/own_photos", root / "data_manifests/reference/reference.csv"
     (own / "img").mkdir(parents=True, exist_ok=True)
-    taxa = set(load_taxonomy())
+    taxa = set(load_taxonomy()) | extra_taxon_ids()
     with ref_csv.open(newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         fields, ref_rows = reader.fieldnames, list(reader)
@@ -71,16 +74,16 @@ def ingest(export_paths: list[str], root: Path = ROOT) -> dict:
             if it["truth"] in taxa:
                 form = it.get("form") if it.get("form") in FORMS else "natural"
                 ref_rows.append({"asset_id": aid, "taxon_id": it["truth"], "specimen_id": f"own:{it['truth']}:{taken}",
-                                 "source_name": SOURCE, "source_url": "", "author": "Marko", "license": LICENSE,
+                                 "source_name": SOURCE, "source_url": f"{PAGE_URL}/{rel}", "author": "Marko", "license": LICENSE,
                                  "retrieval_date": taken, "usage_decision": "allowed_train", "sha256": sha,
-                                 "phash": str(imagehash.phash(img)), "media_url": rel, "form": form})
+                                 "phash": str(imagehash.phash(img)), "media_url": f"{RAW_URL}/{rel}", "form": form})
                 known_ids.add(aid)
                 known_sha.add(sha)
                 added["reference"] += 1
             else:
                 ood_rows.append({"asset_id": aid, "other_name": it.get("other", ""), "taken_at": taken,
                                  "predicted_status": (it.get("predicted") or {}).get("status", ""),
-                                 "predicted_top1": top, "media_url": rel})
+                                 "predicted_top1": top, "media_url": f"{RAW_URL}/{rel}"})
                 ood_ids.add(aid)
                 added["ood"] += 1
     with ref_csv.open("w", newline="", encoding="utf-8") as fh:

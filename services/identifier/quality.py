@@ -48,8 +48,11 @@ def assess(image: Image.Image) -> QualityReport:
     gray.thumbnail((512, 512))
     arr = np.asarray(gray)
     sharp = _laplacian_variance(arr) if min(arr.shape) >= 3 else 0.0
-    mean = float(arr.mean())
-    clipped = float(((arr <= 2) | (arr >= 253)).mean())
+    # Exposure is judged on the central half, where the stone is: a plain white or black backdrop is not glare.
+    y, x = arr.shape[0] // 4, arr.shape[1] // 4
+    centre = arr[y:arr.shape[0] - y, x:arr.shape[1] - x]
+    mean = float(centre.mean())
+    clipped = float(((centre <= 2) | (centre >= 253)).mean())
 
     issues = []
     if min(w, h) < MIN_SIDE_PX:
