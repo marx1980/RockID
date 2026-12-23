@@ -1,0 +1,149 @@
+{
+ "min.azurite": {
+  "file": "min.azurite-a3c6ef33.jpg",
+  "id": "commons:10030060",
+  "by": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Azurite-20192.jpg"
+ },
+ "min.biotite": {
+  "file": "min.biotite-07d5b7e8.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX757X729",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X729"
+ },
+ "min.calcite": {
+  "file": "min.calcite-1168d851.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX757X1622",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X1622"
+ },
+ "min.fluorite": {
+  "file": "min.fluorite-b2145197.jpg",
+  "id": "commons:10147214",
+  "by": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fluorite-158842.jpg"
+ },
+ "min.gypsum": {
+  "file": "min.gypsum-c36b4a32.jpg",
+  "id": "eu:/11624/TESTXGITXTAMGXGITXESTONIAXG42X71",
+  "by": "The Estonian Museum of Natural History",
+  "license": "CC BY-SA 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTAMGXGITXESTONIAXG42X71"
+ },
+ "min.hematite": {
+  "file": "min.hematite-b0f85914.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX757X960",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X960"
+ },
+ "min.k-feldspar": {
+  "file": "min.k-feldspar-d2dee556.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX757X774",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X774"
+ },
+ "min.magnetite": {
+  "file": "min.magnetite-c671d859.jpg",
+  "id": "commons:10131684",
+  "by": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Magnetite-43275.jpg"
+ },
+ "min.malachite": {
+  "file": "min.malachite-a84e39cd.jpg",
+  "id": "eu:/11624/TESTXGITXTUGXGITXESTONIAX10X2181",
+  "by": "University of Tartu, Natural History Museum",
+  "license": "CC BY-SA 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTUGXGITXESTONIAX10X2181"
+ },
+ "min.muscovite": {
+  "file": "min.muscovite-de0bf008.jpg",
+  "id": "commons:82978019",
+  "by": "Mai Seppel",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Estonian_Museum_of_Natural_History_Specimen_No_202379_photo_(g27_g27-742_1_jpg).jpg"
+ },
+ "min.pyrite": {
+  "file": "min.pyrite-8abd1155.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX364X433",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX364X433"
+ },
+ "min.quartz": {
+  "file": "min.quartz-9ce30ec7.jpg",
+  "id": "commons:10456833",
+  "by": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Quartz-pb64d.jpg"
+ },
+ "rock.basalt": {
+  "file": "rock.basalt-f7b2a25c.jpg",
+  "id": "commons:82968765",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Basalt_12_(48674276333).jpg"
+ },
+ "rock.chert": {
+  "file": "rock.chert-96d654f6.jpg",
+  "id": "commons:202781615",
+  "by": "James St. John",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chert_(Flagstaff_Formation,_Paleocene;_Dry_Canyon_area,_Gunnison_Plateau,_Utah,_USA)_4_(55504555418).jpg"
+ },
+ "rock.gneiss": {
+  "file": "rock.gneiss-d7d90372.jpg",
+  "id": "commons:84543579",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Unshocked_gneiss_(Eocene,_39_Ma;_Haughton_Impact_Structure,_Devon_Island,_northern_Canada)_3_(16247177143).jpg"
+ },
+ "rock.granite": {
+  "file": "rock.granite-a16cc753.jpg",
+  "id": "commons:84801742",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Granite_19_(49200363116).jpg"
+ },
+ "rock.limestone": {
+  "file": "rock.limestone-c367517a.jpg",
+  "id": "eu:/11624/TESTXGITXTUGXGITXESTONIAX120X6",
+  "by": "University of Tartu, Natural History Museum",
+  "license": "CC BY-SA 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTUGXGITXESTONIAX120X6"
+ },
+ "rock.marble": {
+  "file": "rock.marble-8d31d7fa.jpg",
+  "id": "commons:63315838",
+  "by": "Richi 63",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mramor-skoupy.jpg"
+ },
+ "rock.quartzite": {
+  "file": "rock.quartzite-9d23ac8a.jpg",
+  "id": "commons:93822135",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sioux_Quartzite_(Paleoproterozoic,_1.65_to_1.70_Ga;_Transcontinental_Arch,_USA)_18.jpg"
+ },
+ "rock.sandstone": {
+  "file": "rock.sandstone-348cf0a5.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX329X48",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX329X48"
+ },
+ "rock.slate": {
+  "file": "rock.slate-fd080a38.jpg",
+  "id": "eu:/11624/TESTXGITXTUGXGITXESTONIAX1764X64",
+  "by": "University of Tartu, Natural History Museum",
+  "license": "CC BY-SA 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTUGXGITXESTONIAX1764X64"
+ }
+}

@@ -176,6 +176,22 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     ["demo switch is hidden while the real model is there", async () => {
       const pg = await open(); await pg.click("#openSettings"); await shot(pg, "settings"); assert.equal(await pg.isVisible("#demoSw"), false);
     }],
+    ["every match shows its typical photo, and the chosen one opens next to yours", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await rank(pg, { "min.k-feldspar": .5, "rock.marble": .3, "min.quartz": .15 });
+      const loaded = n => pg.waitForFunction(n => { const i = [...document.querySelectorAll(".alt .ph img")]; return i.length === n && i.every(x => x.naturalWidth); }, n);
+      await loaded(3); await shot(pg, "photos");
+      await pg.click(".alt:has-text('Marble')"); assert.equal(await text(pg, "#sheet h1"), "Marble"); assert.equal(await pg.isVisible("#cmp"), false);
+      await pg.click(".alt.sel"); assert.equal(await text(pg, "#cmpName"), "Marble");
+      await pg.waitForFunction(() => cmpRef.naturalWidth && cmpMine.naturalWidth); await shot(pg, "compare");
+      assert.ok((await text(pg, "#cmpBy")).includes(" · ") && /^http/.test(await pg.getAttribute("#cmpBy", "href")));
+      await pg.click("#closeCmp"); assert.equal(await pg.isVisible("#cmp"), false);
+      await rank(pg, { "min.quartz": 1 }); await loaded(1);
+      await pg.evaluate(() => { S.current.status = "unknown"; S.current.picked = false; renderResult(); }); await loaded(1); await shot(pg, "closest");
+      await pg.evaluate(() => { S.photos["min.quartz"].file = "gone.jpg"; renderResult(); });
+      await pg.waitForFunction(() => !document.querySelector(".alt .ph")); await pg.click(".alt"); assert.equal(await text(pg, "#sheet h1"), "Quartz");
+      assert.deepEqual(pg.errors, []);
+    }],
     ["nothing is wider than a small phone", async () => {
       const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
       assert.ok(await pg.evaluate(() => document.getElementById("res").scrollWidth <= innerWidth));

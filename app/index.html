@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* result */
 #res{overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
 #res.on{display:block}
-#hero{position:relative;height:42vh;background:#000}
+#hero{position:relative;height:34vh;background:#000}
 #hero img{width:100%;height:100%;object-fit:cover}
 #heroTop{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 10px) 16px 0;display:flex;justify-content:space-between}
 #sheet{position:relative;margin-top:-22px;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(var(--sb) + 110px);min-height:60vh}
@@ -65,7 +65,10 @@ h1{font-size:30px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.01em}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:26px 0 10px;font-weight:600}
 .alts{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .alts::-webkit-scrollbar{display:none}
-.alt{flex:0 0 auto;min-width:132px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left}
+.alt{flex:0 0 auto;width:132px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left}
+.alt .ph{display:block;position:relative;height:96px;margin:-12px -14px 10px;border-radius:13px 13px 0 0;overflow:hidden;background:var(--line)}
+.alt .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.alt .ph svg{position:absolute;right:6px;top:6px;width:28px;height:28px;padding:6px;border-radius:50%;background:rgba(0,0,0,.55)}
 .alt b{display:block;font-size:16px}.alt span{font-size:13px;color:var(--dim)}
 .alt.sel{border-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -80,6 +83,14 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .props dt{color:var(--dim)}.props dd{text-align:right}
 #actions{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(var(--sb) + 12px);display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 30%);z-index:3}
 #actions button{flex:1;height:54px;border-radius:16px;font-weight:600;font-size:16px}
+/* your photo and the typical one, large */
+#cmp{position:fixed;inset:0;background:#000;display:none;flex-direction:column;gap:2px;z-index:9}
+#cmp.on{display:flex}
+#cmp figure{position:relative;flex:1;min-height:0}
+#cmp figure img{width:100%;height:100%;object-fit:contain;display:block}
+#cmp figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-weight:600;font-size:15px}
+#cmpTop{position:absolute;left:16px;top:calc(var(--st) + 10px);z-index:1}
+#cmpBy{padding:12px 16px calc(var(--sb) + 12px);font-size:13px;color:var(--dim);text-align:center;text-decoration:none}
 /* collection */
 #col{background:var(--bg)}
 #colTop{padding:calc(var(--st) + 10px) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
@@ -149,6 +160,13 @@ input[type=file]{display:none}
   <div id="sheet"></div>
   <div id="actions"><button class="secondary" id="retake">Retake</button><button class="secondary" id="label">Label</button><button class="primary" id="save">Save</button></div>
 </section>
+
+<div id="cmp">
+  <div id="cmpTop"><button class="round" id="closeCmp" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <figure><img id="cmpMine" alt=""><figcaption>Yours</figcaption></figure>
+  <figure><img id="cmpRef" alt=""><figcaption id="cmpName"></figcaption></figure>
+  <a id="cmpBy" target="_blank" rel="noopener"></a>
+</div>
 
 <section class="screen" id="col">
   <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><h3>Collection</h3><span id="colCount" style="color:var(--dim)"></span></div>
@@ -286,8 +304,15 @@ function pct(c){return c.p>0?Math.round(c.p*100)+"%":""}
 function unnamed(R){return !R.candidates.length||(R.status==="unknown"&&!R.answer&&!R.picked)}
 function truthName(R){return R.truth==="other"?R.other:taxon(R.truth).name}
 function itemName(R){return R.truth?truthName(R):R.status==="retake"||unnamed(R)?"Not identified":taxon(R.candidates[R.sel].taxon).name}
-function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":""));b.append(el("b",null,taxon(a.taxon).name),el("span",null,pct(a)||"Checked"));
-  b.onclick=()=>{R.sel=i;R.picked=true;renderResult();if(S.fromCol)persistCurrent()};return b}
+const EXPAND='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+function openCompare(R,id){const p=S.photos[id];
+  $("cmpMine").src=R.hero||R.photo;$("cmpRef").src="photos/"+p.file;$("cmpName").textContent=taxon(id).name;
+  $("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").classList.add("on")}
+$("closeCmp").onclick=()=>$("cmp").classList.remove("on");
+function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":"")),p=S.photos&&S.photos[a.taxon];
+  if(p){const ph=el("span","ph"),im=el("img");im.alt="";im.src="photos/"+p.file;im.onerror=()=>ph.remove();if(sel)ph.innerHTML=EXPAND;ph.prepend(im);b.appendChild(ph)}
+  b.append(el("b",null,taxon(a.taxon).name),el("span",null,pct(a)||"Checked"));
+  b.onclick=()=>{if(sel){if(b.querySelector(".ph"))openCompare(R,a.taxon);return}R.sel=i;R.picked=true;renderResult();if(S.fromCol)persistCurrent()};return b}
 /* ---------- field tests ---------- */
 function groupOf(id){return taxon(id).group}
 function answers(R){return Object.keys(R.tests||{})}
@@ -358,8 +383,8 @@ function renderResult(stay){
       conf.append(el("span",null,R.sel===0?"Best match":"Alternative"),bar,el("span",null,pct(c)));sh.appendChild(conf);
     }
 
-    if(R.candidates.length>1){
-      sh.appendChild(el("h2",null,"Might also be"));
+    if(R.candidates.length>1||(S.photos&&S.photos[c.taxon])){
+      sh.appendChild(el("h2",null,R.candidates.length>1?"Might also be":"Looks like"));
       const alts=el("div","alts");
       R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));
       sh.appendChild(alts);
@@ -468,6 +493,7 @@ $("demoSw").onclick=()=>{S.demo=!S.demo;store.set(K.demo,S.demo);$("demoSw").set
 (async()=>{
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if($("cam").classList.contains("on"))startCam()});
   startCam();installModel();
+  fetch("photos/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(p=>{S.photos=p}).catch(e=>console.error(e));
   import("./fieldtests.mjs").then(m=>{S.F=m}).catch(e=>console.error(e));
   while(!S.data){
     try{S.data=await (await fetch("data.json")).json()}
