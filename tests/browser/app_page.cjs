@@ -43,8 +43,16 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     await pg.setInputFiles("#fileAny", { name: "rock.jpg", mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") });
     await pg.waitForSelector("#res.on");
   };
+  // Puts a given photo ranking on the result screen; every other type of the model gets 0.
+  const rank = (pg, ps) => pg.evaluate(ps => {
+    const R = S.current; R.prior = R.prior.map(c => ({ taxon: c.taxon, p: ps[c.taxon] || 0 })); R.tests = {}; R.status = "uncertain"; R.sel = 0;
+    R.candidates = [...R.prior].filter(c => c.p).sort((a, b) => b.p - a.p).slice(0, 3); renderResult();
+  }, ps);
+  const tap = (pg, q, a) => pg.click(`.test:has(.q:text("${q}")) button:text-is("${a}")`);
   const text = (pg, s) => pg.textContent(s), shot = (pg, n) => shots && pg.screenshot({ path: path.join(shots, n + ".png") });
   const titles = pg => pg.$$eval(".item b", b => b.map(x => x.textContent));
+  // A reload right after a tap can overtake the write on a slow disk, so wait until the saved item is as expected.
+  const stored = (pg, ok) => pg.waitForFunction(async ok => { const [R] = await COL.all(); return R && (0, eval)(ok)(R); }, String(ok));
   const reopen = async pg => { await pg.reload(); await pg.waitForFunction(() => document.getElementById("modelName").textContent.length > 0); await pg.click("#openCol"); await pg.waitForSelector("#col.on"); };
   const legacy = n => ({ id: "old" + n, at: `2026-11-${String(n % 28 + 1).padStart(2, "0")}T10:00:00Z`, photo: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", status: "identified", form: "natural", candidates: [{ taxon: "min.pyrite", p: .8 }], issues: [], answer: null, sel: 0 });
 
@@ -77,7 +85,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol");
       assert.deepEqual(await titles(pg), ["Not identified"]);
       await pg.click(".item"); const pick = await text(pg, ".alt b"); await pg.click(".alt");
-      assert.equal(await text(pg, "#sheet h1"), pick);
+      assert.equal(await text(pg, "#sheet h1"), pick); await stored(pg, R => R.picked);
       await pg.click("#closeRes"); assert.deepEqual(await titles(pg), [pick]);
       await reopen(pg); assert.deepEqual(await titles(pg), [pick]);
     }],
@@ -88,14 +96,52 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol"); await shot(pg, "collection");
       assert.deepEqual(await titles(pg), ["Sulfur"]);
     }],
-    ["'Checked' belongs to the answer only, and an unranked answer shows no 0%", async () => {
+    ["field tests re-rank the matches, can be taken back, and are saved", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg);
-      await pg.evaluate(() => { S.current.status = "uncertain"; S.current.candidates = [{ taxon: "min.quartz", p: .6 }, { taxon: "min.calcite", p: .4 }]; S.current.sel = 0; S.current.answer = null; renderResult(); });
-      await pg.click(".ans button:has-text('Waxy')");
-      assert.equal(await text(pg, "#sheet h1"), "Chert"); await shot(pg, "checked");
-      assert.ok(!(await text(pg, "#sheet")).includes("0%Best") && !/(^|\D)0%/.test(await text(pg, "#sheet")));
-      await pg.click(".alt:has-text('Calcite')");
-      assert.equal(await pg.locator(".chip.ok:has-text('Checked')").count(), 0);
+      await rank(pg, { "min.quartz": .5, "min.calcite": .3, "rock.marble": .15, "min.fluorite": .05 });
+      const before = await text(pg, ".alts"); await shot(pg, "tests");
+      await tap(pg, "Vinegar", "Fizzes"); assert.equal(await text(pg, "#sheet h1"), "Calcite");
+      await tap(pg, "Vinegar", "Fizzes"); assert.equal(await text(pg, "#sheet h1"), "Quartz"); assert.equal(await text(pg, ".alts"), before);
+      await tap(pg, "Vinegar", "Fizzes"); await tap(pg, "Scratched by", "Coin"); await tap(pg, "Texture", "Crystals");
+      await pg.waitForSelector(".chip.ok:has-text('Checked')"); await shot(pg, "tests-done");
+      await pg.click(".alt:has-text('Marble')"); assert.ok(await pg.isVisible(".chip.bad:has-text('Mismatch: Texture')")); await shot(pg, "mismatch");
+      await pg.click(".alt:has-text('Calcite')"); await pg.click("#save"); await pg.waitForSelector("#cam.on"); await reopen(pg);
+      assert.deepEqual(await titles(pg), ["Calcite"]); await pg.click(".item"); assert.equal(await pg.locator(".ans .sel").count(), 3);
+      await tap(pg, "Vinegar", "Fizzes"); assert.equal(await pg.locator(".ans .sel").count(), 2);
+      await stored(pg, R => !R.tests.acid); await reopen(pg); await pg.click(".item"); assert.equal(await pg.locator(".ans .sel").count(), 2);
+      assert.deepEqual(pg.errors, []);
+    }],
+    ["a test can bring up a type the photo search missed", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await rank(pg, { "min.pyrite": .5, "min.hematite": .5 }); await tap(pg, "Streak", "Black"); await tap(pg, "Magnet", "Sticks");
+      assert.ok((await text(pg, ".alts")).includes("Magnetite"));
+    }],
+    ["tapping a test keeps the tests where they are on the screen", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await rank(pg, { "min.quartz": .5, "min.calcite": .3, "rock.marble": .2 });
+      await pg.locator(".tests").evaluate(e => e.scrollIntoView()); const top = () => pg.locator(".tests").evaluate(e => e.getBoundingClientRect().top);
+      const was = await top(); await tap(pg, "Vinegar", "Fizzes"); assert.ok(Math.abs(await top() - was) <= 1);
+    }],
+    ["a photo checked in an earlier version keeps its name and its answer", async () => {
+      const old = [["old1", "rock.chert", "min.quartz", "Waxy"], ["old2", "min.magnetite", "min.hematite", "Black"]].map(([id, answer, top]) => ({ ...legacy(1), id, status: "unknown",
+        candidates: [{ taxon: top, p: .6 }, { taxon: "min.calcite", p: .4 }, { taxon: answer, p: 0 }], answer, sel: 2 }));
+      const pg = await open({ init: o => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; localStorage.setItem("rockid.collection.v1", JSON.stringify(o)); } }, arg: old });
+      await pg.click("#openCol"); assert.deepEqual((await titles(pg)).sort(), ["Chert", "Magnetite"]);
+      for (const [name, label] of [["Chert", "Waxy"], ["Magnetite", "Black"]]) {
+        await pg.click(`.item:has-text('${name}')`); assert.equal(await text(pg, "#sheet h1"), name); assert.equal(await text(pg, ".ans .sel"), label); await pg.click("#closeRes");
+      }
+      assert.deepEqual(pg.errors, []);
+    }],
+    ["a label export holds the photo's own result and the tests", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await rank(pg, { "min.quartz": .6, "min.calcite": .4 }); await tap(pg, "Vinegar", "Fizzes");
+      await pg.click("#label"); await pg.click("#pickList button:has-text('Calcite')"); await pg.waitForSelector(".chip.ok:has-text('Labelled')");
+      const rec = await pg.evaluate(async () => (await LAB.all())[0]);
+      assert.equal(rec.predicted.top[0].taxon, "min.quartz"); assert.deepEqual(rec.tests, { acid: "fizz" });
+    }],
+    ["the result still works without the field-test file", async () => {
+      const pg = await open({ routes: p => p.route("**/fieldtests.mjs", r => r.abort()) }); await query(pg, 0); await photo(pg);
+      assert.notEqual(await text(pg, "#sheet h1"), "Not identified"); assert.equal(await pg.locator(".tests").count(), 0); assert.deepEqual(pg.errors, []);
     }],
     ["types added to the reference set later do not break the result", async () => {
       const pg = await open({ routes: p => p.route("**/reference.json*", async r => {
@@ -133,6 +179,12 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     ["nothing is wider than a small phone", async () => {
       const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
       assert.ok(await pg.evaluate(() => document.getElementById("res").scrollWidth <= innerWidth));
+      for (const [g, font] of ["min.quartz", "min.calcite", "min.muscovite", "rock.granite", "rock.basalt", "min.azurite"].flatMap(g => [[g, "own"], [g, "wide"]])) {
+        await rank(pg, { [g]: 1 });
+        if (font === "wide") await pg.$$eval(".ans button", b => b.forEach(x => { x.style.letterSpacing = ".6px"; }));  // system fonts differ in width
+        assert.deepEqual(await pg.$$eval(".test button", b => b.filter(x => x.scrollWidth > x.clientWidth || x.getBoundingClientRect().right > x.closest(".card").getBoundingClientRect().right - 8).map(x => x.textContent)), []);
+        assert.ok(await pg.$$eval(".ans", a => a.every(x => x.clientHeight < 60)), `answers of ${g} need more than one line in the ${font} font`);
+      }
     }],
   ]);
   await browser.close(); site.close(); process.exit(failed ? 1 : 0);

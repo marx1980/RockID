@@ -130,3 +130,8 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - Rules, pre-registration and runbook: docs/CHALLENGE_C.md. Tooling: services/curation/challenge_c.py (pool, sheets, decide, draft, check, freeze), services/model/multi_photo.py (pre-registered combination and scoring), workflow challenge-c (sheets / check), harvest source commons-series
 - Not harvested, reviewed or frozen yet. Pool from existing candidates: 88 stones in 13 extra minerals, 1 live stone; live classes need the Smithsonian (per_taxon 600) and Commons harvests of the runbook
 - Known gap: round-11 new-mineral approvals (681) are not in reference.csv; promote drops non-mvp21 taxa as invalid
+
+## Field tests (2026-12-23)
+- App: Tests card on the result screen (scratch, streak, vinegar, magnet, look check) re-ranks the matches. Logic in app/fieldtests.mjs, data in packages/taxonomy/field_tests.csv, field_test_questions.csv and followups.csv
+- Simulation: `python -m services.model.field_test_sim results/FIELD_TESTS.md`. Needs real answers (label exports carry them) before the 9-out-of-10 assumption can be checked
+- To do when types are added to the model: fill in their rows in field_tests.csv

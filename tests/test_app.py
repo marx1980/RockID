@@ -1,6 +1,11 @@
 import csv
 import json
+import shutil
+import subprocess
+from itertools import combinations
 from pathlib import Path
+
+import pytest
 
 from services.app.build_data import build, check
 
@@ -23,9 +28,64 @@ def test_app_can_name_every_taxon_of_the_reference_set():
     assert used <= set(taxa) and all(t["name"] and "" not in t["features"] for t in taxa.values())
 
 
-def test_every_multi_member_group_has_a_followup():
+def test_every_lookalike_pair_can_be_told_apart_by_a_test():
     data = build()
-    groups: dict[str, int] = {}
-    for t in (t for t in data["taxa"].values() if t.get("core")):
-        groups[t["group"]] = groups.get(t["group"], 0) + 1
-    assert {g for g, n in groups.items() if n > 1} <= set(data["followups"])
+    core = {i: t for i, t in data["taxa"].items() if t.get("core")}
+    for a, b in combinations(core, 2):
+        if core[a]["group"] != core[b]["group"]:
+            continue
+        look = {x["taxon"] for x in data["followups"].get(core[a]["group"], {"a": []})["a"]}
+        apart = any(not set(core[a]["tests"].get(t["id"], [])) & set(core[b]["tests"].get(t["id"], [])) and
+                    t["id"] in core[a]["tests"] and t["id"] in core[b]["tests"] for t in data["tests"])
+        assert {a, b} <= look or apart, (a, b)
+
+
+def test_every_type_of_the_live_model_has_all_test_answers():
+    """A type without an entry counts as giving every answer equally often, so any answer that fits other types pushes it down."""
+    data = build()
+    live = {i["t"] for i in json.loads((ROOT / "app/model/reference.json").read_text())["items"]}
+    missing = [(t, x["id"]) for t in sorted(live) for x in data["tests"] if not data["taxa"][t].get("tests", {}).get(x["id"])]
+    assert missing == []
+
+
+def test_scratch_answers_agree_with_the_hardness_shown():
+    """Fingernail 2.5, copper coin 3.5, knife 5.5. Minerals only: a rock is a mixture and scratches unevenly."""
+    band = {"nail": (0, 2.5), "coin": (2.5, 3.5), "knife": (3.5, 5.5), "none": (5.5, 10)}
+    for tid, t in build()["taxa"].items():
+        if not t.get("core") or t["category"] != "Mineral":
+            continue
+        lo, hi = (float(x) for x in (t["hardness"].split("–") * 2)[:2])
+        for answer in t["tests"]["scratch"]:
+            assert band[answer][0] <= hi and lo <= band[answer][1], (tid, answer, t["hardness"])
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_field_test_ranking(tmp_path):
+    (tmp_path / "t.mjs").write_text(f"""
+import assert from "node:assert";
+import fs from "node:fs";
+import {{ rerank, conflicts, nextTest, testsFor, likelihood }} from "{(ROOT / 'app/fieldtests.mjs').as_uri()}";
+const data = JSON.parse(fs.readFileSync("{ROOT / 'app/data.json'}", "utf8"));
+const types = Object.keys(data.taxa), prior = ps => types.map(taxon => ({{ taxon, p: ps[taxon] || 0 }}));
+const p = prior({{ "min.quartz": .6, "min.calcite": .4 }});
+// no answers: the photo's own ranking
+assert.deepEqual(rerank(data, p, {{}}).slice(0, 2), [{{ taxon: "min.quartz", p: .6 }}, {{ taxon: "min.calcite", p: .4 }}]);
+// an answer moves the ranking, shares add up to 1, one wrong answer does not remove a type
+const r = rerank(data, p, {{ acid: "fizz" }});
+assert.equal(r[0].taxon, "min.calcite");
+assert.ok(Math.abs(r.reduce((s, c) => s + c.p, 0) - 1) < 1e-9 && r.find(c => c.taxon === "min.quartz").p > .05);
+assert.deepEqual(conflicts(data, "min.quartz", {{ acid: "fizz", scratch: "none" }}).map(t => t.id), ["acid"]);
+// a rock that leaves a white streak is not pushed below the minerals that do
+assert.equal(rerank(data, prior({{ "rock.granite": .5, "min.quartz": .3 }}), {{ streak: "white" }})[0].taxon, "rock.granite");
+// every type's answer chances add up to 1; a type without data is left alone
+for (const t of testsFor(data, Object.keys(data.followups))) for (const x of types)
+  assert.ok(Math.abs(t.a.reduce((s, a) => s + likelihood(data, t, a.id, x), 0) - 1) < 1e-9, t.id + x);
+assert.equal(likelihood(data, data.tests[0], "nail", "min.topaz"), 1 / 4);
+// the suggested test is one that separates the leaders, and none is suggested when it is settled
+assert.equal(nextTest(data, prior({{ "min.hematite": .5, "min.malachite": .5 }}), {{}}, data.tests), "streak");
+assert.equal(nextTest(data, prior({{ "min.quartz": 1 }}), {{}}, data.tests), null);
+// answers of an older version of the data are ignored
+assert.equal(rerank(data, p, {{ acid: "gone", taste: "salty", "look:gone": "x" }})[0].taxon, "min.quartz");
+""")
+    r = subprocess.run(["node", str(tmp_path / "t.mjs")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
