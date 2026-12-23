@@ -40,6 +40,14 @@ def test_every_lookalike_pair_can_be_told_apart_by_a_test():
         assert {a, b} <= look or apart, (a, b)
 
 
+def test_every_type_of_the_live_model_has_all_test_answers():
+    """A type without an entry counts as giving every answer equally often, so any answer that fits other types pushes it down."""
+    data = build()
+    live = {i["t"] for i in json.loads((ROOT / "app/model/reference.json").read_text())["items"]}
+    missing = [(t, x["id"]) for t in sorted(live) for x in data["tests"] if not data["taxa"][t].get("tests", {}).get(x["id"])]
+    assert missing == []
+
+
 def test_scratch_answers_agree_with_the_hardness_shown():
     """Fingernail 2.5, copper coin 3.5, knife 5.5. Minerals only: a rock is a mixture and scratches unevenly."""
     band = {"nail": (0, 2.5), "coin": (2.5, 3.5), "knife": (3.5, 5.5), "none": (5.5, 10)}
@@ -67,6 +75,8 @@ const r = rerank(data, p, {{ acid: "fizz" }});
 assert.equal(r[0].taxon, "min.calcite");
 assert.ok(Math.abs(r.reduce((s, c) => s + c.p, 0) - 1) < 1e-9 && r.find(c => c.taxon === "min.quartz").p > .05);
 assert.deepEqual(conflicts(data, "min.quartz", {{ acid: "fizz", scratch: "none" }}).map(t => t.id), ["acid"]);
+// a rock that leaves a white streak is not pushed below the minerals that do
+assert.equal(rerank(data, prior({{ "rock.granite": .5, "min.quartz": .3 }}), {{ streak: "white" }})[0].taxon, "rock.granite");
 // every type's answer chances add up to 1; a type without data is left alone
 for (const t of testsFor(data, Object.keys(data.followups))) for (const x of types)
   assert.ok(Math.abs(t.a.reduce((s, a) => s + likelihood(data, t, a.id, x), 0) - 1) < 1e-9, t.id + x);

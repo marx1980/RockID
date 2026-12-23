@@ -51,6 +51,8 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
   const tap = (pg, q, a) => pg.click(`.test:has(.q:text("${q}")) button:text-is("${a}")`);
   const text = (pg, s) => pg.textContent(s), shot = (pg, n) => shots && pg.screenshot({ path: path.join(shots, n + ".png") });
   const titles = pg => pg.$$eval(".item b", b => b.map(x => x.textContent));
+  // A reload right after a tap can overtake the write on a slow disk, so wait until the saved item is as expected.
+  const stored = (pg, ok) => pg.waitForFunction(async ok => { const [R] = await COL.all(); return R && (0, eval)(ok)(R); }, String(ok));
   const reopen = async pg => { await pg.reload(); await pg.waitForFunction(() => document.getElementById("modelName").textContent.length > 0); await pg.click("#openCol"); await pg.waitForSelector("#col.on"); };
   const legacy = n => ({ id: "old" + n, at: `2026-11-${String(n % 28 + 1).padStart(2, "0")}T10:00:00Z`, photo: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", status: "identified", form: "natural", candidates: [{ taxon: "min.pyrite", p: .8 }], issues: [], answer: null, sel: 0 });
 
@@ -83,7 +85,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol");
       assert.deepEqual(await titles(pg), ["Not identified"]);
       await pg.click(".item"); const pick = await text(pg, ".alt b"); await pg.click(".alt");
-      assert.equal(await text(pg, "#sheet h1"), pick);
+      assert.equal(await text(pg, "#sheet h1"), pick); await stored(pg, R => R.picked);
       await pg.click("#closeRes"); assert.deepEqual(await titles(pg), [pick]);
       await reopen(pg); assert.deepEqual(await titles(pg), [pick]);
     }],
@@ -105,7 +107,8 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.click(".alt:has-text('Marble')"); assert.ok(await pg.isVisible(".chip.bad:has-text('Mismatch: Texture')")); await shot(pg, "mismatch");
       await pg.click(".alt:has-text('Calcite')"); await pg.click("#save"); await pg.waitForSelector("#cam.on"); await reopen(pg);
       assert.deepEqual(await titles(pg), ["Calcite"]); await pg.click(".item"); assert.equal(await pg.locator(".ans .sel").count(), 3);
-      await tap(pg, "Vinegar", "Fizzes"); await reopen(pg); await pg.click(".item"); assert.equal(await pg.locator(".ans .sel").count(), 2);
+      await tap(pg, "Vinegar", "Fizzes"); assert.equal(await pg.locator(".ans .sel").count(), 2);
+      await stored(pg, R => !R.tests.acid); await reopen(pg); await pg.click(".item"); assert.equal(await pg.locator(".ans .sel").count(), 2);
       assert.deepEqual(pg.errors, []);
     }],
     ["a test can bring up a type the photo search missed", async () => {

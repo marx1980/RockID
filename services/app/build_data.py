@@ -13,7 +13,7 @@ def field_tests() -> tuple[list[dict], dict[str, dict[str, list[str]]]]:
         tests = [{"id": r["test"], "q": r["question"],
                   "a": [dict(zip(("id", "label"), a.split("=", 1))) for a in r["answers"].split("|")]} for r in csv.DictReader(fh)]
     with (TAXONOMY_DIR / "field_tests.csv").open(newline="", encoding="utf-8") as fh:
-        # an empty cell means the answer varies too much to count for or against the type
+        # an empty cell counts as every answer being equally likely, so leave one only for a type the model does not know
         taxa = {r["taxon_id"]: {t["id"]: r[t["id"]].split("|") for t in tests if r[t["id"]]} for r in csv.DictReader(fh)}
     return tests, taxa
 
