@@ -124,6 +124,7 @@ def test_select_keeps_the_clear_type_and_confirm_scores_a_separate_set(tmp_path)
     _csv(tmp_path / "truth.csv", ["case_id", "ground_truth_id", "author", "source_name", "source_url"],
          [["d1", "min.galena", "Person min.galena 0", COMMONS, "https://d/1"], ["d2", "min.quartz", "Stranger", COMMONS, "https://d/2"]])
     c = confirm(tmp_path / "ref", tmp_path / "ref.csv", tmp_path / "s.json", tmp_path / "c.json", {"d": (tmp_path / "set", tmp_path / "truth.csv")})["d"]
+    assert c["by_museum"] == {}
     c = c["all_library_photos"]
     assert c["live"]["cases"] == 1 and c["live_and_selected"]["cases"] == 2 and c["live_and_selected"]["per_type"]["min.galena"]["top1"] == 1
 

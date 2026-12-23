@@ -8,7 +8,8 @@ select   Every library photo is identified by the app's own ranking after all ph
          are taken out, so each answer rests on other people's stones. The weakest new type below the bar is dropped
          and the rest is scored again until every type left passes. If the live types then lose more than allowed, the type
          whose removal gives them back the most is dropped until they don't.
-confirm  Scores separate test sets with the 21 live types alone and with the selected types added.
+confirm  Scores separate test sets with the 21 live types alone and with the selected types added. Under "by_museum" the
+         selected types are set beside the live types' library photos from the same museum, scored without that museum.
 """
 import json
 import sys
@@ -55,10 +56,10 @@ class Library:
         return [c.taxon_id for c in aggregate(near)[:3]]
 
     def held_out(self, types, only=None) -> dict[str, list[tuple[bool, bool, str]]]:
-        """type -> (right first, right in the first three, best answer) for each of its photos; `only` limits whose photos."""
+        """type -> (right first, right in the first three, best answer) for each of its photos, or just the photos in `only`."""
         inside = np.isin(self.taxon, sorted(types))
         out = defaultdict(list)
-        for i in np.flatnonzero(inside if only is None else np.isin(self.taxon, sorted(only))):
+        for i in np.flatnonzero(inside if only is None else inside & only):
             mask = inside & (self.coll != self.coll[i]) & (self.stone != self.stone[i])
             if not (mask & (self.taxon == self.taxon[i])).any():
                 continue
@@ -98,7 +99,7 @@ def select(prefix, reference_csv, types, out_json, out_md) -> dict:
         left.remove(worst)
         res = lib.held_out(live | set(left))
     passed, trimmed = list(left), []
-    live3 = lambda ts: pooled(lib.held_out(live | set(ts), only=live), live, 1)
+    live3 = lambda ts: pooled(lib.held_out(live | set(ts), only=np.isin(lib.taxon, sorted(live))), live, 1)
     while left and pooled(live_only, live, 1) - (now := live3(left)) > MAX_LIVE_LOSS:
         gain = {t: live3([x for x in left if x != t]) for t in left}
         costly = max(left, key=lambda t: gain[t])
@@ -147,6 +148,7 @@ def confirm(prefix, reference_csv, select_json, out_json, sets: dict[str, tuple[
         cases = {r["case_id"]: r for r in _rows(truth_csv)}
         coll = {c: collection_key(r["author"], r["source_name"], r["source_url"]) for c, r in cases.items()}
         out[name] = {}
+        museums = defaultdict(list)
         for reading in ("all_library_photos", "without_own_photographer_or_museum"):
             out[name][reading] = {}
             for g, ts in groups.items():
@@ -160,9 +162,16 @@ def confirm(prefix, reference_csv, select_json, out_json, sets: dict[str, tuple[
                     if truth in ts:
                         rows.append((ranked[:1] == [truth], truth in ranked, ranked[0]))
                         by[truth].append(rows[-1])
+                        if reading != "all_library_photos" and g == "live_and_selected" and truth in chosen["selected"] and coll[it["id"]].startswith("museum:"):
+                            museums[coll[it["id"]]].append(rows[-1])
                 out[name][reading][g] = {
                     "cases": len(rows), "top1": round(rate(rows, 0), 3), "top3": round(rate(rows, 1), 3), "top3_interval": interval(rate(rows, 1), len(rows)),
                     "per_type": {t: {"cases": len(v), "top1": round(rate(v, 0), 3), "top3": round(rate(v, 1), 3)} for t, v in sorted(by.items())}}
+        out[name]["by_museum"] = {}
+        for m, rows in sorted(museums.items()):
+            same = [r for v in lib.held_out(groups["live_and_selected"], only=(lib.coll == m) & np.isin(lib.taxon, sorted(live))).values() for r in v]
+            out[name]["by_museum"][m.removeprefix("museum:")] = {k: {"photos": len(x), "top3": round(rate(x, 1), 3), "top3_interval": interval(rate(x, 1), len(x))}
+                                                                 for k, x in (("selected_types", rows), ("live_types", same))}
     Path(out_json).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return out
 
@@ -174,4 +183,4 @@ if __name__ == "__main__":
         print(json.dumps({k: r[k] for k in ("selected", "dropped_for_the_live_types", "live_types")}, indent=1))
     else:
         r = confirm(a[0], a[1], a[2], a[3], {s.split("=", 1)[0]: tuple(s.split("=", 1)[1].rsplit(":", 1)) for s in a[4:]})
-        print(json.dumps({n: {m: {g: [v[k] for k in ("cases", "top1", "top3")] for g, v in y.items()} for m, y in x.items()} for n, x in r.items()}, indent=1))
+        print(json.dumps({n: {m: {g: [v[k] for k in ("cases", "top1", "top3")] for g, v in y.items()} for m, y in x.items() if m != "by_museum"} for n, x in r.items()}, indent=1))
