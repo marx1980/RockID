@@ -1,7 +1,6 @@
 confusion_group,test,answers
-silica,Broken surface,Glassy single crystal=min.quartz|Waxy and smooth=rock.chert|Sugary grains=rock.quartzite
-carbonate,Texture,Visible crystal faces=min.calcite|Grains or fossils=rock.limestone|Sugary crystals=rock.marble
-iron_oxide,Streak on unglazed tile,Red-brown=min.hematite|Black=min.magnetite
+silica,Broken surface,Glassy=min.quartz|Waxy=rock.chert|Sugary=rock.quartzite
+carbonate,Texture,Crystals=min.calcite|Grains or fossils=rock.limestone|Sugary=rock.marble
 copper_carbonate,Colour,Blue=min.azurite|Green banded=min.malachite
 mica,Sheet colour,Silvery or clear=min.muscovite|Dark brown or black=min.biotite
 coarse_crystalline,Pattern,Even speckles=rock.granite|Bands=rock.gneiss

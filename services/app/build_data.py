@@ -7,6 +7,17 @@ from pathlib import Path
 from packages.taxonomy.loader import TAXONOMY_DIR, extra_rows, extra_taxa, load_taxonomy
 
 
+def field_tests() -> tuple[list[dict], dict[str, dict[str, list[str]]]]:
+    """The field tests with their answers, and per taxon the answers it can give."""
+    with (TAXONOMY_DIR / "field_test_questions.csv").open(newline="", encoding="utf-8") as fh:
+        tests = [{"id": r["test"], "q": r["question"],
+                  "a": [dict(zip(("id", "label"), a.split("=", 1))) for a in r["answers"].split("|")]} for r in csv.DictReader(fh)]
+    with (TAXONOMY_DIR / "field_tests.csv").open(newline="", encoding="utf-8") as fh:
+        # an empty cell counts as every answer being equally likely, so leave one only for a type the model does not know
+        taxa = {r["taxon_id"]: {t["id"]: r[t["id"]].split("|") for t in tests if r[t["id"]]} for r in csv.DictReader(fh)}
+    return tests, taxa
+
+
 def build() -> dict:
     tax = load_taxonomy()
     with (TAXONOMY_DIR / "properties.csv").open(newline="", encoding="utf-8") as fh:
@@ -16,6 +27,7 @@ def build() -> dict:
         for r in csv.DictReader(fh):
             answers = [a.split("=", 1) for a in r["answers"].split("|")]
             groups[r["confusion_group"]] = {"q": r["test"], "a": [{"label": l, "taxon": t} for l, t in answers]}
+    tests, can = field_tests()
     taxa = {}
     # The added taxa are listed too: a model built from the current reference set can name them.
     # `core` marks the mvp21 types, which are the ones offered in the label list.
@@ -25,9 +37,9 @@ def build() -> dict:
             "name": t.canonical_name, "category": t.category.title(), "group": t.confusion_group,
             "makeup": p["formula_or_makeup"], "hardness": p["hardness"], "streak": p["streak"],
             "luster": p["luster"], "class": p["class"], "features": [f for f in p["features"].split("|") if f],
-            **({"core": 1} if tid in tax else {}),
+            **({"core": 1} if tid in tax else {}), **({"tests": can[tid]} if tid in can else {}),
         }
-    return {"taxonomy_version": "mvp21-v1", "taxa": taxa, "followups": groups}
+    return {"taxonomy_version": "mvp21-v1", "taxa": taxa, "followups": groups, "tests": tests}
 
 
 def check(data: dict) -> list[str]:
@@ -38,6 +50,14 @@ def check(data: dict) -> list[str]:
                 problems.append(f"{g}: unknown taxon {a['taxon']}")
             elif data["taxa"][a["taxon"]]["group"] != g:
                 problems.append(f"{g}: {a['taxon']} is not in this group")
+    answers = {t["id"]: {a["id"] for a in t["a"]} for t in data["tests"]}
+    for tid, t in data["taxa"].items():
+        if t.get("core") and "tests" not in t:
+            problems.append(f"{tid}: no field tests")
+        for test, can in t.get("tests", {}).items():
+            if not set(can) <= answers[test]:
+                problems.append(f"{tid}: unknown {test} answer in {can}")
+    problems += [f"{tid}: field tests for an unknown taxon" for tid in field_tests()[1] if tid not in data["taxa"]]
     return problems
 
 

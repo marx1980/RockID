@@ -51,8 +51,11 @@ export async function install() {
       const image = await m.lib.RawImage.fromBlob(blob);
       const v = await embed(m.model, m.processor, image);
       const r = identify(m.index, v, 50, cfg.form);
+      // Every type the model knows, with 0 for those the search did not return: the field tests re-rank this list.
+      const p = new Map(r.cands.map(c => [c.taxon, c.p]));
+      const ranked = [...new Set(m.index.items.map(it => it.t))].map(taxon => ({ taxon, p: p.get(taxon) || 0 }));
       const d = decide(r.cands, cfg.decision);
-      return { status: d.status, form: r.form, candidates: d.candidates.map(c => ({ taxon: c.taxon, p: c.p })) };
+      return { status: d.status, form: r.form, candidates: d.candidates.map(c => ({ taxon: c.taxon, p: c.p })), ranked };
     },
   };
   return true;

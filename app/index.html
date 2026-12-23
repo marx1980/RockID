@@ -69,9 +69,12 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .alt b{display:block;font-size:16px}.alt span{font-size:13px;color:var(--dim)}
 .alt.sel{border-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.q{font-weight:600;margin-bottom:10px}
-.ans{display:flex;flex-direction:column;gap:8px}
-.ans button{min-height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:left;padding:10px 14px}
+.h2row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.h2row span{font-size:15px;letter-spacing:0;text-transform:none;color:var(--text)}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.test{grid-column:span 2}.test.half{grid-column:span 1}
+.q{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;font-weight:600}.q span{color:var(--acc);font-weight:400}
+.ans{display:flex;flex-wrap:wrap;gap:8px}
+.ans button{flex:1 1 auto;min-height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:0 4px;font-size:14px;white-space:nowrap}
 .ans button.sel{border-color:var(--ok);color:var(--ok)}
 .props{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
 .props dt{color:var(--dim)}.props dd{text-align:right}
@@ -271,7 +274,7 @@ async function analyzeNow(canvas){
   const big=document.createElement("canvas"),sb=Math.min(1,1024/Math.max(canvas.width,canvas.height));
   big.width=Math.round(canvas.width*sb);big.height=Math.round(canvas.height*sb);big.getContext("2d").drawImage(canvas,0,0,big.width,big.height);
   S.current={id:Date.now().toString(36),at:new Date().toISOString(),photo:thumb.toDataURL("image/jpeg",.72),hero:url,big:big.toDataURL("image/jpeg",.88),
-    status:r.status,form:r.form||"natural",candidates:r.candidates,issues:q.issues,answer:null,sel:0};
+    status:r.status,form:r.form||"natural",candidates:r.candidates,prior:r.ranked,tests:{},issues:q.issues,sel:0};
   S.fromCol=null;renderResult();
 }
 
@@ -285,8 +288,43 @@ function truthName(R){return R.truth==="other"?R.other:taxon(R.truth).name}
 function itemName(R){return R.truth?truthName(R):R.status==="retake"||unnamed(R)?"Not identified":taxon(R.candidates[R.sel].taxon).name}
 function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":""));b.append(el("b",null,taxon(a.taxon).name),el("span",null,pct(a)||"Checked"));
   b.onclick=()=>{R.sel=i;R.picked=true;renderResult();if(S.fromCol)persistCurrent()};return b}
-function renderResult(){
-  const R=S.current;
+/* ---------- field tests ---------- */
+function groupOf(id){return taxon(id).group}
+function answers(R){return Object.keys(R.tests||{})}
+function photoRanking(R){  // the photo's own result, before any test
+  if(!R.prior){const p=new Map(R.candidates.map(c=>[c.taxon,c.p]));  // demo results, and photos saved before the tests existed
+    R.prior=[...new Set([...p.keys(),...Object.keys(S.data.taxa).filter(t=>S.data.taxa[t].core)])].map(t=>({taxon:t,p:p.get(t)||0}))}
+  return R.prior;
+}
+function setAnswer(R,test,answer){
+  photoRanking(R);const {[test]:old,...rest}=R.tests||{};
+  R.tests=old===answer?rest:{...rest,[test]:answer};
+  R.candidates=S.F.rerank(S.data,R.prior,R.tests).filter((c,i)=>!i||c.p>=.01).slice(0,3);R.sel=0;R.picked=true;
+}
+function oldCheck(R){  // the single check question of earlier versions; the name chosen then stays
+  if(!R.answer||!S.F||!S.data.tests)return;
+  const g=groupOf(R.answer),name=R.candidates[R.sel],own=taxon(R.answer).tests||{};
+  const [test,answer]=S.data.followups[g]?["look:"+g,R.answer]:["streak",(own.streak||[])[0]];
+  delete R.answer;if(!answer)return;
+  setAnswer(R,test,answer);
+  R.sel=R.candidates.findIndex(c=>c.taxon===name.taxon);if(R.sel<0){R.candidates.push(name);R.sel=R.candidates.length-1}
+}
+function testCard(R,c){
+  const groups=[...new Set([groupOf(c.taxon),...answers(R).filter(t=>t.startsWith("look:")).map(t=>t.slice(5))])];
+  const tests=S.F.testsFor(S.data,groups),next=S.F.nextTest(S.data,answers(R).length?S.F.rerank(S.data,photoRanking(R),R.tests):photoRanking(R),R.tests||{},tests);
+  const card=el("div","card tests");
+  for(const t of tests){
+    const box=el("div","test"+(t.a.length===2&&!t.id.startsWith("look:")?" half":"")),q=el("div","q",t.q),ans=el("div","ans");
+    if(t.id===next)q.appendChild(el("span",null,"Try next"));
+    for(const a of t.a){const on=(R.tests||{})[t.id]===a.id,b=el("button",on?"sel":"",a.label);b.setAttribute("aria-pressed",on);
+      b.onclick=()=>{const y=()=>document.querySelector(".tests").getBoundingClientRect().top,was=y();
+        setAnswer(R,t.id,a.id);renderResult(true);$("res").scrollTop+=y()-was;if(S.fromCol)persistCurrent()};ans.appendChild(b)}
+    box.append(q,ans);card.appendChild(box);
+  }
+  return card;
+}
+function renderResult(stay){
+  const R=S.current;oldCheck(R);
   $("heroImg").src=R.hero||R.photo;
   $("delItem").style.display=S.fromCol?"grid":"none";
   $("save").style.display=S.fromCol||!(R.candidates.length||R.truth)?"none":"";
@@ -307,12 +345,13 @@ function renderResult(){
       sh.appendChild(alts);
     }
   }else{
-    const c=R.candidates[R.sel],t=taxon(c.taxon),checked=R.answer===c.taxon;
+    const c=R.candidates[R.sel],t=taxon(c.taxon),tested=answers(R).length>0,off=tested&&S.F?S.F.conflicts(S.data,c.taxon,R.tests):[];
     if(R.status==="demo")chips.appendChild(el("span","chip acc","Demo"));
-    if((R.status==="uncertain"||R.status==="unknown")&&!checked)chips.appendChild(el("span","chip acc","Uncertain"));
+    if(off.length)chips.appendChild(el("span","chip bad","Mismatch: "+off.map(x=>x.q).join(", ")));
+    else if(tested&&c.p>=.8)chips.appendChild(el("span","chip ok","Checked"));
+    else if(tested?c.p<.5:R.status==="uncertain"||R.status==="unknown")chips.appendChild(el("span","chip acc","Uncertain"));
     chips.appendChild(el("span","chip",t.category));
     if(t.class)chips.appendChild(el("span","chip",t.class));
-    if(checked)chips.appendChild(el("span","chip ok","Checked"));
     sh.appendChild(el("h1",null,t.name));
     if(pct(c)){
       const conf=el("div","conf"),bar=el("div","bar"),fill=el("i");fill.style.width=pct(c);bar.appendChild(fill);
@@ -325,15 +364,10 @@ function renderResult(){
       R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));
       sh.appendChild(alts);
     }
-    const f=S.data.followups[t.group];
-    if(f&&f.a.some(a=>a.taxon===c.taxon)){
-      sh.appendChild(el("h2",null,"Check"));
-      const card=el("div","card");card.appendChild(el("div","q",f.q));const ans=el("div","ans");
-      for(const a of f.a){const b=el("button",R.answer===a.taxon?"sel":"",a.label);b.onclick=()=>{
-        R.answer=a.taxon;R.candidates=R.candidates.filter(x=>x.p>0||x.taxon===a.taxon);let i=R.candidates.findIndex(x=>x.taxon===a.taxon);
-        if(i<0){R.candidates.push({taxon:a.taxon,p:0});i=R.candidates.length-1}
-        R.sel=i;renderResult();if(S.fromCol)persistCurrent()};ans.appendChild(b)}
-      card.appendChild(ans);sh.appendChild(card);
+    if(S.F&&S.data.tests){
+      const h=el("h2","h2row","Tests"),top=R.candidates[0];
+      if(tested)h.appendChild(el("span",null,taxon(top.taxon).name+" "+pct(top)));
+      sh.append(h,testCard(R,c));
     }
     const dl=el("dl","props card");
     for(const [k,v] of [["Composition",t.makeup],["Hardness",t.hardness],["Streak",t.streak],["Luster",t.luster],["Class",t.class]]){if(!v||v==="—")continue;dl.append(el("dt",null,k),el("dd",null,v))}
@@ -341,7 +375,7 @@ function renderResult(){
     const fc=el("div","chips");for(const x of t.features)fc.appendChild(el("span","chip",x));
     if(t.features.length)sh.append(el("h2",null,"Features"),fc);
   }
-  show("res");$("res").scrollTop=0;
+  show("res");if(!stay)$("res").scrollTop=0;
 }
 $("closeRes").onclick=()=>{if(S.fromCol){openCollection()}else show("cam")};
 $("retake").onclick=()=>show("cam");
@@ -390,7 +424,8 @@ function openPick(){
 async function saveLabel(truth,other){
   const R=S.current;
   try{await LAB.put({id:R.id,at:R.at,truth:truth||"other",other:other||"",form:R.form||"natural",
-    predicted:{status:R.status,top:(R.candidates||[]).filter(c=>c.p>0).slice(0,3).map(c=>({taxon:c.taxon,p:Math.round(c.p*1000)/1000}))},
+    tests:R.tests||{},
+    predicted:{status:R.status,top:[...(R.prior||R.candidates||[])].filter(c=>c.p>0).sort((a,b)=>b.p-a.p).slice(0,3).map(c=>({taxon:c.taxon,p:Math.round(c.p*1000)/1000}))},
     photo:R.big||R.hero||R.photo})}catch(e){toast("Storage failed");return}
   R.truth=truth||"other";R.other=other||"";$("pick").classList.remove("on");
   renderResult();if(!S.fromCol||await persistCurrent())toast("Labelled");
@@ -433,6 +468,7 @@ $("demoSw").onclick=()=>{S.demo=!S.demo;store.set(K.demo,S.demo);$("demoSw").set
 (async()=>{
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if($("cam").classList.contains("on"))startCam()});
   startCam();installModel();
+  import("./fieldtests.mjs").then(m=>{S.F=m}).catch(e=>console.error(e));
   while(!S.data){
     try{S.data=await (await fetch("data.json")).json()}
     catch(e){toast("Data failed to load");await new Promise(r=>setTimeout(r,3000))}
