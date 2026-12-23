@@ -32,7 +32,7 @@ Same test data must not both choose and confirm: types are chosen on test 1 only
   reported next to it.
 - Set D is scored once per library version.
 
-## Changes after the copy check, before any score (2026-12-23, 18:15 UTC)
+## Changes after the copy check, before any score (2026-12-23, 18:10 UTC)
 
 470 of 743 photos passed review. The copy check then found 53 of them already in the library: the Estonian museums
 publish the same pictures on Europeana, where D came from, and on Wikimedia Commons, where the library came from.
