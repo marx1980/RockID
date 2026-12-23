@@ -85,7 +85,7 @@ rock.impactite,Impactite,ROCK,rock_type,volcanic_glass,impact,,,,,,Shocked melte
 rock.fulgurite,Fulgurite,ROCK,rock_type,volcanic_glass,other,,,,,,Hollow glassy tube|Lightning in sand
 rock.meteorite-iron,Iron meteorite,ROCK,rock_type,meteorite,other,,,,,,Heavy dense metal|Magnetic|Widmanstatten pattern
 rock.meteorite-stone,Stony meteorite,ROCK,rock_type,meteorite,other,,,,,,Dark fusion crust|Metal flecks|Heavy
-rock.petrified-wood,Petrified wood,ROCK,rock_type,silica,other,,,,,,Wood grain in stone|Colourful quartz
+rock.petrified-wood,Petrified wood,ROCK,rock_type,silica,other,Microcrystalline quartz,6.5–7,—,—,Fossil,Wood grain in stone|Colourful quartz
 ore.pentlandite,Pentlandite,MINERAL,ore_mineral,metallic_sulfide,ore.nickel,"(Fe,Ni)9S8",3.5–4,Light bronze-brown,Metallic,Sulfide,Nickel ore|Bronze with pyrrhotite
 ore.garnierite,Garnierite,MINERAL,ore_mineral,green_nickel,ore.nickel,"(Ni,Mg)3Si2O5(OH)4",2–3,Pale green,Earthy,Silicate,Apple-green crust|Nickel ore
 ore.chalcocite,Chalcocite,MINERAL,ore_mineral,metallic_sulfide,ore.copper,Cu2S,2.5–3,Dark grey,Metallic,Sulfide,Dark grey lead-like|Tarnishes black

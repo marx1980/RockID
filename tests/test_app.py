@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 
+from packages.taxonomy.loader import released_taxa
 from services.app.build_data import build, check
+from services.model.released import released
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,11 +19,23 @@ def test_app_data_is_current_and_valid():
     assert check(data) == []
     assert json.loads((ROOT / "app/data.json").read_text()) == data
     core = [t for t in data["taxa"].values() if t.get("core")]
-    assert len(core) == 21 and all(t["hardness"] for t in core)
+    assert len(core) == 25 and all(t["hardness"] and t["makeup"] for t in core)
+
+
+def test_live_model_holds_exactly_the_released_types():
+    """build-model must not take in every type of reference.csv: that cost the live types 14 points (results/new_types/RESULT.md)."""
+    live = {i["t"] for i in json.loads((ROOT / "app/model/reference.json").read_text())["items"]}
+    assert live == set(released_taxa()) == {i for i, t in build()["taxa"].items() if t.get("core")}
+
+
+def test_only_photos_of_released_types_go_into_the_model(tmp_path):
+    (tmp_path / "in.csv").write_text("asset_id,taxon_id\na,min.quartz\nb,min.topaz\nc,min.labradorite\n")
+    assert released(tmp_path / "in.csv", tmp_path / "out.csv") == 2
+    assert [r["asset_id"] for r in csv.DictReader((tmp_path / "out.csv").open())] == ["a", "c"]
 
 
 def test_app_can_name_every_taxon_of_the_reference_set():
-    """A model is built from every row of reference.csv; the result screen needs a name for each."""
+    """The result screen needs a name for every type a photo can be labelled with."""
     with (ROOT / "data_manifests/reference/reference.csv").open(newline="", encoding="utf-8") as fh:
         used = {r["taxon_id"] for r in csv.DictReader(fh)}
     taxa = build()["taxa"]

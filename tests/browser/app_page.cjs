@@ -91,7 +91,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     }],
     ["your own label names the photo in the collection", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg);
-      await pg.click("#label"); assert.equal(await pg.locator("#pickList button").count(), 21);
+      await pg.click("#label"); assert.equal(await pg.locator("#pickList button").count(), 25);
       await pg.fill("#otherName", "Sulfur"); await pg.click("#otherOk"); await pg.waitForSelector(".chip.ok");
       await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol"); await shot(pg, "collection");
       assert.deepEqual(await titles(pg), ["Sulfur"]);

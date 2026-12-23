@@ -11,6 +11,9 @@ min.azurite,knife,blue,fizz|no,no
 min.muscovite,nail|coin,white,no,no
 min.biotite,nail|coin,white,no,no
 min.k-feldspar,none,white,no,no
+min.limonite,knife,yellow,no,no
+min.labradorite,none,white,no,no
+min.chrysocolla,coin|knife,white|green|blue,no,no
 rock.granite,none,white,no,no
 rock.basalt,none,white|black,no,no
 rock.limestone,coin|knife,white,fizz,no
@@ -20,3 +23,4 @@ rock.marble,coin|knife,white,fizz,no
 rock.slate,coin|knife,white|black,no,no
 rock.gneiss,none,white,no,no
 rock.quartzite,none,white,no,no
+rock.petrified-wood,none,white,no,no
