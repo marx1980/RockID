@@ -137,3 +137,14 @@ To test asking for 2-3 photos of one stone and the head-plus-similarity verdict,
 - promote compares pHash with all earlier reference photos, not only with those of the same run, and refuses a specimen already stored under another taxon.
 - build_site must stay free of third-party imports: review-site runs it on a bare Python. Every deploy since 2026-11-14 had failed on `httpx`. CI now builds the site before installing anything.
 - Browser checks for both pages run in CI (tests/browser). The image network is a stand-in there; reference data and ranking are real.
+
+## 2026-12-23 Field tests re-rank the matches (first part of P5)
+- The result screen has a Tests card: scratch, streak, vinegar, magnet, and the look check of the leading lookalike group. Each answer re-ranks all types the model knows, not only the three shown, and tapping it again takes it back. "Try next" marks the open test expected to settle the most.
+- Method: the photo's shares are the starting point and each answer multiplies them (Bayes). `packages/taxonomy/field_tests.csv` lists the answers each type can give; an empty cell means the test says nothing about that type. An answer counts as right 9 times out of 10, so one wrong answer lowers a type but never removes it. The 9 out of 10 is an assumption, not a measurement. The answers per type are standard reference values, to be checked by the Domain Curator.
+- Types the photo search did not return start at 0.003. That value fitted best on reference photos with the photographer held out; the shares themselves needed no correction there.
+- "Checked" now means at least 80% after a test with no answer against the type. "Mismatch" names the tests that speak against the type on screen.
+- Simulated effect (results/FIELD_TESTS.md): right first 41% without tests, 57% after one and 67% after two, if 10% of the answers are wrong. With 30% wrong answers the gain shrinks to 7 to 8 points. No challenge or OOD photo was used. Not measured with people.
+- The iron-oxide look check (streak colour) is dropped because the streak and magnet tests cover it. Photos checked in earlier versions keep their name and answer.
+- Label exports now carry the tests, and `predicted` stays the photo's own result, so real answers can be scored later.
+- Rejected: asking only about the three shown types (the right one is outside them in 30% of the cases) and hiding tests once answered (answers must stay visible to be taken back).
+- Not covered: the types added after mvp21 have no test answers yet, and a photo that is "Not identified" shows the tests only after one of the closest types is picked.
