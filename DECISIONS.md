@@ -150,3 +150,8 @@ To test asking for 2-3 photos of one stone and the head-plus-similarity verdict,
 - Rejected: asking only about the three shown types (the right one is outside them in 30% of the cases) and hiding tests once answered (answers must stay visible to be taken back).
 - Tried with the real image model on 22 crops from the curation sheets: 4 were refused as unusable, 6 came out as "Not identified", 12 were ranked and could be tested. The labels of those crops are unreviewed and the crops are small, so this shows that the parts work together, not how accurate they are.
 - Not covered: the types added after mvp21 have no test answers yet, and a photo that is "Not identified" shows the tests only after one of the closest types is picked.
+
+## 2026-12-23 A typical photo on every match card
+- Each card on the result screen shows the reference photo with the highest average similarity to all other natural-form photos of its type, on the identifier's own vectors (services/app/pick_photos.py). A tap on the chosen card opens it large under the user's photo, with the photographer and licence.
+- The vectors weigh shape and texture more than colour, and one photographer can dominate a type: K-feldspar came out as green amazonite, muscovite as a brown block. Marko agreed to swap those two by hand; packages/taxonomy/photo_choices.csv holds such choices and overrides the similarity.
+- The photos are copies in app/photos (720 px at most), not links to the museums' sites. build-model picks them again whenever the reference set changes; photos already there are not fetched again.

@@ -32,6 +32,8 @@ jobs:
         run: |
           ln -s "$PWD/tools/embed/node_modules" node_modules
           node tools/embed/embed.mjs data_manifests/reference/reference.csv asset_id app/model/reference
+      - name: Pick the typical photo of each type
+        run: python -m services.app.pick_photos app/model/reference data_manifests/reference/reference.csv app/photos
       - name: Calibrate on reference (leave one specimen out)
         run: python -m services.model.evaluate calibrate app/model/reference app/model/config.json results/loso.json
       - name: Embed challenge images (ids and URLs only, no labels)
@@ -68,6 +70,6 @@ jobs:
           git config user.name "rockid-model"
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "model/run-${{ github.run_id }}"
-          git add app/model results
+          git add app/model app/photos results
           git commit -m "Model data and baseline (run ${{ github.run_id }})"
           git push origin "model/run-${{ github.run_id }}"

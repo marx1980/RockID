@@ -1,7 +1,7 @@
 // Shared by the browser checks: a static server and headless Chrome.
 const fs = require("fs"), http = require("http"), path = require("path");
 const pw = (() => { try { return require("playwright"); } catch { return require("playwright-core"); } })();
-const TYPES = { ".html": "text/html", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 
 exports.serve = dir => new Promise(ok => {
   const s = http.createServer((q, r) => {
