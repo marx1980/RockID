@@ -18,6 +18,21 @@ def field_tests() -> tuple[list[dict], dict[str, dict[str, list[str]]]]:
     return tests, taxa
 
 
+# Added rocks have a family but no class; the app shows one of these, in the wording of properties.csv.
+ROCK_CLASSES = (("igneous.volcanic", "Igneous (extrusive)"), ("igneous", "Igneous (intrusive)"), ("sedimentary", "Sedimentary"),
+                ("metamorphic", "Metamorphic"), ("impact", "Impact"))
+
+
+def rock_class(family: str) -> str:
+    return next((name for start, name in ROCK_CLASSES if family.startswith(start)), "")
+
+
+def aliases() -> dict[str, list[str]]:
+    """Other names and varieties per taxon, which the catalog search also finds."""
+    with (TAXONOMY_DIR / "aliases.csv").open(newline="", encoding="utf-8") as fh:
+        return {r["taxon_id"]: r["also"].split("|") for r in csv.DictReader(fh)}
+
+
 def build() -> dict:
     tax = load_taxonomy()
     with (TAXONOMY_DIR / "properties.csv").open(newline="", encoding="utf-8") as fh:
@@ -28,6 +43,7 @@ def build() -> dict:
             answers = [a.split("=", 1) for a in r["answers"].split("|")]
             groups[r["confusion_group"]] = {"q": r["test"], "a": [{"label": l, "taxon": t} for l, t in answers]}
     tests, can = field_tests()
+    also = aliases()
     taxa = {}
     # The added taxa are listed too: a model built from the current reference set can name them.
     # `core` marks the mvp21 types, which are the ones offered in the label list.
@@ -36,7 +52,8 @@ def build() -> dict:
         taxa[tid] = {
             "name": t.canonical_name, "category": t.category.title(), "group": t.confusion_group,
             "makeup": p["formula_or_makeup"], "hardness": p["hardness"], "streak": p["streak"],
-            "luster": p["luster"], "class": p["class"], "features": [f for f in p["features"].split("|") if f],
+            "luster": p["luster"], "class": p["class"] or rock_class(p.get("family", "")), "features": [f for f in p["features"].split("|") if f],
+            **({"also": also[tid]} if tid in also else {}),
             **({"core": 1} if tid in tax else {}), **({"tests": can[tid]} if tid in can else {}),
         }
     return {"taxonomy_version": "mvp21-v1", "taxa": taxa, "followups": groups, "tests": tests}
@@ -58,6 +75,7 @@ def check(data: dict) -> list[str]:
             if not set(can) <= answers[test]:
                 problems.append(f"{tid}: unknown {test} answer in {can}")
     problems += [f"{tid}: field tests for an unknown taxon" for tid in field_tests()[1] if tid not in data["taxa"]]
+    problems += [f"{tid}: other names for an unknown taxon" for tid in aliases() if tid not in data["taxa"]]
     return problems
 
 

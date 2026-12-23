@@ -143,3 +143,8 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - Do not run build-model as it stands: it embeds all 214 types, which drops set A from 76% to 62% in the first three and B from 66% to 50%. It needs a list of released types first.
 - Europeana and the Natural History Museum had not been harvested for the 26 types; that run added 1,164 candidates.
 - Any later merge_round must be given the set D file along with A, B and the OOD sets.
+
+## Rock catalog in the app
+- Catalog button on the camera screen: all 221 types with photo, search (names, other names, class, features, formula) and a Minerals / Rocks filter; `app/catalog.mjs` searches, `packages/taxonomy/aliases.csv` holds the other names. "Photo ID" marks the types the model names.
+- Photos: `python -m services.app.catalog_photos <vectors> app`; 107 of the 200 types outside the model use a photo chosen by eye (`catalog_choices.csv`), the rest the most typical one. Run it again after a release of new types, so that their small photo is the match-card one.
+- Talc carbonate rock has no photo.

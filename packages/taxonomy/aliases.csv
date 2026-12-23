@@ -1,0 +1,83 @@
+taxon_id,also
+min.quartz,Amethyst|Citrine|Rose quartz|Smoky quartz|Milky quartz|Rock crystal|Rutilated quartz|Aventurine|Tiger's eye|Agate|Chalcedony|Onyx|Chrysoprase
+min.calcite,Iceland spar|Dogtooth spar
+min.pyrite,Fool's gold|Iron pyrite
+min.fluorite,Fluorspar
+min.gypsum,Selenite|Satin spar|Desert rose
+min.hematite,Specularite|Kidney ore|Haematite
+min.magnetite,Lodestone
+min.muscovite,White mica|Fuchsite|Sericite
+min.biotite,Black mica
+min.k-feldspar,Orthoclase|Microcline|Sanidine|Adularia|Amazonite|Moonstone
+rock.sandstone,Quartz arenite
+rock.gneiss,Augen gneiss|Orthogneiss|Paragneiss
+min.topaz,Imperial topaz
+min.cassiterite,Tinstone
+min.beryl,Emerald|Aquamarine|Morganite|Heliodor|Goshenite
+min.corundum,Ruby|Sapphire
+min.diopside,Chrome diopside
+min.albite,Cleavelandite
+min.spodumene,Kunzite|Hiddenite
+min.sphalerite,Zinc blende|Blackjack
+min.sulfur,Brimstone|Sulphur
+min.pyrargyrite,Dark ruby silver
+min.proustite,Light ruby silver
+min.andalusite,Chiastolite
+min.cuprite,Chalcotrichite
+min.limonite,Bog iron|Yellow ochre
+min.nephrite,Jade|Greenstone
+min.barite,Baryte|Heavy spar
+min.chrysoberyl,Alexandrite|Cat's eye
+min.kyanite,Disthene
+min.celestine,Celestite
+min.labradorite,Spectrolite
+min.pectolite,Larimar
+min.stibnite,Antimonite
+min.lapis-lazuli,Lazurite
+min.andradite,Garnet|Demantoid|Melanite|Topazolite
+min.chalcopyrite,Copper pyrite
+min.grossular,Garnet|Hessonite|Tsavorite
+min.almandine,Garnet
+min.pyrrhotite,Magnetic pyrite
+min.tourmaline,Schorl|Dravite
+min.elbaite,Tourmaline|Rubellite|Indicolite|Watermelon tourmaline
+min.vesuvianite,Idocrase
+min.titanite,Sphene
+min.bornite,Peacock ore
+min.analcime,Analcite
+min.galena,Lead glance
+min.spinel,Balas ruby
+rock.diabase,Dolerite
+rock.obsidian,Volcanic glass|Snowflake obsidian|Apache tears
+rock.scoria,Lava rock
+rock.conglomerate,Puddingstone
+rock.greywacke,Graywacke
+rock.lignite,Brown coal
+rock.anthracite,Hard coal
+rock.dolostone,Dolomite rock
+rock.tufa,Calcareous tufa
+rock.oolite,Oolitic limestone
+rock.jasper,Red jasper
+rock.diatomite,Diatomaceous earth|Kieselguhr
+rock.banded-iron-formation,BIF
+rock.gypsum-rock,Alabaster
+rock.rock-salt,Halite
+rock.phosphorite,Phosphate rock
+rock.caliche,Calcrete
+rock.serpentinite,Serpentine
+rock.soapstone,Steatite|Talc
+rock.jade-rock,Jade|Jadeite
+rock.novaculite,Arkansas stone
+rock.tektite,Moldavite|Australite
+rock.meteorite-stone,Chondrite
+rock.petrified-wood,Fossil wood|Silicified wood
+ore.chalcocite,Copper glance
+ore.cerussite,White lead ore
+ore.smithsonite,Zinc spar
+ore.hemimorphite,Calamine
+ore.wolframite,Hübnerite|Ferberite
+ore.argentite,Acanthite
+ore.pitchblende,Pitchblende
+ore.psilomelane,Romanechite
+ore.columbite-tantalite,Coltan
+ore.diamond,Bort
