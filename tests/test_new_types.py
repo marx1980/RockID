@@ -66,7 +66,8 @@ def test_freeze_reserves_cases_and_leaves_out_copies(tmp_path):
     first = list(csv.DictReader((tmp_path / "out.csv").open()))
     assert len(first) == 3
     (tmp_path / "leaks.json").write_text(json.dumps({"findings": [["near_duplicate", first[0]["case_id"], "ref", 0]]}))
-    freeze(tmp_path / "p.csv", tmp_path / "r.csv", tmp_path / "d.json", tmp_path / "out.csv", tmp_path / "leaks.json")
+    freeze(tmp_path / "p.csv", tmp_path / "r.csv", tmp_path / "d.json", tmp_path / "out.csv", tmp_path / "leaks.json", tmp_path / "photos.csv")
+    assert "min.galena" not in (tmp_path / "photos.csv").read_text()
     rows = list(csv.DictReader((tmp_path / "out.csv").open()))
     assert [r["case_id"] for r in rows] == [r["case_id"] for r in first[1:]]  # numbering does not move when a copy is dropped
     d = json.loads((tmp_path / "d.json").read_text())

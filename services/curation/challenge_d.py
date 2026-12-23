@@ -1,11 +1,12 @@
 """Challenge set D: single test photos for types that are not in the live app yet (docs/CHALLENGE_D.md).
 
   pool    candidates.csv decisions.json reference.csv types.txt out_pool.csv [--vault a.csv ...] [--c-review c.csv]
-  freeze  pool.csv review.csv decisions.json out_challenge_d.csv [--leaks leakage_check.json]
+  freeze  pool.csv review.csv decisions.json out_challenge_d.csv [--leaks leakage_check.json] [--photos out_photos.csv]
 
 A photo is eligible only if its photographer has no reference photo of ANY type and no case in another test set.
 A museum credited instead of a photographer is eligible only for types it supplies no reference photo of.
-One photo per stone. Truth labels go to the vault branch, never to main.
+One photo per stone. Truth labels go to the vault branch, never to main; --photos writes the list without labels
+that the runner needs to fetch, embed and compare the photos.
 """
 import argparse
 import csv
@@ -21,6 +22,7 @@ from services.curation.split import _h, _page
 from services.ingestion.candidates import CANDIDATE_COLUMNS, read_candidates
 from services.ingestion.decisions import load_decisions, save_decisions
 
+PHOTO_COLUMNS = ["case_id", "specimen_id", "source_url", "media_url"]
 PER_PHOTOGRAPHER, PER_MUSEUM, PER_TYPE = 3, 12, 60
 _NOISE = {"user", "own", "work", "photo", "by"}
 
@@ -112,7 +114,7 @@ def pool(candidates_csv, decisions_path, reference_csv, types, out_csv, vault=()
     return {"left_out": dict(why), "photos": len(picked), "per_type": {t: n[t] for t in types}}
 
 
-def freeze(pool_csv, review_csv, decisions_path, out_csv, leaks=None) -> dict:
+def freeze(pool_csv, review_csv, decisions_path, out_csv, leaks=None, photos=None) -> dict:
     """Approved pool photos become cases d0001...; copies of reference photos found by the leakage check are left out."""
     review = {r["candidate_id"]: r["decision"] for r in _rows(review_csv)}
     decisions = load_decisions(decisions_path)
@@ -126,10 +128,15 @@ def freeze(pool_csv, review_csv, decisions_path, out_csv, leaks=None) -> dict:
         w = csv.DictWriter(fh, fieldnames=CHALLENGE_COLUMNS)
         w.writeheader()
         w.writerows(rows)
+    if photos:
+        with Path(photos).open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=PHOTO_COLUMNS, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
     keep = {r["candidate_id"] for r in rows}
-    for cid, d in review.items():
-        if cid in {c.candidate_id for c in read_candidates(pool_csv)}:
-            decisions[cid] = "reserve" if cid in keep else "reject"
+    for c in read_candidates(pool_csv):
+        if c.candidate_id in review:
+            decisions[c.candidate_id] = "reserve" if c.candidate_id in keep else "reject"
     save_decisions(decisions_path, decisions)
     return {"cases": len(rows), "copies_left_out": len(leaked), "per_type": dict(Counter(r["ground_truth_id"] for r in rows))}
 
@@ -146,9 +153,10 @@ if __name__ == "__main__":
     for a in ("pool", "review", "decisions", "out"):
         f.add_argument(a)
     f.add_argument("--leaks")
+    f.add_argument("--photos")
     a = ap.parse_args()
     if a.cmd == "pool":
         r = pool(a.candidates, a.decisions, a.reference, Path(a.types).read_text().split(), a.out, a.vault, a.c_review)
     else:
-        r = freeze(a.pool, a.review, a.decisions, a.out, a.leaks)
+        r = freeze(a.pool, a.review, a.decisions, a.out, a.leaks, a.photos)
     print(json.dumps(r, indent=1))

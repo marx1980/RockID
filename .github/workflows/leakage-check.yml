@@ -2,6 +2,10 @@ name: leakage-check
 # Fingerprints the challenge images (sets A and B) and compares them with the reference set.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "check just this CSV (case_id, specimen_id, source_url, media_url; no labels) instead of sets A and B"
+        default: ""
 
 permissions:
   contents: write
@@ -26,9 +30,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Check
+        env:
+          ONLY: ${{ inputs.only }}
         run: |
           mkdir -p results
-          python -m services.curation.challenge_leakage data_manifests/reference/reference.csv results/leakage_check.json vault/challenge.csv vault/challenge_b.csv | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m services.curation.challenge_leakage data_manifests/reference/reference.csv results/leakage_check.json ${ONLY:-vault/challenge.csv vault/challenge_b.csv} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Push to a branch
         run: |
           git config user.name "rockid-check"
