@@ -1,0 +1,35 @@
+# Challenge set D: can the new types be released?
+
+Written 2026-12-23, before the current library was embedded and before any photo of D was reviewed. The 14 November
+library (4,285 photos) had been scored earlier, so the bar below was chosen knowing roughly where types landed then.
+
+## Question
+
+The live app names 21 types. 26 more types have 40 or more library photos (`data_manifests/candidates/new_types_26.txt`).
+Which of them are recognised well enough to add, without making the 21 worse?
+
+Sets A and B hold only live types, so they show the cost of adding types but not whether an added type works.
+
+## Two tests
+
+1. **Library test (chooses).** Each library photo is identified by the app's own ranking after every photo by its
+   photographer, or from its museum, is taken out. Uses all photos, so 40 or more per type.
+2. **Set D (confirms).** New photos the library has never seen, one per stone, from photographers with no library
+   photo of any type, or from museums that supply no library photo of that type. Reviewed by eye before scoring.
+   D never enters the library.
+
+Same test data must not both choose and confirm: types are chosen on test 1 only.
+
+## Rules, fixed in advance
+
+- A type passes test 1 if the right type is in the first three for at least 50% of its photos. It needs 20 photos
+  from 8 photographers or museums to be tested.
+- The weakest type below the bar is dropped and the rest is scored again, until all pass.
+- The 21 live types may lose at most 3 points of "in the first three" on test 1, and on A and B.
+- On D the selected types together must reach 50%. A selected type with at least 5 cases in D and under 30% is held back.
+- Set D is read without the library photos of the case's own museum, as in test 1: three Estonian museums supply most
+  of D and also photos of live types, and a shared backdrop would pull answers towards those. The plain reading is
+  reported next to it.
+- Set D is scored once per library version.
+
+Code: `services/curation/challenge_d.py` (photos), `services/model/new_types.py` (scores).
