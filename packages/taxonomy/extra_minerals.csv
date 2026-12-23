@@ -76,4 +76,4 @@ min.siderite,Siderite,MINERAL,species,carbonate,FeCO3,3.5–4,White,Vitreous to 
 min.analcime,Analcime,MINERAL,species,zeolite,NaAlSi2O6·H2O,5–5.5,White,Vitreous,Silicate,Round trapezohedral crystals|Colourless to white|Found in basalt cavities
 min.prehnite,Prehnite,MINERAL,species,phyllosilicate,Ca2Al2Si3O10(OH)2,6–6.5,White,Vitreous to pearly,Silicate,Pale green rounded masses|Botryoidal|Often in basalt
 min.bornite,Bornite,MINERAL,species,metallic_sulfide,Cu5FeS4,3,Greyish black,Metallic,Sulfide,Peacock iridescent tarnish|Bronze when fresh|Copper ore
-min.chrysocolla,Chrysocolla,MINERAL,species,copper_silicate,"(Cu,Al)2H2Si2O5(OH)4·nH2O",2–4,Pale blue-green,Vitreous to earthy,Silicate,"Blue-green crusts|Often with malachite|Fragile, scratched by a knife"
+min.chrysocolla,Chrysocolla,MINERAL,species,copper_carbonate,"(Cu,Al)2H2Si2O5(OH)4·nH2O",2–4,Pale blue-green,Vitreous to earthy,Silicate,"Blue-green crusts|Often with malachite|Fragile, scratched by a knife"

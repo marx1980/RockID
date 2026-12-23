@@ -64,6 +64,14 @@ def extra_taxa() -> dict[str, Taxon]:
     }
 
 
+def released_taxa() -> dict[str, Taxon]:
+    """The types the live app names: mvp21 and the added types listed in released.csv."""
+    with (TAXONOMY_DIR / "released.csv").open(newline="", encoding="utf-8") as fh:
+        added = [r["taxon_id"] for r in csv.DictReader(fh)]
+    extra = extra_taxa()
+    return {**load_taxonomy(), **{t: extra[t] for t in added}}
+
+
 def extra_taxon_ids() -> set[str]:
     """The reference manifest accepts these on top of the default taxonomy."""
     return set(extra_rows())

@@ -3,7 +3,7 @@
  "dtype": "q8",
  "dim": 768,
  "decision": {
-  "ood_similarity": 0.6540462136268616,
+  "ood_similarity": 0.6529265463352203,
   "accept_probability": 0.4,
   "min_margin": 0.1,
   "min_specimens": 1
@@ -11,8 +11,8 @@
  "calibrated_on": "reference leave-one-specimen-out",
  "target_selective_accuracy": 0.8,
  "met_target": true,
- "reference_photos": 2592,
- "date": "2026-11-13",
+ "reference_photos": 2841,
+ "date": "2026-12-23",
  "form": {
   "min_form_p": 0.6,
   "min_pool": 30

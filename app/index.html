@@ -79,6 +79,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .q{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;font-weight:600}.q span{color:var(--acc);font-weight:400}
 .ans{display:flex;flex-wrap:wrap;gap:8px}
 .ans button{flex:1 1 auto;min-height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:0 4px;font-size:14px;white-space:nowrap}
+.ans.six{display:grid;grid-template-columns:repeat(3,1fr)}
 .ans button.sel{border-color:var(--ok);color:var(--ok)}
 .props{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px}
 .props dt{color:var(--dim)}.props dd{text-align:right;overflow-wrap:anywhere}
@@ -381,7 +382,7 @@ function testCard(R,c){
   const tests=S.F.testsFor(S.data,groups),next=S.F.nextTest(S.data,answers(R).length?S.F.rerank(S.data,photoRanking(R),R.tests):photoRanking(R),R.tests||{},tests);
   const card=el("div","card tests");
   for(const t of tests){
-    const box=el("div","test"+(t.a.length===2&&!t.id.startsWith("look:")?" half":"")),q=el("div","q",t.q),ans=el("div","ans");
+    const box=el("div","test"+(t.a.length===2&&!t.id.startsWith("look:")?" half":"")),q=el("div","q",t.q),ans=el("div","ans"+(t.a.length>5?" six":""));
     if(t.id===next)q.appendChild(el("span",null,"Try next"));
     for(const a of t.a){const on=(R.tests||{})[t.id]===a.id,b=el("button",on?"sel":"",a.label);b.setAttribute("aria-pressed",on);
       b.onclick=()=>{const y=()=>document.querySelector(".tests").getBoundingClientRect().top,was=y();

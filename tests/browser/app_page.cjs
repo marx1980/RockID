@@ -91,7 +91,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     }],
     ["your own label names the photo in the collection", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg);
-      await pg.click("#label"); assert.equal(await pg.locator("#pickList button").count(), 21);
+      await pg.click("#label"); assert.equal(await pg.locator("#pickList button").count(), 25);
       await pg.fill("#otherName", "Sulfur"); await pg.click("#otherOk"); await pg.waitForSelector(".chip.ok");
       await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol"); await shot(pg, "collection");
       assert.deepEqual(await titles(pg), ["Sulfur"]);
@@ -236,11 +236,11 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     ["nothing is wider than a small phone", async () => {
       const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
       assert.ok(await pg.evaluate(() => document.getElementById("res").scrollWidth <= innerWidth));
-      for (const [g, font] of ["min.quartz", "min.calcite", "min.muscovite", "rock.granite", "rock.basalt", "min.azurite"].flatMap(g => [[g, "own"], [g, "wide"]])) {
+      for (const [g, font] of ["min.quartz", "min.calcite", "min.muscovite", "min.labradorite", "rock.granite", "rock.basalt", "min.azurite"].flatMap(g => [[g, "own"], [g, "wide"]])) {
         await rank(pg, { [g]: 1 });
         if (font === "wide") await pg.$$eval(".ans button", b => b.forEach(x => { x.style.letterSpacing = ".6px"; }));  // system fonts differ in width
         assert.deepEqual(await pg.$$eval(".test button", b => b.filter(x => x.scrollWidth > x.clientWidth || x.getBoundingClientRect().right > x.closest(".card").getBoundingClientRect().right - 8).map(x => x.textContent)), []);
-        assert.ok(await pg.$$eval(".ans", a => a.every(x => x.clientHeight < 60)), `answers of ${g} need more than one line in the ${font} font`);
+        assert.ok(await pg.$$eval(".ans", a => a.every(x => x.clientHeight < (x.classList.contains("six") ? 100 : 60))), `answers of ${g} need another line in the ${font} font`);
       }
     }],
   ]);

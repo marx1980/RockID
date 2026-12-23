@@ -8,7 +8,7 @@ select   Every library photo is identified by the app's own ranking after all ph
          are taken out, so each answer rests on other people's stones. The weakest new type below the bar is dropped
          and the rest is scored again until every type left passes. If the live types then lose more than allowed, the type
          whose removal gives them back the most is dropped until they don't.
-confirm  Scores separate test sets with the 21 live types alone and with the selected types added. Under "by_museum" the
+confirm  Scores separate test sets with the live types alone and with the selected types added. Under "by_museum" the
          selected types are set beside the live types' library photos from the same museum, scored without that museum.
 """
 import json
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from packages.taxonomy.loader import extra_taxa, load_taxonomy
+from packages.taxonomy.loader import extra_taxa, load_taxonomy, released_taxa
 from services.curation.challenge_d import _rows, collection_key
 from services.identifier.knn import FORM_DEFAULTS, Neighbor, ReferenceItem, aggregate
 from services.model.evaluate import load
@@ -81,7 +81,7 @@ def interval(p, n, z=1.96) -> tuple[float, float]:
 
 
 def select(prefix, reference_csv, types, out_json, out_md) -> dict:
-    lib, live, names = Library(prefix, reference_csv), set(load_taxonomy()), {**load_taxonomy(), **extra_taxa()}
+    lib, live, names = Library(prefix, reference_csv), set(released_taxa()), {**load_taxonomy(), **extra_taxa()}
     counts = {t: (int((lib.taxon == t).sum()), len(set(lib.coll[lib.taxon == t]))) for t in types}
     left = [t for t in types if counts[t][0] >= MIN_PHOTOS and counts[t][1] >= MIN_COLLECTIONS]
     pooled = lambda res, ts, k: rate([r for t in ts for r in res.get(t, [])], k)
@@ -127,7 +127,7 @@ def select(prefix, reference_csv, types, out_json, out_md) -> dict:
     lines = ["# New types: which are recognised well enough?", "",
              f"{len(lib.items)} library photos. Every photo is identified without any photo by its own photographer or museum.",
              f"Bar: right type in the first three for at least {pc(MIN_TOP3)} of photos.", "",
-             "| 21 live types | right first | in first three |", "|---|---|---|",
+             f"| {len(live)} live types | right first | in first three |", "|---|---|---|",
              *[f"| {n} | {pc(L[k][0])} | {pc(L[k][1])} |" for n, k in (("on their own", "alone"), ("with all tested types added", "with_all_tested"),
                                                                         ("with every type above the bar added", "with_all_that_passed"), ("with the selected types added", "with_selected"))],
              "", "| type | library photos | photographers, museums | in first three, all tested | in first three, selected | selected | mistaken for |", "|---|---|---|---|---|---|---|"]
@@ -139,7 +139,7 @@ def select(prefix, reference_csv, types, out_json, out_md) -> dict:
 
 
 def confirm(prefix, reference_csv, select_json, out_json, sets: dict[str, tuple[str, str]]) -> dict:
-    lib, live = Library(prefix, reference_csv), set(load_taxonomy())
+    lib, live = Library(prefix, reference_csv), set(released_taxa())
     chosen = json.loads(Path(select_json).read_text())
     groups = {"live": live, "live_and_selected": live | set(chosen["selected"]), "live_and_passed_the_bar": live | set(chosen["passed_the_bar"]), "live_and_all_tested": live | set(chosen["new_types"])}
     out = {}
