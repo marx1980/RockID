@@ -32,7 +32,7 @@ class Library:
         self.taxon = np.array([i.taxon_id for i in self.items])
         self.stone = np.array([i.specimen_id for i in self.items])
         self.form = np.array([i.form for i in self.items])
-        self.coll = np.array([collection_key(rows[i.asset_id]["author"], rows[i.asset_id]["source_name"]) for i in self.items])
+        self.coll = np.array([collection_key(*(rows[i.asset_id][k] for k in ("author", "source_name", "source_url"))) for i in self.items])
 
     def rank(self, sims, mask, k=50) -> list:
         """identify() from the app, over the photos in `mask`: vote on the form, then rank types within it."""
@@ -127,13 +127,15 @@ def confirm(prefix, reference_csv, select_json, out_json, sets: dict[str, tuple[
     for name, (emb, truth_csv) in sets.items():
         vec, meta = load(emb)
         cases = {r["case_id"]: r for r in _rows(truth_csv)}
-        coll = {c: collection_key(r["author"], r["source_name"]) for c, r in cases.items()}
+        coll = {c: collection_key(r["author"], r["source_name"], r["source_url"]) for c, r in cases.items()}
         out[name] = {}
         for reading in ("all_library_photos", "without_own_photographer_or_museum"):
             out[name][reading] = {}
             for g, ts in groups.items():
                 inside, rows, by = np.isin(lib.taxon, sorted(ts)), [], defaultdict(list)
                 for it, v in zip(meta["items"], vec):
+                    if it["id"] not in cases:  # embedded, then left out as a copy
+                        continue
                     mask = inside if reading == "all_library_photos" else inside & (lib.coll != coll[it["id"]])
                     ranked = lib.rank(lib.vec @ v, mask)
                     truth = cases[it["id"]]["ground_truth_id"]  # read after ranking

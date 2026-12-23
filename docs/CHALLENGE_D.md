@@ -32,4 +32,20 @@ Same test data must not both choose and confirm: types are chosen on test 1 only
   reported next to it.
 - Set D is scored once per library version.
 
+## Changes after the copy check, before any score (2026-12-23, 18:15 UTC)
+
+470 of 743 photos passed review. The copy check then found 53 of them already in the library: the Estonian museums
+publish the same pictures on Europeana, where D came from, and on Wikimedia Commons, where the library came from.
+
+- The 53 copies are out (0 to 2 of 64 pHash bits apart, same type). Another 32 matches were 6 to 8 bits apart, all with
+  a different type and a different stone, and stay in.
+- A museum named in a Commons file name now counts as the photo's museum, whoever uploaded it: Estonian Museum of
+  Natural History (174 library photos, 5 uploaders) and GeoDIL (298, 8 uploaders). Ivar Leidus (22) counts as TalTech,
+  which publishes his photos too. This applies to both tests.
+- By the existing rule, 50 more D photos from the Estonian Museum of Natural History are out: the library already has
+  its photos of those types. TalTech photos stay in where only a Leidus photo of that type is in the library, because the
+  main reading removes his photos.
+
+Set D is 367 photos. Autunite (1), vanadinite (2) and rhodochrosite (4) have too few for D to say anything about them.
+
 Code: `services/curation/challenge_d.py` (photos), `services/model/new_types.py` (scores).

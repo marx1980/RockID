@@ -1,7 +1,8 @@
 """Challenge set D: single test photos for types that are not in the live app yet (docs/CHALLENGE_D.md).
 
   pool    candidates.csv decisions.json reference.csv types.txt out_pool.csv [--vault a.csv ...] [--c-review c.csv]
-  freeze  pool.csv review.csv decisions.json out_challenge_d.csv [--leaks leakage_check.json] [--photos out_photos.csv]
+  freeze  pool.csv review.csv decisions.json out_challenge_d.csv [--reference reference.csv]
+          [--leaks leakage_check.json] [--photos out_photos.csv]
 
 A photo is eligible only if its photographer has no reference photo of ANY type and no case in another test set.
 A museum credited instead of a photographer is eligible only for types it supplies no reference photo of.
@@ -15,6 +16,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import unquote
 
 from packages.taxonomy.loader import extra_taxa, load_taxonomy
 from services.curation.apply import CHALLENGE_COLUMNS
@@ -24,7 +26,12 @@ from services.ingestion.decisions import load_decisions, save_decisions
 
 PHOTO_COLUMNS = ["case_id", "specimen_id", "source_url", "media_url"]
 PER_PHOTOGRAPHER, PER_MUSEUM, PER_TYPE = 3, 12, 60
+COPY_DISTANCE = 4  # of 64 pHash bits; in set D copies were 0 to 2 apart, chance look-alikes of other types 6 to 8
 _NOISE = {"user", "own", "work", "photo", "by"}
+# Collections photographed by several people and uploaded to Commons under the photographers' names
+_SHARED_COLLECTIONS = {"Estonian Museum of Natural History": "Europeana: The Estonian Museum of Natural History", "GeoDIL": "GeoDIL"}
+# Photographers whose Commons photos a museum also publishes as its own
+_ALSO_PUBLISHED_BY = {"ivar leidus": "Europeana: Department of Geology, TalTech"}
 
 
 def photographer_key(author: str, source: str) -> str:
@@ -44,9 +51,20 @@ def photographer_key(author: str, source: str) -> str:
     return " ".join(sorted(words - _NOISE or words))
 
 
-def collection_key(author: str, source: str) -> str:
+def museum_key(author: str, source: str, url: str) -> str:
+    """The museum a photo comes from: named in its Commons file name, or credited instead of a photographer."""
+    name = unquote(url or "").replace("_", " ")
+    for words, museum in _SHARED_COLLECTIONS.items():
+        if words in name:
+            return museum
+    return "" if photographer_key(author, source) else source
+
+
+def collection_key(author: str, source: str, url: str = "") -> str:
+    """Photos with the same key never vouch for each other: one museum, or else one photographer."""
     p = photographer_key(author, source)
-    return f"person:{p}" if p else f"museum:{source}"
+    m = museum_key(author, source, url) or _ALSO_PUBLISHED_BY.get(p, "")
+    return f"museum:{m}" if m else f"person:{p}"
 
 
 def _rows(path) -> list[dict]:
@@ -81,7 +99,7 @@ def pool(candidates_csv, decisions_path, reference_csv, types, out_csv, vault=()
         side += [(r["ground_truth_id"], r["author"], r["source_name"], r["specimen_id"], r["source_url"]) for r in _rows(path)]
     in_c = {r["candidate_id"] for r in _rows(c_review)} if c_review else set()
     people = {photographer_key(a, s) for _, a, s, _, _ in side} - {""}
-    museum_types = {(t, s) for t, a, s, _, _ in side if not photographer_key(a, s)}
+    museum_types = {(t, m) for t, a, s, _, u in side if (m := museum_key(a, s, u))}
     stones, pages = {x[3] for x in side}, {_page(x[4]) for x in side}
     names, why = _names(), Counter()
     queues: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
@@ -89,10 +107,10 @@ def pool(candidates_csv, decisions_path, reference_csv, types, out_csv, vault=()
     for c in sorted(cands, key=lambda c: _h(c.candidate_id)):
         if c.taxon_id not in types or c.proposed_usage == "rejected":
             continue
-        p = photographer_key(c.author, c.source_name)
+        p, m = photographer_key(c.author, c.source_name), museum_key(c.author, c.source_name, c.source_url)
         reason = ("decided" if c.candidate_id in decisions or c.candidate_id in in_c else
                   "photographer_in_use" if p and p in people else
-                  "museum_supplies_this_type" if not p and (c.taxon_id, c.source_name) in museum_types else
+                  "museum_supplies_this_type" if m and (c.taxon_id, m) in museum_types else
                   "stone_or_page_in_use" if c.specimen_hint in stones or _page(c.source_url) in pages else
                   "names_another_type" if names_another_type(c.title, c.taxon_id, names) else
                   "same_stone" if (c.taxon_id, c.specimen_hint) in seen_stone else "")
@@ -100,7 +118,7 @@ def pool(candidates_csv, decisions_path, reference_csv, types, out_csv, vault=()
             why[reason] += 1
             continue
         seen_stone.add((c.taxon_id, c.specimen_hint))
-        queues[c.taxon_id][collection_key(c.author, c.source_name)].append(c)
+        queues[c.taxon_id][collection_key(c.author, c.source_name, c.source_url)].append(c)
     picked = []
     for t, by in sorted(queues.items()):
         capped = [v[:PER_PHOTOGRAPHER if k.startswith("person:") else PER_MUSEUM] for k, v in sorted(by.items(), key=lambda kv: _h(t + kv[0]))]
@@ -114,16 +132,21 @@ def pool(candidates_csv, decisions_path, reference_csv, types, out_csv, vault=()
     return {"left_out": dict(why), "photos": len(picked), "per_type": {t: n[t] for t in types}}
 
 
-def freeze(pool_csv, review_csv, decisions_path, out_csv, leaks=None, photos=None) -> dict:
-    """Approved pool photos become cases d0001...; copies of reference photos found by the leakage check are left out."""
+def freeze(pool_csv, review_csv, decisions_path, out_csv, reference=None, leaks=None, photos=None) -> dict:
+    """Approved pool photos become cases d0001... Left out: copies of reference photos found by the leakage check, and
+    photos from a museum that supplies reference photos of the same type (undecided again, so a later round can use them)."""
     review = {r["candidate_id"]: r["decision"] for r in _rows(review_csv)}
     decisions = load_decisions(decisions_path)
-    leaked = {f[1] for f in json.loads(Path(leaks).read_text())["findings"]} if leaks else set()
+    found = json.loads(Path(leaks).read_text())["findings"] if leaks else []
+    copies = {f[1] for f in found if f[0] != "near_duplicate" or f[3] <= COPY_DISTANCE}
+    supplied = {(r["taxon_id"], museum_key(r["author"], r["source_name"], r["source_url"])) for r in _rows(reference)} if reference else set()
     chosen = [c for c in read_candidates(pool_csv) if review.get(c.candidate_id, "").startswith("approve")]
     rows = [{"case_id": f"d{n:04d}", "candidate_id": c.candidate_id, "ground_truth_id": c.taxon_id, "specimen_id": c.specimen_hint,
              "source_name": c.source_name, "source_url": c.source_url, "media_url": c.media_url, "author": c.author, "license": c.license}
             for n, c in enumerate(sorted(chosen, key=lambda c: _h(c.candidate_id)), start=1)]
-    rows = [r for r in rows if r["case_id"] not in leaked]
+    rows = [r for r in rows if r["case_id"] not in copies]
+    museum = {r["candidate_id"] for r in rows if (m := museum_key(r["author"], r["source_name"], r["source_url"])) and (r["ground_truth_id"], m) in supplied}
+    rows = [r for r in rows if r["candidate_id"] not in museum]
     with Path(out_csv).open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=CHALLENGE_COLUMNS)
         w.writeheader()
@@ -135,10 +158,12 @@ def freeze(pool_csv, review_csv, decisions_path, out_csv, leaks=None, photos=Non
             w.writerows(rows)
     keep = {r["candidate_id"] for r in rows}
     for c in read_candidates(pool_csv):
-        if c.candidate_id in review:
+        if c.candidate_id in museum:
+            decisions.pop(c.candidate_id, None)
+        elif c.candidate_id in review:
             decisions[c.candidate_id] = "reserve" if c.candidate_id in keep else "reject"
     save_decisions(decisions_path, decisions)
-    return {"cases": len(rows), "copies_left_out": len(leaked), "per_type": dict(Counter(r["ground_truth_id"] for r in rows))}
+    return {"cases": len(rows), "copies_left_out": len(copies), "museum_supplies_type": len(museum), "per_type": dict(Counter(r["ground_truth_id"] for r in rows))}
 
 
 if __name__ == "__main__":
@@ -152,11 +177,12 @@ if __name__ == "__main__":
     f = sub.add_parser("freeze")
     for a in ("pool", "review", "decisions", "out"):
         f.add_argument(a)
+    f.add_argument("--reference")
     f.add_argument("--leaks")
     f.add_argument("--photos")
     a = ap.parse_args()
     if a.cmd == "pool":
         r = pool(a.candidates, a.decisions, a.reference, Path(a.types).read_text().split(), a.out, a.vault, a.c_review)
     else:
-        r = freeze(a.pool, a.review, a.decisions, a.out, a.leaks, a.photos)
+        r = freeze(a.pool, a.review, a.decisions, a.out, a.reference, a.leaks, a.photos)
     print(json.dumps(r, indent=1))
