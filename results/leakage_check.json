@@ -1,0 +1,170 @@
+{
+ "challenge_checked": 324,
+ "not_fetched": [],
+ "by_reason": {
+  "near_duplicate": 11,
+  "same_specimen": 14
+ },
+ "findings": [
+  [
+   "near_duplicate",
+   "c0018",
+   "commons:83085939",
+   8
+  ],
+  [
+   "near_duplicate",
+   "c0021",
+   "commons:11420948",
+   8
+  ],
+  [
+   "near_duplicate",
+   "c0057",
+   "eu:/11624/TESTXGITXTAMGXGITXESTONIAXG27X984",
+   8
+  ],
+  [
+   "near_duplicate",
+   "c0170",
+   "si:nmnhmineralsciences_1324737:ark:/65665/m35dd5fc9d805548f2bb58e5feccedc994",
+   6
+  ],
+  [
+   "near_duplicate",
+   "b0010",
+   "commons:163476713",
+   8
+  ],
+  [
+   "same_specimen",
+   "b0018",
+   "commons:116582434",
+   32
+  ],
+  [
+   "near_duplicate",
+   "b0033",
+   "commons:18621439",
+   6
+  ],
+  [
+   "near_duplicate",
+   "b0042",
+   "commons:4851869",
+   6
+  ],
+  [
+   "near_duplicate",
+   "b0042",
+   "commons:97565052",
+   8
+  ],
+  [
+   "near_duplicate",
+   "b0043",
+   "commons:4851869",
+   8
+  ],
+  [
+   "near_duplicate",
+   "b0043",
+   "commons:84716608",
+   8
+  ],
+  [
+   "near_duplicate",
+   "b0049",
+   "commons:163476696",
+   8
+  ],
+  [
+   "same_specimen",
+   "b0050",
+   "commons:163481039",
+   30
+  ],
+  [
+   "same_specimen",
+   "b0070",
+   "commons:109251135",
+   28
+  ],
+  [
+   "same_specimen",
+   "b0070",
+   "commons:109251148",
+   36
+  ],
+  [
+   "same_specimen",
+   "b0070",
+   "commons:109251218",
+   34
+  ],
+  [
+   "same_specimen",
+   "b0070",
+   "commons:109254208",
+   14
+  ],
+  [
+   "same_specimen",
+   "b0071",
+   "commons:109251135",
+   34
+  ],
+  [
+   "same_specimen",
+   "b0071",
+   "commons:109251148",
+   30
+  ],
+  [
+   "same_specimen",
+   "b0071",
+   "commons:109251218",
+   22
+  ],
+  [
+   "same_specimen",
+   "b0071",
+   "commons:109254208",
+   26
+  ],
+  [
+   "same_specimen",
+   "b0072",
+   "commons:109251135",
+   34
+  ],
+  [
+   "same_specimen",
+   "b0072",
+   "commons:109251148",
+   34
+  ],
+  [
+   "same_specimen",
+   "b0072",
+   "commons:109251218",
+   32
+  ],
+  [
+   "same_specimen",
+   "b0072",
+   "commons:109254208",
+   38
+  ]
+ ],
+ "nearest_phash_distance_histogram": {
+  "6": 3,
+  "8": 6,
+  "10": 25,
+  "12": 58,
+  "14": 89,
+  "16": 99,
+  "18": 42,
+  "20": 2
+ }
+}
