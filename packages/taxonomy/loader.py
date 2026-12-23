@@ -6,6 +6,7 @@ from pathlib import Path
 TAXONOMY_DIR = Path(__file__).parent
 DEFAULT_TAXONOMY = "mvp21"
 CATEGORIES = {"MINERAL", "ROCK"}
+EXTRA_TAXONOMIES = ("extra_minerals", "extra_rocks_ores")
 
 
 @dataclass(frozen=True)
@@ -44,12 +45,25 @@ def confusion_pairs(taxonomy: dict[str, Taxon]) -> list[tuple[str, str]]:
     ]
 
 
-def extra_taxon_ids() -> set[str]:
-    """Taxa added after mvp21 (extra_minerals.csv, extra_rocks_ores.csv). The reference manifest accepts them."""
-    ids: set[str] = set()
-    for name in ("extra_minerals", "extra_rocks_ores"):
+@lru_cache
+def extra_rows() -> dict[str, dict[str, str]]:
+    """Taxa added after mvp21 (extra_minerals.csv, extra_rocks_ores.csv): taxon_id -> csv row."""
+    out: dict[str, dict[str, str]] = {}
+    for name in EXTRA_TAXONOMIES:
         path = TAXONOMY_DIR / f"{name}.csv"
         if path.exists():
             with path.open(newline="", encoding="utf-8") as fh:
-                ids |= {r["taxon_id"] for r in csv.DictReader(fh)}
-    return ids
+                out.update({r["taxon_id"]: r for r in csv.DictReader(fh)})
+    return out
+
+
+def extra_taxa() -> dict[str, Taxon]:
+    return {
+        tid: Taxon(tid, r["canonical_name"], r.get("category") or "MINERAL", r["rank"], r["confusion_group"])
+        for tid, r in extra_rows().items()
+    }
+
+
+def extra_taxon_ids() -> set[str]:
+    """The reference manifest accepts these on top of the default taxonomy."""
+    return set(extra_rows())

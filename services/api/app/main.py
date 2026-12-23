@@ -1,5 +1,7 @@
 import hashlib
 import os
+import struct
+import zlib
 from io import BytesIO
 from typing import Literal
 
@@ -52,16 +54,19 @@ def _decode(raw: bytes) -> Image.Image:
     try:
         with Image.open(BytesIO(raw)) as probe:
             fmt = probe.format
+            if fmt not in ALLOWED_FORMATS:
+                raise HTTPException(415, f"Unsupported image format {fmt}; use JPEG, PNG or WebP.")
+            # Pillow itself only refuses at twice MAX_IMAGE_PIXELS.
+            if probe.width * probe.height > Image.MAX_IMAGE_PIXELS:
+                raise HTTPException(413, "Image has too many pixels.")
             probe.verify()
-        if fmt not in ALLOWED_FORMATS:
-            raise HTTPException(415, f"Unsupported image format {fmt}; use JPEG, PNG or WebP.")
         img = Image.open(BytesIO(raw))
         img.load()
+        return ImageOps.exif_transpose(img).convert("RGB")
     except Image.DecompressionBombError:
         raise HTTPException(413, "Image has too many pixels.")
-    except (UnidentifiedImageError, OSError, SyntaxError):
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, struct.error, zlib.error):
         raise HTTPException(422, "Upload is not a readable image.")
-    return ImageOps.exif_transpose(img).convert("RGB")
 
 
 @app.post("/v1/identify", response_model=Identification)

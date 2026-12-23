@@ -75,3 +75,22 @@ def test_quality_gate():
     assert "too_small" in assess(sharp.resize((100, 100))).issues
     assert "blurry" in assess(Image.new("RGB", (400, 400), (120, 120, 120))).issues
     assert "too_dark" in assess(Image.new("RGB", (400, 400), (5, 5, 5))).issues
+
+
+def test_plain_backdrop_is_not_glare():
+    rng = np.random.default_rng(1)
+    rock = Image.fromarray(rng.integers(60, 190, (60, 80, 3), dtype=np.uint8)).resize((480, 360), Image.BICUBIC)
+    for backdrop in ((255, 255, 255), (0, 0, 0)):
+        photo = Image.new("RGB", (800, 600), backdrop)
+        photo.paste(rock, (160, 120))
+        assert assess(photo).ok
+    assert "clipped_exposure" in assess(Image.new("RGB", (800, 600), (255, 255, 255))).issues
+
+
+def test_pipeline_ranks_within_the_detected_form():
+    """Same rule as the app: a clearly polished photo is compared with polished references only."""
+    items = [ReferenceItem(f"p{i}", f"p{i}", "rock.marble", "polished") for i in range(30)]
+    items += [ReferenceItem("n0", "n0", "rock.granite", "natural")]
+    vecs = np.array([[1, 0.02 * (i % 3 + 1), 0] for i in range(30)] + [[1, 0.03, 0]], dtype=float)
+    out = Identifier(FakeEncoder([1, 0.03, 0]), ReferenceIndex(items, vecs), load_taxonomy()).identify(Image.new("RGB", (8, 8)))
+    assert [c["taxon_id"] for c in out["top_candidates"]] == ["rock.marble"]

@@ -9,7 +9,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from packages.taxonomy.loader import load_taxonomy
+from packages.taxonomy.loader import extra_taxa, load_taxonomy
 from services.ingestion.manifest import validate_file
 
 TAXONOMY_VERSION = os.getenv("TAXONOMY_VERSION", "mvp21-v1")
@@ -37,7 +37,9 @@ def ingest(conn, manifest: str | Path, taxonomy_name: str = "mvp21") -> IngestRe
     res = IngestResult()
     with conn.transaction():
         cur = conn.cursor()
-        for t in load_taxonomy(taxonomy_name).values():
+        used = {r["taxon_id"] for r in rows}
+        extra = [t for tid, t in extra_taxa().items() if tid in used]
+        for t in [*load_taxonomy(taxonomy_name).values(), *extra]:
             cur.execute(
                 """INSERT INTO taxa (taxon_id, canonical_name, category, rank, confusion_group, taxonomy_version)
                    VALUES (%s,%s,%s,%s,%s,%s)

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import httpx
 
-from packages.taxonomy.loader import TAXONOMY_DIR, load_taxonomy
+from packages.taxonomy.loader import TAXONOMY_DIR, extra_taxa, load_taxonomy
 from services.ingestion.candidates import read_candidates, write_candidates
 from services.ingestion.decisions import load_decisions
 from dataclasses import replace
@@ -28,18 +28,9 @@ PER_LOCALITY = 12
 FORM_SOURCES = {"commons-tumbled": "tumbled", "commons-polished": "polished"}
 
 
-EXTRA = TAXONOMY_DIR / "extra_minerals.csv"
-EXTRA_FILES = (EXTRA, TAXONOMY_DIR / "extra_rocks_ores.csv")
-
-
 def extra_info() -> dict[str, tuple[str, str]]:
-    """Taxa added after mvp21 (extra_minerals.csv, extra_rocks_ores.csv): taxon_id -> (name, category)."""
-    out: dict[str, tuple[str, str]] = {}
-    for path in EXTRA_FILES:
-        if path.exists():
-            with path.open(newline="", encoding="utf-8") as fh:
-                out.update({r["taxon_id"]: (r["canonical_name"], r.get("category") or "MINERAL") for r in csv.DictReader(fh)})
-    return out
+    """Taxa added after mvp21: taxon_id -> (name, category)."""
+    return {tid: (t.canonical_name, t.category) for tid, t in extra_taxa().items()}
 
 
 def extra_names() -> dict[str, str]:
@@ -168,7 +159,7 @@ def summarise(path: str | Path) -> str:
             d["specimens"].add(r.specimen_hint)
     lines = ["| taxon | candidates | proposed train | proposed reference-only | proposed rejected | usable specimens (hint) |",
              "|---|---|---|---|---|---|"]
-    for t in sorted(load_taxonomy()):
+    for t in sorted(set(load_taxonomy()) | set(by)):
         d = by.get(t, {"total": 0, "allowed_train": 0, "allowed_reference_only": 0, "rejected": 0, "specimens": set()})
         lines.append(f"| {t} | {d['total']} | {d['allowed_train']} | {d['allowed_reference_only']} | {d['rejected']} | {len(d['specimens'])} |")
     return "\n".join(lines)

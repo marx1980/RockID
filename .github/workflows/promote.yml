@@ -5,6 +5,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash  # adds pipefail: a failing script piped into tee fails the step
+
 jobs:
   promote:
     runs-on: ubuntu-latest

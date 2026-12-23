@@ -84,7 +84,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #colTop .round{background:var(--card)}
 #grid{flex:1;overflow-y:auto;padding:12px 12px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
 @media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
-.item{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left}
+.item{padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left}
 .item .ph{position:relative;padding-top:100%}
 .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item div.t{padding:10px 12px}.item b{display:block}.item span{font-size:13px;color:var(--dim)}
@@ -107,7 +107,8 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #otherRow{display:flex;gap:8px;margin-top:10px}
 #otherName{flex:1;height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:inherit;padding:0 12px;font-size:16px}
 #otherOk{height:48px;padding:0 18px;border-radius:12px;font-weight:600}
-#toast{position:fixed;left:50%;bottom:calc(var(--sb) + 100px);transform:translateX(-50%);background:rgba(20,20,22,.95);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;display:none;z-index:10}
+#toast{position:fixed;left:50%;bottom:calc(var(--sb) + 100px);transform:translateX(-50%);background:rgba(20,20,22,.95);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;display:none;z-index:10;white-space:nowrap}
+#toast button{margin:-8px -14px -8px 6px;padding:0 14px;min-height:40px;font-weight:600;color:var(--acc)}
 input[type=file]{display:none}
 </style>
 </head>
@@ -152,7 +153,7 @@ input[type=file]{display:none}
 </section>
 
 <div id="settings"><div class="panel">
-  <div class="row"><span>Demo results</span><button class="switch" id="demoSw" role="switch" aria-checked="false" aria-label="Demo results"></button></div>
+  <div class="row" id="demoRow"><span>Demo results</span><button class="switch" id="demoSw" role="switch" aria-checked="false" aria-label="Demo results"></button></div>
   <div class="row"><span>Labelled</span><span id="labCount" style="color:var(--dim)"></span></div>
   <div class="row"><button class="secondary" id="exportLab" style="width:100%;height:48px;border-radius:14px">Export</button></div>
   <div class="row"><span>Model</span><span id="modelName" style="color:var(--dim)"></span></div>
@@ -166,27 +167,35 @@ input[type=file]{display:none}
 const $=id=>document.getElementById(id);
 const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const K={col:"rockid.collection.v1",demo:"rockid.demo.v1"};
-const S={data:null,stream:null,track:null,torch:false,current:null,fromCol:null,demo:store.get(K.demo,false)};
+const S={data:null,stream:null,track:null,torch:false,current:null,fromCol:null,items:[],demo:store.get(K.demo,false)};
 const ISSUE={too_small:"Too small",blurry:"Blurry",too_dark:"Too dark",too_bright:"Too bright",clipped_exposure:"Glare"};
 
-function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",1600)}
+function toast(m,action,fn){const t=$("toast");t.textContent=m;t.style.display="block";
+  if(action){const b=el("button",null,action);b.onclick=()=>{t.style.display="none";fn()};t.appendChild(b)}
+  clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",action?5000:1600)}
 function show(id){for(const s of document.querySelectorAll(".screen"))s.classList.toggle("on",s.id===id);if(id==="cam")startCam();else stopCam()}
 
 /* ---------- camera ---------- */
+let camReq=0,camPending=0;  // a camera that opens after the user has moved on must be switched off again
 async function startCam(){
-  if(S.stream)return;
+  if(camPending||(S.track&&S.track.readyState==="live"))return;
+  stopCam();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){noCam();return}
+  const my=camPending=++camReq;
   try{
-    S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1440}},audio:false});
-    const v=$("video");v.srcObject=S.stream;await v.play().catch(()=>{});
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1440}},audio:false});
+    if(my!==camReq){for(const t of stream.getTracks())t.stop();return}
+    camPending=0;S.stream=stream;S.track=stream.getVideoTracks()[0];
+    S.track.onended=()=>{stopCam();if(!document.hidden&&$("cam").classList.contains("on"))startCam()};
+    const v=$("video");v.srcObject=stream;await v.play().catch(()=>{});
+    if(my!==camReq)return;
     $("noCam").style.display="none";$("frame").style.display="";$("shutter").style.visibility="visible";
-    S.track=S.stream.getVideoTracks()[0];
     const caps=S.track.getCapabilities?S.track.getCapabilities():{};
     $("torch").style.visibility=caps.torch?"visible":"hidden";
-  }catch(e){noCam()}
+  }catch(e){if(my===camReq){camPending=0;noCam()}}
 }
-function stopCam(){if(S.stream){for(const t of S.stream.getTracks())t.stop();S.stream=null;S.track=null;S.torch=false}}
-function noCam(){$("noCam").style.display="flex";$("frame").style.display="none";$("shutter").style.visibility="hidden"}
+function stopCam(){camReq++;camPending=0;if(S.stream){for(const t of S.stream.getTracks())t.stop();S.stream=null;S.track=null;S.torch=false}}
+function noCam(){$("torch").style.visibility="hidden";$("noCam").style.display="flex";$("frame").style.display="none";$("shutter").style.visibility="hidden"}
 $("torch").onclick=async()=>{if(!S.track)return;S.torch=!S.torch;try{await S.track.applyConstraints({advanced:[{torch:S.torch}]})}catch(e){S.torch=false}};
 $("shutter").onclick=()=>{
   const v=$("video");if(!v.videoWidth)return;
@@ -212,11 +221,13 @@ function quality(src){
   c.width=Math.max(3,Math.round(w*s));c.height=Math.max(3,Math.round(h*s));
   const x=c.getContext("2d");x.drawImage(src,0,0,c.width,c.height);
   const d=x.getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height,g=new Float32Array(W*H);
-  let sum=0,clip=0;
-  for(let i=0;i<W*H;i++){const v=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];g[i]=v;sum+=v;if(v<=2||v>=253)clip++}
+  // exposure counts only on the central half: a plain white or black backdrop is not glare
+  const qx=W>>2,qy=H>>2;let sum=0,clip=0;
+  for(let i=0;i<W*H;i++){const v=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2],px=i%W,py=(i-px)/W;g[i]=v;
+    if(px>=qx&&px<W-qx&&py>=qy&&py<H-qy){sum+=v;if(v<=2||v>=253)clip++}}
   let n=0,m=0,m2=0;
   for(let y=1;y<H-1;y++)for(let xx=1;xx<W-1;xx++){const i=y*W+xx,l=-4*g[i]+g[i-1]+g[i+1]+g[i-W]+g[i+W];n++;m+=l;m2+=l*l}
-  const sharp=n?m2/n-(m/n)**2:0,mean=sum/(W*H),clipped=clip/(W*H),issues=[];
+  const sharp=n?m2/n-(m/n)**2:0,area=(W-2*qx)*(H-2*qy),mean=sum/area,clipped=clip/area,issues=[];
   if(Math.min(w,h)<224)issues.push("too_small");
   if(sharp<20)issues.push("blurry");
   if(mean<35)issues.push("too_dark");else if(mean>225)issues.push("too_bright");
@@ -226,9 +237,15 @@ function quality(src){
 
 /* ---------- identification ---------- */
 function hashCanvas(c){const x=c.getContext("2d").getImageData(0,0,Math.min(64,c.width),Math.min(64,c.height)).data;let h=2166136261;for(let i=0;i<x.length;i+=7){h^=x[i];h=Math.imul(h,16777619)}return h>>>0}
+async function installModel(){
+  try{const m=await import("./model/model.mjs");await m.install()}catch(e){console.error(e)}
+  $("modelName").textContent=window.RockIDModel?window.RockIDModel.version:"None";
+  $("demoRow").style.display=window.RockIDModel?"none":"";  // demo results are only used without a model
+}
 async function identify(canvas){
+  if(!window.RockIDModel&&!S.demo)await installModel();
   if(window.RockIDModel){
-    try{return await window.RockIDModel.identify(canvas,f=>{$("scanPct").textContent="Model "+Math.round(f*100)+"%"})}
+    try{return await window.RockIDModel.identify(canvas,f=>{$("scanPct").textContent=f<1?"Model "+Math.round(f*100)+"%":""})}
     catch(e){console.error(e);return{status:"error",candidates:[]}}
   }
   if(!S.demo)return{status:"no_model",candidates:[]};
@@ -239,6 +256,10 @@ async function identify(canvas){
   return{status:"demo",candidates:[top,...alts].slice(0,4).map((t,i)=>({taxon:t,p:ps[i]}))}
 }
 async function analyze(canvas){
+  if(!S.data){toast("Loading");return}
+  try{await analyzeNow(canvas)}catch(e){console.error(e);toast("Failed");show("cam")}
+}
+async function analyzeNow(canvas){
   const url=canvas.toDataURL("image/jpeg",.9);
   $("scanImg").src=url;$("scanPct").textContent="";show("scan");
   const t0=performance.now();
@@ -256,98 +277,130 @@ async function analyze(canvas){
 
 /* ---------- result ---------- */
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+// A model can name a type that data.json does not describe yet.
+function taxon(id){return S.data.taxa[id]||{name:(id.split(".").pop().replace(/-/g," ")).replace(/^./,c=>c.toUpperCase()),category:id.startsWith("rock.")?"Rock":"Mineral",group:"",class:"",features:[]}}
+function pct(c){return c.p>0?Math.round(c.p*100)+"%":""}
+function unnamed(R){return !R.candidates.length||(R.status==="unknown"&&!R.answer&&!R.picked)}
+function truthName(R){return R.truth==="other"?R.other:taxon(R.truth).name}
+function itemName(R){return R.truth?truthName(R):R.status==="retake"||unnamed(R)?"Not identified":taxon(R.candidates[R.sel].taxon).name}
+function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":""));b.append(el("b",null,taxon(a.taxon).name),el("span",null,pct(a)||"Checked"));
+  b.onclick=()=>{R.sel=i;R.picked=true;renderResult();if(S.fromCol)persistCurrent()};return b}
 function renderResult(){
-  const R=S.current,T=S.data.taxa;
+  const R=S.current;
   $("heroImg").src=R.hero||R.photo;
   $("delItem").style.display=S.fromCol?"grid":"none";
-  $("save").style.display=S.fromCol||!R.candidates.length?"none":"";
+  $("save").style.display=S.fromCol||!(R.candidates.length||R.truth)?"none":"";
   const sh=$("sheet");sh.innerHTML="";
   const chips=el("div","chips");sh.appendChild(chips);
-  if(R.truth)chips.appendChild(el("span","chip ok","Labelled: "+(S.data.taxa[R.truth]?S.data.taxa[R.truth].name:R.other)));
+  if(R.truth)chips.appendChild(el("span","chip ok","Labelled: "+truthName(R)));
   if(R.status!=="retake"&&(R.form==="tumbled"||R.form==="polished"))chips.appendChild(el("span","chip acc",R.form==="tumbled"?"Tumbled":"Polished"));
   if(R.status==="retake"){
     for(const i of R.issues)chips.appendChild(el("span","chip bad",ISSUE[i]||i));
     sh.appendChild(el("h1",null,"Retake"));
-  }else if(!R.candidates.length||(R.status==="unknown"&&!R.answer)){
-    chips.appendChild(el("span","chip",R.status==="error"?"Offline":R.status==="unknown"?"Unknown":"No model"));
+  }else if(unnamed(R)){
+    chips.appendChild(el("span","chip",R.status==="error"?(navigator.onLine?"Model failed":"Offline"):R.status==="unknown"?"Unknown":"No model"));
     sh.appendChild(el("h1",null,"Not identified"));
     if(R.candidates.length){
       sh.appendChild(el("h2",null,"Closest"));
       const alts=el("div","alts");
-      R.candidates.forEach(a=>{const b=el("button","alt");b.append(el("b",null,T[a.taxon].name),el("span",null,Math.round(a.p*100)+"%"));b.onclick=()=>{R.answer=null;R.status="uncertain";R.sel=R.candidates.indexOf(a);renderResult()};alts.appendChild(b)});
+      R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,false)));
       sh.appendChild(alts);
     }
   }else{
-    const c=R.candidates[R.sel],t=T[c.taxon];
+    const c=R.candidates[R.sel],t=taxon(c.taxon),checked=R.answer===c.taxon;
     if(R.status==="demo")chips.appendChild(el("span","chip acc","Demo"));
-    if(R.status==="uncertain"&&!R.answer)chips.appendChild(el("span","chip acc","Uncertain"));
+    if((R.status==="uncertain"||R.status==="unknown")&&!checked)chips.appendChild(el("span","chip acc","Uncertain"));
     chips.appendChild(el("span","chip",t.category));
-    chips.appendChild(el("span","chip",t.class));
-    if(R.answer)chips.appendChild(el("span","chip ok","Checked"));
+    if(t.class)chips.appendChild(el("span","chip",t.class));
+    if(checked)chips.appendChild(el("span","chip ok","Checked"));
     sh.appendChild(el("h1",null,t.name));
-    const conf=el("div","conf"),bar=el("div","bar"),fill=el("i");fill.style.width=Math.round(c.p*100)+"%";bar.appendChild(fill);
-    conf.append(el("span",null,R.sel===0?"Best match":"Alternative"),bar,el("span",null,Math.round(c.p*100)+"%"));sh.appendChild(conf);
+    if(pct(c)){
+      const conf=el("div","conf"),bar=el("div","bar"),fill=el("i");fill.style.width=pct(c);bar.appendChild(fill);
+      conf.append(el("span",null,R.sel===0?"Best match":"Alternative"),bar,el("span",null,pct(c)));sh.appendChild(conf);
+    }
 
     if(R.candidates.length>1){
       sh.appendChild(el("h2",null,"Might also be"));
       const alts=el("div","alts");
-      R.candidates.forEach((a,i)=>{const b=el("button","alt"+(i===R.sel?" sel":""));b.append(el("b",null,T[a.taxon].name),el("span",null,Math.round(a.p*100)+"%"));b.onclick=()=>{R.sel=i;renderResult()};alts.appendChild(b)});
+      R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));
       sh.appendChild(alts);
     }
     const f=S.data.followups[t.group];
-    if(f){
+    if(f&&f.a.some(a=>a.taxon===c.taxon)){
       sh.appendChild(el("h2",null,"Check"));
       const card=el("div","card");card.appendChild(el("div","q",f.q));const ans=el("div","ans");
       for(const a of f.a){const b=el("button",R.answer===a.taxon?"sel":"",a.label);b.onclick=()=>{
-        R.answer=a.taxon;let i=R.candidates.findIndex(x=>x.taxon===a.taxon);
+        R.answer=a.taxon;R.candidates=R.candidates.filter(x=>x.p>0||x.taxon===a.taxon);let i=R.candidates.findIndex(x=>x.taxon===a.taxon);
         if(i<0){R.candidates.push({taxon:a.taxon,p:0});i=R.candidates.length-1}
         R.sel=i;renderResult();if(S.fromCol)persistCurrent()};ans.appendChild(b)}
       card.appendChild(ans);sh.appendChild(card);
     }
-    sh.appendChild(el("h2",null,"Properties"));
     const dl=el("dl","props card");
     for(const [k,v] of [["Composition",t.makeup],["Hardness",t.hardness],["Streak",t.streak],["Luster",t.luster],["Class",t.class]]){if(!v||v==="—")continue;dl.append(el("dt",null,k),el("dd",null,v))}
-    sh.appendChild(dl);
-    sh.appendChild(el("h2",null,"Features"));
-    const fc=el("div","chips");for(const x of t.features)fc.appendChild(el("span","chip",x));sh.appendChild(fc);
+    if(dl.children.length)sh.append(el("h2",null,"Properties"),dl);
+    const fc=el("div","chips");for(const x of t.features)fc.appendChild(el("span","chip",x));
+    if(t.features.length)sh.append(el("h2",null,"Features"),fc);
   }
   show("res");$("res").scrollTop=0;
 }
 $("closeRes").onclick=()=>{if(S.fromCol){openCollection()}else show("cam")};
 $("retake").onclick=()=>show("cam");
-$("save").onclick=()=>{
-  const items=store.get(K.col,[]),R=S.current,rec={...R};delete rec.hero;delete rec.big;
-  items.unshift(rec);
-  if(!store.set(K.col,items.slice(0,200))){toast("Storage full");return}
-  updateBadge();toast("Saved");show("cam");
+/* ---------- storage: labels and collection, on this phone only ---------- */
+function idb(name,kind){return{db:null,
+  open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore(kind,{keyPath:"id"});
+    r.onsuccess=()=>{r.result.onclose=()=>{this.db=null};ok(r.result)};r.onerror=()=>no(r.error)}).catch(e=>{this.db=null;throw e}))},
+  async tx(mode,fn,again){const d=await this.open();let t;
+    try{t=d.transaction(kind,mode)}catch(e){if(again)throw e;this.db=null;return this.tx(mode,fn,true)}  // the phone may drop the connection in the background
+    return new Promise((ok,no)=>{const q=fn(t.objectStore(kind));t.oncomplete=()=>ok(q&&q.result);t.onabort=()=>no(t.error)})},
+  put(...recs){return this.tx("readwrite",s=>{for(const r of recs)s.put(r)})},del(id){return this.tx("readwrite",s=>s.delete(id))},
+  all(){return this.tx("readonly",s=>s.getAll())},count(){return this.tx("readonly",s=>s.count())}}}
+const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items");
+const byDate=(a,b)=>a.at<b.at?1:-1;
+async function loadCollection(){
+  const old=store.get(K.col,[]);  // saved by earlier versions in localStorage, which holds only a few MB
+  try{if(old.length){await COL.put(...old);localStorage.removeItem(K.col)}S.items=(await COL.all()).sort(byDate)}
+  catch(e){console.error(e);S.items=old}
+  updateBadge();
+}
+const colReady=loadCollection();
+function bare(R){const rec={...R};delete rec.hero;delete rec.big;return rec}
+async function keep(R){  // add or replace one item
+  await colReady;const rec=bare(R);
+  try{await COL.put(rec)}catch(e){console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":"Storage failed");return false}
+  S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();return true;
+}
+$("save").onclick=async()=>{const R=S.current;if(await keep(R)){toast("Saved");if(S.current===R)show("cam")}};
+function persistCurrent(){return keep(S.current)}
+$("delItem").onclick=async()=>{
+  const rec=S.current;
+  try{await COL.del(rec.id)}catch(e){console.error(e);toast("Storage failed");return}
+  S.items=S.items.filter(x=>x.id!==rec.id);updateBadge();openCollection();
+  toast("Deleted","Undo",async()=>{if(await keep(rec)&&$("col").classList.contains("on"))openCollection()});
 };
-function persistCurrent(){const items=store.get(K.col,[]),i=items.findIndex(x=>x.id===S.current.id);if(i>=0){const rec={...S.current};delete rec.hero;delete rec.big;items[i]=rec;store.set(K.col,items)}}
-$("delItem").onclick=()=>{const items=store.get(K.col,[]).filter(x=>x.id!==S.current.id);store.set(K.col,items);updateBadge();openCollection()};
 
 /* ---------- labels (your own photos, kept on this phone until exported) ---------- */
-const LAB={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open("rockid",1);r.onupgradeneeded=()=>r.result.createObjectStore("labels",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
-  async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction("labels",mode),q=fn(t.objectStore("labels"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})},
-  put(rec){return this.tx("readwrite",s=>s.put(rec))},all(){return this.tx("readonly",s=>s.getAll())},count(){return this.tx("readonly",s=>s.count())}};
 function openPick(){
   const R=S.current,list=$("pickList");list.innerHTML="";$("otherName").value="";
   const guess=R.candidates&&R.candidates[R.sel]?R.candidates[R.sel].taxon:null;
-  Object.entries(S.data.taxa).sort((a,b)=>a[1].category.localeCompare(b[1].category)||a[1].name.localeCompare(b[1].name)).forEach(([id,t])=>{
+  const offered=new Set([R.truth,...(R.candidates||[]).map(c=>c.taxon)]);
+  Object.entries(S.data.taxa).filter(([id,t])=>t.core||offered.has(id)).sort((a,b)=>a[1].category.localeCompare(b[1].category)||a[1].name.localeCompare(b[1].name)).forEach(([id,t])=>{
     const b=el("button",id===(R.truth||guess)?"sel":"",t.name);b.onclick=()=>saveLabel(id,"");list.appendChild(b)});
   $("pick").classList.add("on");
 }
 async function saveLabel(truth,other){
   const R=S.current;
   try{await LAB.put({id:R.id,at:R.at,truth:truth||"other",other:other||"",form:R.form||"natural",
-    predicted:{status:R.status,top:(R.candidates||[]).slice(0,3).map(c=>({taxon:c.taxon,p:Math.round(c.p*1000)/1000}))},
+    predicted:{status:R.status,top:(R.candidates||[]).filter(c=>c.p>0).slice(0,3).map(c=>({taxon:c.taxon,p:Math.round(c.p*1000)/1000}))},
     photo:R.big||R.hero||R.photo})}catch(e){toast("Storage failed");return}
   R.truth=truth||"other";R.other=other||"";$("pick").classList.remove("on");
-  if(S.fromCol)persistCurrent();renderResult();toast("Labelled");
+  renderResult();if(!S.fromCol||await persistCurrent())toast("Labelled");
 }
 $("label").onclick=openPick;
 $("pick").onclick=e=>{if(e.target.id==="pick")$("pick").classList.remove("on")};
 $("otherOk").onclick=()=>{const n=$("otherName").value.trim();if(n)saveLabel("other",n)};
 $("exportLab").onclick=async()=>{
-  const items=await LAB.all();if(!items.length){toast("Nothing yet");return}
+  let items;try{items=await LAB.all()}catch(e){toast("Storage failed");return}
+  if(!items.length){toast("Nothing yet");return}
   const body=JSON.stringify({app:"rockid-labels",v:1,model:window.RockIDModel?window.RockIDModel.version:"",items});
   const file=new File([body],"rockid-labels-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -356,15 +409,16 @@ $("exportLab").onclick=async()=>{
 async function refreshLabCount(){try{$("labCount").textContent=await LAB.count()}catch(e){$("labCount").textContent="0"}}
 
 /* ---------- collection ---------- */
-function updateBadge(){const n=store.get(K.col,[]).length,b=$("badge");b.textContent=n;b.style.display=n?"grid":"none"}
+function updateBadge(){const n=S.items.length,b=$("badge");b.textContent=n;b.style.display=n?"grid":"none"}
 function openCollection(){
-  const items=store.get(K.col,[]),g=$("grid");g.innerHTML="";
+  if(!S.data){toast("Loading");return}
+  const items=S.items,g=$("grid");g.innerHTML="";
   $("colCount").textContent=items.length||"";$("empty").style.display=items.length?"none":"flex";g.style.display=items.length?"grid":"none";
   for(const it of items){
     const b=el("button","item"),ph=el("div","ph"),im=el("img");im.src=it.photo;im.alt="";ph.appendChild(im);
-    const c=it.candidates[it.sel],t=el("div","t");
-    t.append(el("b",null,c?S.data.taxa[c.taxon].name:"Not identified"),el("span",null,new Date(it.at).toLocaleDateString()));
-    b.append(ph,t);b.onclick=()=>{S.current={...it};S.fromCol=true;renderResult()};g.appendChild(b);
+    const t=el("div","t");
+    t.append(el("b",null,itemName(it)),el("span",null,new Date(it.at).toLocaleDateString()));
+    b.append(ph,t);b.onclick=()=>{S.current={...it,candidates:[...it.candidates]};S.fromCol=true;renderResult()};g.appendChild(b);
   }
   show("col");
 }
@@ -377,12 +431,13 @@ $("demoSw").onclick=()=>{S.demo=!S.demo;store.set(K.demo,S.demo);$("demoSw").set
 
 /* ---------- boot ---------- */
 (async()=>{
-  try{S.data=await (await fetch("data.json")).json()}catch(e){toast("Data failed to load");return}
-  $("taxVer").textContent=S.data.taxonomy_version;
-  try{const m=await import("./model/model.mjs");await m.install()}catch(e){}
-  $("modelName").textContent=window.RockIDModel?window.RockIDModel.version:"None";
-  updateBadge();startCam();
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if($("cam").classList.contains("on"))startCam()});
+  startCam();installModel();
+  while(!S.data){
+    try{S.data=await (await fetch("data.json")).json()}
+    catch(e){toast("Data failed to load");await new Promise(r=>setTimeout(r,3000))}
+  }
+  $("taxVer").textContent=S.data.taxonomy_version;
 })();
 </script>
 </body>

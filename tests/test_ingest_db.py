@@ -76,6 +76,15 @@ def test_ingest_is_idempotent(tmp_path, conn):
 
 
 @needs_db
+def test_added_taxa_are_stored_with_their_photos(tmp_path, conn):
+    manifest = _build_manifest(tmp_path)
+    manifest.write_text(manifest.read_text().replace("rock.granite", "min.galena").replace("min.calcite", "min.galena"))
+    res = ingest(conn, manifest)
+    assert (res.taxa, res.assets_inserted) == (22, 3)
+    assert conn.execute("select canonical_name from taxa where taxon_id='min.galena'").fetchone() == ("Galena",)
+
+
+@needs_db
 def test_invalid_manifest_never_touches_db(tmp_path, conn):
     manifest = _build_manifest(tmp_path)
     manifest.write_text(manifest.read_text().replace("allowed_train", "pending", 1))

@@ -6,13 +6,21 @@ const TJS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
 const here = p => new URL(p, import.meta.url).href;
 let loading = null;
 
-async function load(onProgress) {
-  const [lib, cfg, meta, buf] = await Promise.all([
+async function get(name, options) {
+  const r = await fetch(here(name), options);
+  if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+  return r;
+}
+
+async function load(cfg, onProgress) {
+  // The version keeps a cached file of an older model from being mixed with the new ones.
+  const v = `?v=${cfg.date}-${cfg.reference_photos}`;
+  const [lib, meta, buf] = await Promise.all([
     import(TJS),
-    fetch(here("config.json")).then(r => r.json()),
-    fetch(here("reference.json")).then(r => r.json()),
-    fetch(here("reference.f32")).then(r => r.arrayBuffer()),
+    get("reference.json" + v).then(r => r.json()),
+    get("reference.f32" + v).then(r => r.arrayBuffer()),
   ]);
+  if (buf.byteLength !== meta.items.length * meta.dim * 4) throw new Error("reference vectors and labels do not match");
   lib.env.allowLocalModels = false;
   const files = {};
   const progress_callback = e => {
@@ -28,23 +36,22 @@ async function load(onProgress) {
     lib.AutoProcessor.from_pretrained(MODEL_ID, { progress_callback }),
   ]);
   const items = meta.items.map(it => ({ a: it.id, s: it.s, t: it.t, f: it.f || "natural" }));
-  return { lib, cfg, model, processor, index: new ReferenceIndex(new Float32Array(buf), items, meta.dim) };
+  return { lib, model, processor, index: new ReferenceIndex(new Float32Array(buf), items, meta.dim) };
 }
 
 export async function install() {
-  const r = await fetch(here("config.json"));
-  if (!r.ok) return false;
-  const cfg = await r.json();
+  const cfg = await (await get("config.json", { cache: "no-cache" })).json();
   window.RockIDModel = {
     version: `DINOv2-small ${cfg.dtype} · ${cfg.reference_photos}`,
     async identify(canvas, onProgress) {
-      if (!loading) loading = load(onProgress).catch(e => { loading = null; throw e; });
+      if (!loading) loading = load(cfg, onProgress).catch(e => { loading = null; throw e; });
       const m = await loading;
+      onProgress && onProgress(1);
       const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
       const image = await m.lib.RawImage.fromBlob(blob);
       const v = await embed(m.model, m.processor, image);
-      const r = identify(m.index, v, 50, m.cfg.form);
-      const d = decide(r.cands, m.cfg.decision);
+      const r = identify(m.index, v, 50, cfg.form);
+      const d = decide(r.cands, cfg.decision);
       return { status: d.status, form: r.form, candidates: d.candidates.map(c => ({ taxon: c.taxon, p: c.p })) };
     },
   };

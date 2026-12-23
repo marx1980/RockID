@@ -1,0 +1,139 @@
+// Drives the identify app at phone size: node tests/browser/app_page.cjs <app folder> [screenshot folder]
+// The image network is a stand-in (it returns the vector the check asks for); reference data, ranking,
+// verdict and screens are the real ones.
+const assert = require("assert"), path = require("path");
+const { serve, launch, checks } = require("./common.cjs");
+const [dir, shots] = process.argv.slice(2);
+
+const LIB = `
+export const env = {};
+export const RawImage = { fromBlob: async b => b };
+export const AutoProcessor = { from_pretrained: async () => async () => ({}) };
+export const AutoModel = { from_pretrained: async () => async () => ({ last_hidden_state: { data: window.__vec, dims: [1, 2, 384] } }) };`;
+
+(async () => {
+  const site = await serve(dir), browser = await launch();
+  const open = async (opt = {}) => {
+    const ctx = await browser.newContext({ viewport: opt.size || { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["camera"] });
+    const pg = await ctx.newPage();
+    pg.setDefaultTimeout(8000);
+    pg.errors = []; pg.on("pageerror", e => pg.errors.push(String(e)));
+    let blocked = opt.failLib || 0;
+    await pg.route("https://cdn.jsdelivr.net/**", r => blocked-- > 0 ? r.abort() : r.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: LIB }));
+    if (opt.routes) await opt.routes(pg);
+    if (opt.init) await pg.addInitScript(opt.init, opt.arg);
+    await pg.goto(site.url);
+    await pg.waitForFunction(() => document.getElementById("modelName").textContent.length > 0);
+    return pg;
+  };
+  // Photo n of the reference set as the query (its own vector), or an unrelated vector.
+  const query = (pg, n) => pg.evaluate(async n => {
+    if (n === null) { window.__vec = Float32Array.from({ length: 768 }, (_, i) => Math.sin(i * 12.9898) * 43758.5453 % 1); return null; }
+    const buf = await (await fetch("model/reference.f32")).arrayBuffer();
+    window.__vec = new Float32Array(buf, n * 768 * 4, 768).slice();
+    return (await (await fetch("model/reference.json")).json()).items[n].t;
+  }, n);
+  const photo = async (pg, bg) => {
+    const b64 = await pg.evaluate(bg => {
+      const c = document.createElement("canvas"); c.width = 1200; c.height = 900; const x = c.getContext("2d");
+      x.fillStyle = bg || "#888"; x.fillRect(0, 0, 1200, 900);
+      for (let i = 0; i < 9000; i++) { const g = 60 + Math.random() * 130; x.fillStyle = `rgb(${g},${g * .9},${g * .8})`; x.fillRect(250 + Math.random() * 690, 180 + Math.random() * 530, 12, 12); }
+      return c.toDataURL("image/jpeg", .9).split(",")[1];
+    }, bg);
+    await pg.setInputFiles("#fileAny", { name: "rock.jpg", mimeType: "image/jpeg", buffer: Buffer.from(b64, "base64") });
+    await pg.waitForSelector("#res.on");
+  };
+  const text = (pg, s) => pg.textContent(s), shot = (pg, n) => shots && pg.screenshot({ path: path.join(shots, n + ".png") });
+  const titles = pg => pg.$$eval(".item b", b => b.map(x => x.textContent));
+  const reopen = async pg => { await pg.reload(); await pg.waitForFunction(() => document.getElementById("modelName").textContent.length > 0); await pg.click("#openCol"); await pg.waitForSelector("#col.on"); };
+  const legacy = n => ({ id: "old" + n, at: `2026-11-${String(n % 28 + 1).padStart(2, "0")}T10:00:00Z`, photo: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", status: "identified", form: "natural", candidates: [{ taxon: "min.pyrite", p: .8 }], issues: [], answer: null, sel: 0 });
+
+  const failed = await checks([
+    ["photo is identified, saved and still there after a reload", async () => {
+      const pg = await open(), t = await query(pg, 0);
+      await photo(pg); await shot(pg, "result");
+      assert.equal(await pg.evaluate(t => document.querySelector("#sheet h1").textContent === S.data.taxa[t].name, t), true);
+      await pg.click("#save"); await pg.waitForSelector("#cam.on");
+      await reopen(pg); assert.equal((await titles(pg)).length, 1);
+      assert.deepEqual(pg.errors, []);
+    }],
+    ["rock on a plain white or black background is not refused", async () => {
+      const pg = await open(); await query(pg, 0);
+      for (const bg of ["#fff", "#000"]) { await photo(pg, bg); assert.notEqual(await text(pg, "#sheet h1"), "Retake"); await pg.click("#retake"); }
+    }],
+    ["camera that opens late is switched off again", async () => {
+      const pg = await open({ init: () => {
+        const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); window.__tracks = [];
+        navigator.mediaDevices.getUserMedia = async c => { const s = await real(c); await new Promise(r => setTimeout(r, 1500)); window.__tracks.push(...s.getTracks()); return s; };
+      } });
+      await pg.evaluate(() => S.data || new Promise(r => setTimeout(r, 300)));
+      await pg.click("#openCol"); await pg.waitForSelector("#col.on"); await pg.waitForTimeout(1900);
+      assert.deepEqual(await pg.evaluate(() => window.__tracks.filter(t => t.readyState === "live").length), 0);
+      await pg.click("#closeCol"); await pg.waitForFunction(() => document.getElementById("video").videoWidth > 0 && S.track && S.track.readyState === "live");
+    }],
+    ["not-identified photo is not listed under a name; picking one is kept", async () => {
+      const pg = await open(); await query(pg, null); await photo(pg); await shot(pg, "unknown");
+      assert.equal(await text(pg, "#sheet h1"), "Not identified");
+      await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol");
+      assert.deepEqual(await titles(pg), ["Not identified"]);
+      await pg.click(".item"); const pick = await text(pg, ".alt b"); await pg.click(".alt");
+      assert.equal(await text(pg, "#sheet h1"), pick);
+      await pg.click("#closeRes"); assert.deepEqual(await titles(pg), [pick]);
+      await reopen(pg); assert.deepEqual(await titles(pg), [pick]);
+    }],
+    ["your own label names the photo in the collection", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await pg.click("#label"); assert.equal(await pg.locator("#pickList button").count(), 21);
+      await pg.fill("#otherName", "Sulfur"); await pg.click("#otherOk"); await pg.waitForSelector(".chip.ok");
+      await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol"); await shot(pg, "collection");
+      assert.deepEqual(await titles(pg), ["Sulfur"]);
+    }],
+    ["'Checked' belongs to the answer only, and an unranked answer shows no 0%", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await pg.evaluate(() => { S.current.status = "uncertain"; S.current.candidates = [{ taxon: "min.quartz", p: .6 }, { taxon: "min.calcite", p: .4 }]; S.current.sel = 0; S.current.answer = null; renderResult(); });
+      await pg.click(".ans button:has-text('Waxy')");
+      assert.equal(await text(pg, "#sheet h1"), "Chert"); await shot(pg, "checked");
+      assert.ok(!(await text(pg, "#sheet")).includes("0%Best") && !/(^|\D)0%/.test(await text(pg, "#sheet")));
+      await pg.click(".alt:has-text('Calcite')");
+      assert.equal(await pg.locator(".chip.ok:has-text('Checked')").count(), 0);
+    }],
+    ["types added to the reference set later do not break the result", async () => {
+      const pg = await open({ routes: p => p.route("**/reference.json*", async r => {
+        const j = await (await r.fetch()).json(); j.items[0].t = "ore.vanadinite"; j.items[0].s = "x0"; j.items[1].t = "ore.brand-new"; await r.fulfill({ json: j }); }) });
+      await query(pg, 0); await photo(pg); await shot(pg, "added-type"); assert.equal(await text(pg, "#sheet h1"), "Vanadinite");
+      assert.equal(await pg.locator(".chip").evaluateAll(c => c.filter(x => !x.textContent).length), 0);
+      await pg.click("#retake"); await query(pg, 1); await photo(pg); assert.equal(await text(pg, "#sheet h1"), "Brand new");
+    }],
+    ["collection from the earlier version is moved over, past 200 photos and past 5 MB", async () => {
+      const pg = await open({ init: o => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; localStorage.setItem("rockid.collection.v1", JSON.stringify(o)); } }, arg: Array.from({ length: 200 }, (_, i) => legacy(i)) });
+      await query(pg, 0);
+      await pg.evaluate(() => { window.__pad = "x".repeat(60000); });
+      for (let i = 0; i < 2; i++) { await photo(pg); await pg.click("#save"); await pg.waitForSelector("#cam.on"); }
+      await pg.click("#openCol"); assert.equal((await titles(pg)).length, 202);
+      await pg.evaluate(async () => { for (let i = 0; i < 120; i++) if (!await keep({ ...S.items[0], id: "big" + i, photo: "data:," + window.__pad })) throw new Error("not stored"); });
+      await reopen(pg); assert.equal((await titles(pg)).length, 322);
+    }],
+    ["delete can be undone", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.waitForSelector("#cam.on");
+      await pg.click("#openCol"); await pg.click(".item"); await pg.click("#delItem"); await pg.waitForSelector("#empty", { state: "visible" }); await shot(pg, "deleted");
+      await pg.click("#toast button"); await pg.waitForSelector(".item"); await reopen(pg); assert.equal((await titles(pg)).length, 1);
+    }],
+    ["model that failed to download is tried again on the next photo", async () => {
+      const pg = await open({ failLib: 1 }); await query(pg, 0); await photo(pg); await shot(pg, "model-failed");
+      assert.ok((await text(pg, "#sheet")).includes("Model failed"));
+      await pg.click("#retake"); await photo(pg); assert.notEqual(await text(pg, "#sheet h1"), "Not identified");
+    }],
+    ["app data that failed to download is tried again", async () => {
+      let n = 0; const pg = await open({ routes: p => p.route("**/data.json", r => n++ ? r.continue() : r.abort()) });
+      await pg.waitForFunction(() => S.data, null, { timeout: 6000 }); await pg.click("#openCol"); await pg.waitForSelector("#col.on");
+    }],
+    ["demo switch is hidden while the real model is there", async () => {
+      const pg = await open(); await pg.click("#openSettings"); await shot(pg, "settings"); assert.equal(await pg.isVisible("#demoSw"), false);
+    }],
+    ["nothing is wider than a small phone", async () => {
+      const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
+      assert.ok(await pg.evaluate(() => document.getElementById("res").scrollWidth <= innerWidth));
+    }],
+  ]);
+  await browser.close(); site.close(); process.exit(failed ? 1 : 0);
+})();

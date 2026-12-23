@@ -108,3 +108,14 @@ def test_blind_run_end_to_end(tmp_path):
     # Re-running reuses frozen predictions instead of re-asking the identifier.
     run_suite(store, "collector", identify, PredictionLedger(tmp_path / "ledger.jsonl"))
     assert len(seen) == 3
+
+
+def test_pixel_limit_and_damaged_files(monkeypatch):
+    buf = BytesIO()
+    Image.new("RGB", (600, 500)).save(buf, "PNG")
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 200_000)  # 300,000 px: over the limit, under twice the limit
+    assert client.post("/v1/identify", files={"image": ("x.png", buf.getvalue())}).status_code == 413
+    monkeypatch.undo()
+    raw = buf.getvalue()
+    for cut in (30, 60, len(raw) // 2, len(raw) - 20):
+        assert client.post("/v1/identify", files={"image": ("x.png", raw[:cut])}).status_code == 422
