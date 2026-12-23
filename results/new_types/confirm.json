@@ -1,0 +1,1962 @@
+{
+ "A": {
+  "all_library_photos": {
+   "live": {
+    "cases": 189,
+    "top1": 0.466,
+    "top3": 0.762,
+    "top3_interval": [
+     0.696,
+     0.817
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.688,
+      "top3": 0.938
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.2,
+      "top3": 0.733
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.583,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.692,
+      "top3": 0.923
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.727
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.565,
+      "top3": 0.783
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.444,
+      "top3": 0.889
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.875,
+      "top3": 1.0
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.6
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.6
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.615,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.5
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.2,
+      "top3": 0.4
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 1.0
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.375
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.364,
+      "top3": 0.818
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.0,
+      "top3": 0.333
+     }
+    }
+   },
+   "live_and_selected": {
+    "cases": 189,
+    "top1": 0.45,
+    "top3": 0.725,
+    "top3_interval": [
+     0.657,
+     0.784
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.625,
+      "top3": 0.875
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.2,
+      "top3": 0.733
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.583,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.692,
+      "top3": 0.846
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.455
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.565,
+      "top3": 0.783
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.333,
+      "top3": 0.778
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.875,
+      "top3": 1.0
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.6
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.538,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.5
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.2,
+      "top3": 0.4
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 1.0
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.375
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.364,
+      "top3": 0.818
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.0,
+      "top3": 0.333
+     }
+    }
+   },
+   "live_and_passed_the_bar": {
+    "cases": 189,
+    "top1": 0.423,
+    "top3": 0.72,
+    "top3_interval": [
+     0.652,
+     0.779
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.625,
+      "top3": 0.875
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.2,
+      "top3": 0.667
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.5,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.538,
+      "top3": 0.846
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.455
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.522,
+      "top3": 0.783
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.778
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.875,
+      "top3": 1.0
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.6
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.538,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.5
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.2,
+      "top3": 0.4
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 1.0
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.375
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.364,
+      "top3": 0.818
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.0,
+      "top3": 0.333
+     }
+    }
+   },
+   "live_and_all_tested": {
+    "cases": 189,
+    "top1": 0.402,
+    "top3": 0.677,
+    "top3_interval": [
+     0.608,
+     0.74
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.625,
+      "top3": 0.75
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.2,
+      "top3": 0.533
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.5,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.462,
+      "top3": 0.846
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.455
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.478,
+      "top3": 0.739
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.667
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.75,
+      "top3": 1.0
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.6
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.538,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.5
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.2,
+      "top3": 0.2
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.9
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.0,
+      "top3": 0.375
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.364,
+      "top3": 0.818
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.0,
+      "top3": 0.333
+     }
+    }
+   }
+  },
+  "without_own_photographer_or_museum": {
+   "live": {
+    "cases": 189,
+    "top1": 0.365,
+    "top3": 0.741,
+    "top3_interval": [
+     0.674,
+     0.798
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.5,
+      "top3": 0.812
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.067,
+      "top3": 0.667
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.583,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.615,
+      "top3": 0.923
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.182,
+      "top3": 0.636
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.478,
+      "top3": 0.783
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.444,
+      "top3": 0.778
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.5,
+      "top3": 0.875
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.6
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.7
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.7
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.0,
+      "top3": 0.4
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.9
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.625
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.636
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.333,
+      "top3": 0.333
+     }
+    }
+   },
+   "live_and_selected": {
+    "cases": 189,
+    "top1": 0.333,
+    "top3": 0.698,
+    "top3_interval": [
+     0.63,
+     0.759
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.438,
+      "top3": 0.75
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.067,
+      "top3": 0.667
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.583,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.615,
+      "top3": 0.846
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.182,
+      "top3": 0.455
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.435,
+      "top3": 0.783
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.556
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.5,
+      "top3": 0.875
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.7
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.154,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.7
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.0,
+      "top3": 0.4
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.8
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.625
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.636
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.333,
+      "top3": 0.333
+     }
+    }
+   },
+   "live_and_passed_the_bar": {
+    "cases": 189,
+    "top1": 0.307,
+    "top3": 0.677,
+    "top3_interval": [
+     0.608,
+     0.74
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.438,
+      "top3": 0.688
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.067,
+      "top3": 0.667
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.5,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.462,
+      "top3": 0.846
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.182,
+      "top3": 0.455
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.348,
+      "top3": 0.739
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.556
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.5,
+      "top3": 0.875
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.154,
+      "top3": 0.769
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.7
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.0,
+      "top3": 0.4
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.8
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.625
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.636
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.333,
+      "top3": 0.333
+     }
+    }
+   },
+   "live_and_all_tested": {
+    "cases": 189,
+    "top1": 0.28,
+    "top3": 0.619,
+    "top3_interval": [
+     0.548,
+     0.685
+    ],
+    "per_type": {
+     "min.azurite": {
+      "cases": 16,
+      "top1": 0.375,
+      "top3": 0.625
+     },
+     "min.biotite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.calcite": {
+      "cases": 15,
+      "top1": 0.067,
+      "top3": 0.6
+     },
+     "min.fluorite": {
+      "cases": 12,
+      "top1": 0.5,
+      "top3": 0.917
+     },
+     "min.gypsum": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.846
+     },
+     "min.hematite": {
+      "cases": 11,
+      "top1": 0.182,
+      "top3": 0.364
+     },
+     "min.k-feldspar": {
+      "cases": 23,
+      "top1": 0.261,
+      "top3": 0.739
+     },
+     "min.magnetite": {
+      "cases": 1,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "min.malachite": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.444
+     },
+     "min.muscovite": {
+      "cases": 8,
+      "top1": 0.5,
+      "top3": 0.75
+     },
+     "min.pyrite": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "min.quartz": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.5
+     },
+     "rock.basalt": {
+      "cases": 13,
+      "top1": 0.154,
+      "top3": 0.538
+     },
+     "rock.gneiss": {
+      "cases": 10,
+      "top1": 0.5,
+      "top3": 0.6
+     },
+     "rock.granite": {
+      "cases": 5,
+      "top1": 0.0,
+      "top3": 0.2
+     },
+     "rock.limestone": {
+      "cases": 10,
+      "top1": 0.3,
+      "top3": 0.8
+     },
+     "rock.quartzite": {
+      "cases": 8,
+      "top1": 0.0,
+      "top3": 0.625
+     },
+     "rock.sandstone": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.545
+     },
+     "rock.slate": {
+      "cases": 3,
+      "top1": 0.333,
+      "top3": 0.333
+     }
+    }
+   }
+  }
+ },
+ "B": {
+  "all_library_photos": {
+   "live": {
+    "cases": 135,
+    "top1": 0.444,
+    "top3": 0.659,
+    "top3_interval": [
+     0.576,
+     0.734
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.375,
+      "top3": 0.75
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.375
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.444,
+      "top3": 0.611
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.556
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.364,
+      "top3": 0.818
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.769
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.842,
+      "top3": 0.842
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.667
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   },
+   "live_and_selected": {
+    "cases": 135,
+    "top1": 0.415,
+    "top3": 0.637,
+    "top3_interval": [
+     0.553,
+     0.713
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.625
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.25
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.444,
+      "top3": 0.556
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.556
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.818
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.769
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.789,
+      "top3": 0.789
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.714
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   },
+   "live_and_passed_the_bar": {
+    "cases": 135,
+    "top1": 0.407,
+    "top3": 0.622,
+    "top3_interval": [
+     0.538,
+     0.7
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.625
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.25
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.444,
+      "top3": 0.556
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.556
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.727
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.692
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.789,
+      "top3": 0.789
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.714
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   },
+   "live_and_all_tested": {
+    "cases": 135,
+    "top1": 0.37,
+    "top3": 0.578,
+    "top3_interval": [
+     0.493,
+     0.658
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.5
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.0,
+      "top3": 0.25
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.444,
+      "top3": 0.556
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.222
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.636
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.692
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.737,
+      "top3": 0.789
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.667
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   }
+  },
+  "without_own_photographer_or_museum": {
+   "live": {
+    "cases": 135,
+    "top1": 0.422,
+    "top3": 0.63,
+    "top3_interval": [
+     0.546,
+     0.706
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.375,
+      "top3": 0.75
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.375
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.333,
+      "top3": 0.444
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.222,
+      "top3": 0.556
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.727
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.769
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.842,
+      "top3": 0.842
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.667
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   },
+   "live_and_selected": {
+    "cases": 135,
+    "top1": 0.407,
+    "top3": 0.615,
+    "top3_interval": [
+     0.531,
+     0.693
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.625
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.25
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.333,
+      "top3": 0.389
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.556
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.727
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.769
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.842,
+      "top3": 0.842
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.714
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   },
+   "live_and_passed_the_bar": {
+    "cases": 135,
+    "top1": 0.4,
+    "top3": 0.607,
+    "top3_interval": [
+     0.523,
+     0.686
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.25,
+      "top3": 0.625
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.25
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.333,
+      "top3": 0.389
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.556
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.727
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.692
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.842,
+      "top3": 0.842
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.385,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.714
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   },
+   "live_and_all_tested": {
+    "cases": 135,
+    "top1": 0.363,
+    "top3": 0.57,
+    "top3_interval": [
+     0.486,
+     0.651
+    ],
+    "per_type": {
+     "min.biotite": {
+      "cases": 8,
+      "top1": 0.125,
+      "top3": 0.5
+     },
+     "min.magnetite": {
+      "cases": 8,
+      "top1": 0.0,
+      "top3": 0.25
+     },
+     "min.muscovite": {
+      "cases": 18,
+      "top1": 0.333,
+      "top3": 0.389
+     },
+     "rock.basalt": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.333
+     },
+     "rock.chert": {
+      "cases": 11,
+      "top1": 0.273,
+      "top3": 0.545
+     },
+     "rock.gneiss": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.692
+     },
+     "rock.granite": {
+      "cases": 19,
+      "top1": 0.789,
+      "top3": 0.842
+     },
+     "rock.limestone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     },
+     "rock.marble": {
+      "cases": 21,
+      "top1": 0.524,
+      "top3": 0.714
+     },
+     "rock.quartzite": {
+      "cases": 2,
+      "top1": 0.0,
+      "top3": 0.5
+     },
+     "rock.sandstone": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.538
+     }
+    }
+   }
+  }
+ },
+ "D": {
+  "all_library_photos": {
+   "live": {
+    "cases": 0,
+    "top1": 0.0,
+    "top3": 0.0,
+    "top3_interval": [
+     0.0,
+     1.0
+    ],
+    "per_type": {}
+   },
+   "live_and_selected": {
+    "cases": 98,
+    "top1": 0.173,
+    "top3": 0.316,
+    "top3_interval": [
+     0.233,
+     0.414
+    ],
+    "per_type": {
+     "min.chrysocolla": {
+      "cases": 9,
+      "top1": 0.0,
+      "top3": 0.222
+     },
+     "min.kyanite": {
+      "cases": 12,
+      "top1": 0.083,
+      "top3": 0.25
+     },
+     "min.labradorite": {
+      "cases": 10,
+      "top1": 0.1,
+      "top3": 0.2
+     },
+     "min.limonite": {
+      "cases": 17,
+      "top1": 0.176,
+      "top3": 0.353
+     },
+     "ore.autunite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "ore.pyromorphite": {
+      "cases": 7,
+      "top1": 0.0,
+      "top3": 0.286
+     },
+     "ore.smithsonite": {
+      "cases": 21,
+      "top1": 0.095,
+      "top3": 0.19
+     },
+     "ore.vanadinite": {
+      "cases": 2,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "rock.petrified-wood": {
+      "cases": 19,
+      "top1": 0.421,
+      "top3": 0.526
+     }
+    }
+   },
+   "live_and_passed_the_bar": {
+    "cases": 166,
+    "top1": 0.133,
+    "top3": 0.253,
+    "top3_interval": [
+     0.193,
+     0.324
+    ],
+    "per_type": {
+     "min.almandine": {
+      "cases": 15,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.aragonite": {
+      "cases": 26,
+      "top1": 0.038,
+      "top3": 0.038
+     },
+     "min.bornite": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.1
+     },
+     "min.chrysocolla": {
+      "cases": 9,
+      "top1": 0.0,
+      "top3": 0.222
+     },
+     "min.kyanite": {
+      "cases": 12,
+      "top1": 0.083,
+      "top3": 0.25
+     },
+     "min.labradorite": {
+      "cases": 10,
+      "top1": 0.1,
+      "top3": 0.2
+     },
+     "min.limonite": {
+      "cases": 17,
+      "top1": 0.176,
+      "top3": 0.353
+     },
+     "min.topaz": {
+      "cases": 17,
+      "top1": 0.235,
+      "top3": 0.588
+     },
+     "ore.autunite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "ore.pyromorphite": {
+      "cases": 7,
+      "top1": 0.0,
+      "top3": 0.143
+     },
+     "ore.smithsonite": {
+      "cases": 21,
+      "top1": 0.095,
+      "top3": 0.19
+     },
+     "ore.vanadinite": {
+      "cases": 2,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "rock.petrified-wood": {
+      "cases": 19,
+      "top1": 0.421,
+      "top3": 0.526
+     }
+    }
+   },
+   "live_and_all_tested": {
+    "cases": 366,
+    "top1": 0.096,
+    "top3": 0.202,
+    "top3_interval": [
+     0.164,
+     0.246
+    ],
+    "per_type": {
+     "min.almandine": {
+      "cases": 15,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.apatite": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.111
+     },
+     "min.aragonite": {
+      "cases": 26,
+      "top1": 0.038,
+      "top3": 0.038
+     },
+     "min.beryl": {
+      "cases": 13,
+      "top1": 0.231,
+      "top3": 0.462
+     },
+     "min.bornite": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.2
+     },
+     "min.chalcopyrite": {
+      "cases": 16,
+      "top1": 0.0,
+      "top3": 0.062
+     },
+     "min.chrysocolla": {
+      "cases": 9,
+      "top1": 0.0,
+      "top3": 0.222
+     },
+     "min.epidote": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.galena": {
+      "cases": 16,
+      "top1": 0.062,
+      "top3": 0.625
+     },
+     "min.goethite": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.2
+     },
+     "min.kyanite": {
+      "cases": 12,
+      "top1": 0.083,
+      "top3": 0.25
+     },
+     "min.labradorite": {
+      "cases": 10,
+      "top1": 0.1,
+      "top3": 0.2
+     },
+     "min.limonite": {
+      "cases": 17,
+      "top1": 0.059,
+      "top3": 0.294
+     },
+     "min.marcasite": {
+      "cases": 14,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.sphalerite": {
+      "cases": 10,
+      "top1": 0.1,
+      "top3": 0.1
+     },
+     "min.topaz": {
+      "cases": 17,
+      "top1": 0.235,
+      "top3": 0.529
+     },
+     "min.tourmaline": {
+      "cases": 17,
+      "top1": 0.235,
+      "top3": 0.235
+     },
+     "ore.autunite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "ore.pyromorphite": {
+      "cases": 7,
+      "top1": 0.0,
+      "top3": 0.143
+     },
+     "ore.rhodochrosite": {
+      "cases": 4,
+      "top1": 0.75,
+      "top3": 0.75
+     },
+     "ore.smithsonite": {
+      "cases": 21,
+      "top1": 0.095,
+      "top3": 0.19
+     },
+     "ore.vanadinite": {
+      "cases": 2,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "rock.jasper": {
+      "cases": 23,
+      "top1": 0.043,
+      "top3": 0.13
+     },
+     "rock.pegmatite": {
+      "cases": 25,
+      "top1": 0.04,
+      "top3": 0.04
+     },
+     "rock.petrified-wood": {
+      "cases": 19,
+      "top1": 0.421,
+      "top3": 0.526
+     },
+     "rock.porphyry": {
+      "cases": 33,
+      "top1": 0.0,
+      "top3": 0.03
+     }
+    }
+   }
+  },
+  "without_own_photographer_or_museum": {
+   "live": {
+    "cases": 0,
+    "top1": 0.0,
+    "top3": 0.0,
+    "top3_interval": [
+     0.0,
+     1.0
+    ],
+    "per_type": {}
+   },
+   "live_and_selected": {
+    "cases": 98,
+    "top1": 0.204,
+    "top3": 0.459,
+    "top3_interval": [
+     0.364,
+     0.558
+    ],
+    "per_type": {
+     "min.chrysocolla": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.556
+     },
+     "min.kyanite": {
+      "cases": 12,
+      "top1": 0.083,
+      "top3": 0.25
+     },
+     "min.labradorite": {
+      "cases": 10,
+      "top1": 0.2,
+      "top3": 0.6
+     },
+     "min.limonite": {
+      "cases": 17,
+      "top1": 0.176,
+      "top3": 0.647
+     },
+     "ore.autunite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "ore.pyromorphite": {
+      "cases": 7,
+      "top1": 0.0,
+      "top3": 0.429
+     },
+     "ore.smithsonite": {
+      "cases": 21,
+      "top1": 0.143,
+      "top3": 0.19
+     },
+     "ore.vanadinite": {
+      "cases": 2,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "rock.petrified-wood": {
+      "cases": 19,
+      "top1": 0.421,
+      "top3": 0.579
+     }
+    }
+   },
+   "live_and_passed_the_bar": {
+    "cases": 166,
+    "top1": 0.163,
+    "top3": 0.349,
+    "top3_interval": [
+     0.281,
+     0.425
+    ],
+    "per_type": {
+     "min.almandine": {
+      "cases": 15,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.aragonite": {
+      "cases": 26,
+      "top1": 0.038,
+      "top3": 0.077
+     },
+     "min.bornite": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.4
+     },
+     "min.chrysocolla": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.444
+     },
+     "min.kyanite": {
+      "cases": 12,
+      "top1": 0.083,
+      "top3": 0.25
+     },
+     "min.labradorite": {
+      "cases": 10,
+      "top1": 0.2,
+      "top3": 0.5
+     },
+     "min.limonite": {
+      "cases": 17,
+      "top1": 0.235,
+      "top3": 0.647
+     },
+     "min.topaz": {
+      "cases": 17,
+      "top1": 0.294,
+      "top3": 0.588
+     },
+     "ore.autunite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "ore.pyromorphite": {
+      "cases": 7,
+      "top1": 0.0,
+      "top3": 0.286
+     },
+     "ore.smithsonite": {
+      "cases": 21,
+      "top1": 0.143,
+      "top3": 0.19
+     },
+     "ore.vanadinite": {
+      "cases": 2,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "rock.petrified-wood": {
+      "cases": 19,
+      "top1": 0.421,
+      "top3": 0.579
+     }
+    }
+   },
+   "live_and_all_tested": {
+    "cases": 366,
+    "top1": 0.128,
+    "top3": 0.254,
+    "top3_interval": [
+     0.212,
+     0.301
+    ],
+    "per_type": {
+     "min.almandine": {
+      "cases": 15,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.apatite": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.111
+     },
+     "min.aragonite": {
+      "cases": 26,
+      "top1": 0.038,
+      "top3": 0.038
+     },
+     "min.beryl": {
+      "cases": 13,
+      "top1": 0.308,
+      "top3": 0.462
+     },
+     "min.bornite": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.4
+     },
+     "min.chalcopyrite": {
+      "cases": 16,
+      "top1": 0.0,
+      "top3": 0.125
+     },
+     "min.chrysocolla": {
+      "cases": 9,
+      "top1": 0.111,
+      "top3": 0.333
+     },
+     "min.epidote": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "min.galena": {
+      "cases": 16,
+      "top1": 0.5,
+      "top3": 0.688
+     },
+     "min.goethite": {
+      "cases": 10,
+      "top1": 0.0,
+      "top3": 0.2
+     },
+     "min.kyanite": {
+      "cases": 12,
+      "top1": 0.083,
+      "top3": 0.25
+     },
+     "min.labradorite": {
+      "cases": 10,
+      "top1": 0.2,
+      "top3": 0.5
+     },
+     "min.limonite": {
+      "cases": 17,
+      "top1": 0.059,
+      "top3": 0.588
+     },
+     "min.marcasite": {
+      "cases": 14,
+      "top1": 0.0,
+      "top3": 0.143
+     },
+     "min.sphalerite": {
+      "cases": 10,
+      "top1": 0.1,
+      "top3": 0.2
+     },
+     "min.topaz": {
+      "cases": 17,
+      "top1": 0.294,
+      "top3": 0.529
+     },
+     "min.tourmaline": {
+      "cases": 17,
+      "top1": 0.235,
+      "top3": 0.235
+     },
+     "ore.autunite": {
+      "cases": 1,
+      "top1": 0.0,
+      "top3": 0.0
+     },
+     "ore.pyromorphite": {
+      "cases": 7,
+      "top1": 0.0,
+      "top3": 0.143
+     },
+     "ore.rhodochrosite": {
+      "cases": 4,
+      "top1": 0.75,
+      "top3": 0.75
+     },
+     "ore.smithsonite": {
+      "cases": 21,
+      "top1": 0.143,
+      "top3": 0.19
+     },
+     "ore.vanadinite": {
+      "cases": 2,
+      "top1": 1.0,
+      "top3": 1.0
+     },
+     "rock.jasper": {
+      "cases": 23,
+      "top1": 0.043,
+      "top3": 0.13
+     },
+     "rock.pegmatite": {
+      "cases": 25,
+      "top1": 0.04,
+      "top3": 0.04
+     },
+     "rock.petrified-wood": {
+      "cases": 19,
+      "top1": 0.421,
+      "top3": 0.526
+     },
+     "rock.porphyry": {
+      "cases": 33,
+      "top1": 0.0,
+      "top3": 0.121
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1448 @@
+{
+ "rule": {
+  "min_top3": 0.5,
+  "min_photos": 20,
+  "min_collections": 8,
+  "max_live_loss": 0.03
+ },
+ "library_photos": 7422,
+ "passed_the_bar": [
+  "min.almandine",
+  "min.kyanite",
+  "min.aragonite",
+  "min.labradorite",
+  "min.chrysocolla",
+  "ore.vanadinite",
+  "min.bornite",
+  "ore.pyromorphite",
+  "min.topaz",
+  "rock.petrified-wood",
+  "ore.smithsonite",
+  "min.limonite",
+  "ore.autunite"
+ ],
+ "selected": [
+  "min.kyanite",
+  "min.labradorite",
+  "min.chrysocolla",
+  "ore.vanadinite",
+  "ore.pyromorphite",
+  "rock.petrified-wood",
+  "ore.smithsonite",
+  "min.limonite",
+  "ore.autunite"
+ ],
+ "dropped_in_order": [
+  {
+   "dropped": "rock.jasper",
+   "top3": 0.133
+  },
+  {
+   "dropped": "min.goethite",
+   "top3": 0.17
+  },
+  {
+   "dropped": "min.beryl",
+   "top3": 0.196
+  },
+  {
+   "dropped": "rock.pegmatite",
+   "top3": 0.214
+  },
+  {
+   "dropped": "rock.porphyry",
+   "top3": 0.225
+  },
+  {
+   "dropped": "min.sphalerite",
+   "top3": 0.265
+  },
+  {
+   "dropped": "min.marcasite",
+   "top3": 0.277
+  },
+  {
+   "dropped": "min.apatite",
+   "top3": 0.277
+  },
+  {
+   "dropped": "min.chalcopyrite",
+   "top3": 0.341
+  },
+  {
+   "dropped": "min.epidote",
+   "top3": 0.371
+  },
+  {
+   "dropped": "min.galena",
+   "top3": 0.397
+  },
+  {
+   "dropped": "min.tourmaline",
+   "top3": 0.403
+  },
+  {
+   "dropped": "ore.rhodochrosite",
+   "top3": 0.453
+  }
+ ],
+ "dropped_for_the_live_types": [
+  {
+   "dropped": "min.topaz",
+   "live_top3_before": 0.642,
+   "live_top3_after": 0.649
+  },
+  {
+   "dropped": "min.aragonite",
+   "live_top3_before": 0.649,
+   "live_top3_after": 0.655
+  },
+  {
+   "dropped": "min.bornite",
+   "live_top3_before": 0.655,
+   "live_top3_after": 0.661
+  },
+  {
+   "dropped": "min.almandine",
+   "live_top3_before": 0.661,
+   "live_top3_after": 0.666
+  }
+ ],
+ "live_types": {
+  "alone": [
+   0.411,
+   0.695
+  ],
+  "with_all_tested": [
+   0.356,
+   0.604
+  ],
+  "with_all_that_passed": [
+   0.374,
+   0.642
+  ],
+  "with_selected": [
+   0.385,
+   0.666
+  ],
+  "photos": 2604
+ },
+ "new_types": {
+  "min.almandine": {
+   "name": "Almandine",
+   "library_photos": 79,
+   "collections": 24,
+   "with_all_tested": {
+    "photos": 79,
+    "top1": 0.481,
+    "top3": 0.62,
+    "top3_interval": [
+     0.51,
+     0.719
+    ],
+    "mistaken_for": [
+     "Magnetite",
+     "Galena",
+     "Sphalerite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": true
+  },
+  "min.kyanite": {
+   "name": "Kyanite",
+   "library_photos": 76,
+   "collections": 44,
+   "with_all_tested": {
+    "photos": 76,
+    "top1": 0.553,
+    "top3": 0.737,
+    "top3_interval": [
+     0.628,
+     0.823
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "Tourmaline",
+     "Muscovite"
+    ]
+   },
+   "with_selected": {
+    "photos": 76,
+    "top1": 0.632,
+    "top3": 0.75,
+    "top3_interval": [
+     0.642,
+     0.834
+    ],
+    "mistaken_for": [
+     "Muscovite",
+     "Fluorite",
+     "Calcite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.aragonite": {
+   "name": "Aragonite",
+   "library_photos": 73,
+   "collections": 48,
+   "with_all_tested": {
+    "photos": 73,
+    "top1": 0.466,
+    "top3": 0.685,
+    "top3_interval": [
+     0.571,
+     0.78
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Gypsum",
+     "Fluorite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": true
+  },
+  "min.tourmaline": {
+   "name": "Tourmaline",
+   "library_photos": 72,
+   "collections": 33,
+   "with_all_tested": {
+    "photos": 72,
+    "top1": 0.097,
+    "top3": 0.333,
+    "top3_interval": [
+     0.235,
+     0.448
+    ],
+    "mistaken_for": [
+     "Topaz",
+     "K-feldspar",
+     "Epidote"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "min.labradorite": {
+   "name": "Labradorite",
+   "library_photos": 70,
+   "collections": 48,
+   "with_all_tested": {
+    "photos": 70,
+    "top1": 0.657,
+    "top3": 0.757,
+    "top3_interval": [
+     0.645,
+     0.842
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Chrysocolla",
+     "Fluorite"
+    ]
+   },
+   "with_selected": {
+    "photos": 70,
+    "top1": 0.686,
+    "top3": 0.771,
+    "top3_interval": [
+     0.66,
+     0.854
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Chrysocolla",
+     "Muscovite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.chrysocolla": {
+   "name": "Chrysocolla",
+   "library_photos": 70,
+   "collections": 36,
+   "with_all_tested": {
+    "photos": 70,
+    "top1": 0.243,
+    "top3": 0.586,
+    "top3_interval": [
+     0.469,
+     0.694
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Azurite",
+     "Labradorite"
+    ]
+   },
+   "with_selected": {
+    "photos": 70,
+    "top1": 0.257,
+    "top3": 0.7,
+    "top3_interval": [
+     0.585,
+     0.795
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Azurite",
+     "Labradorite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.apatite": {
+   "name": "Apatite",
+   "library_photos": 65,
+   "collections": 32,
+   "with_all_tested": {
+    "photos": 65,
+    "top1": 0.169,
+    "top3": 0.262,
+    "top3_interval": [
+     0.17,
+     0.38
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "Calcite",
+     "Muscovite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "min.galena": {
+   "name": "Galena",
+   "library_photos": 63,
+   "collections": 26,
+   "with_all_tested": {
+    "photos": 63,
+    "top1": 0.159,
+    "top3": 0.381,
+    "top3_interval": [
+     0.271,
+     0.504
+    ],
+    "mistaken_for": [
+     "Magnetite",
+     "Limonite",
+     "Pyrite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "ore.vanadinite": {
+   "name": "Vanadinite",
+   "library_photos": 63,
+   "collections": 40,
+   "with_all_tested": {
+    "photos": 63,
+    "top1": 0.556,
+    "top3": 0.762,
+    "top3_interval": [
+     0.644,
+     0.85
+    ],
+    "mistaken_for": [
+     "Pyrite",
+     "Pyromorphite",
+     "Aragonite"
+    ]
+   },
+   "with_selected": {
+    "photos": 63,
+    "top1": 0.603,
+    "top3": 0.81,
+    "top3_interval": [
+     0.696,
+     0.888
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "Pyrite",
+     "Pyromorphite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.epidote": {
+   "name": "Epidote",
+   "library_photos": 62,
+   "collections": 28,
+   "with_all_tested": {
+    "photos": 62,
+    "top1": 0.113,
+    "top3": 0.306,
+    "top3_interval": [
+     0.206,
+     0.43
+    ],
+    "mistaken_for": [
+     "Limonite",
+     "Galena",
+     "Bornite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "min.bornite": {
+   "name": "Bornite",
+   "library_photos": 58,
+   "collections": 29,
+   "with_all_tested": {
+    "photos": 58,
+    "top1": 0.276,
+    "top3": 0.517,
+    "top3_interval": [
+     0.392,
+     0.641
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Chrysocolla",
+     "Basalt"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": true
+  },
+  "ore.pyromorphite": {
+   "name": "Pyromorphite",
+   "library_photos": 56,
+   "collections": 39,
+   "with_all_tested": {
+    "photos": 56,
+    "top1": 0.571,
+    "top3": 0.696,
+    "top3_interval": [
+     0.567,
+     0.801
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Malachite",
+     "Calcite"
+    ]
+   },
+   "with_selected": {
+    "photos": 56,
+    "top1": 0.571,
+    "top3": 0.732,
+    "top3_interval": [
+     0.604,
+     0.83
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Malachite",
+     "Autunite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.topaz": {
+   "name": "Topaz",
+   "library_photos": 55,
+   "collections": 31,
+   "with_all_tested": {
+    "photos": 55,
+    "top1": 0.418,
+    "top3": 0.709,
+    "top3_interval": [
+     0.579,
+     0.812
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Fluorite",
+     "Quartz"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": true
+  },
+  "ore.rhodochrosite": {
+   "name": "Rhodochrosite",
+   "library_photos": 53,
+   "collections": 36,
+   "with_all_tested": {
+    "photos": 53,
+    "top1": 0.245,
+    "top3": 0.453,
+    "top3_interval": [
+     0.327,
+     0.585
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "Smithsonite",
+     "Calcite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "rock.petrified-wood": {
+   "name": "Petrified wood",
+   "library_photos": 51,
+   "collections": 41,
+   "with_all_tested": {
+    "photos": 51,
+    "top1": 0.451,
+    "top3": 0.627,
+    "top3_interval": [
+     0.49,
+     0.747
+    ],
+    "mistaken_for": [
+     "Chert",
+     "Limestone",
+     "Gneiss"
+    ]
+   },
+   "with_selected": {
+    "photos": 51,
+    "top1": 0.451,
+    "top3": 0.686,
+    "top3_interval": [
+     0.55,
+     0.797
+    ],
+    "mistaken_for": [
+     "Chert",
+     "Limestone",
+     "Gneiss"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.sphalerite": {
+   "name": "Sphalerite",
+   "library_photos": 49,
+   "collections": 14,
+   "with_all_tested": {
+    "photos": 49,
+    "top1": 0.122,
+    "top3": 0.265,
+    "top3_interval": [
+     0.162,
+     0.403
+    ],
+    "mistaken_for": [
+     "Pyrite",
+     "Magnetite",
+     "Galena"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "ore.smithsonite": {
+   "name": "Smithsonite",
+   "library_photos": 49,
+   "collections": 38,
+   "with_all_tested": {
+    "photos": 49,
+    "top1": 0.367,
+    "top3": 0.694,
+    "top3_interval": [
+     0.555,
+     0.805
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "Calcite",
+     "Malachite"
+    ]
+   },
+   "with_selected": {
+    "photos": 49,
+    "top1": 0.347,
+    "top3": 0.694,
+    "top3_interval": [
+     0.555,
+     0.805
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "Calcite",
+     "Malachite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.marcasite": {
+   "name": "Marcasite",
+   "library_photos": 47,
+   "collections": 26,
+   "with_all_tested": {
+    "photos": 47,
+    "top1": 0.128,
+    "top3": 0.277,
+    "top3_interval": [
+     0.169,
+     0.418
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Pyrite",
+     "Malachite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "min.goethite": {
+   "name": "Goethite",
+   "library_photos": 47,
+   "collections": 30,
+   "with_all_tested": {
+    "photos": 47,
+    "top1": 0.106,
+    "top3": 0.17,
+    "top3_interval": [
+     0.089,
+     0.301
+    ],
+    "mistaken_for": [
+     "Chrysocolla",
+     "Galena",
+     "Almandine"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "min.beryl": {
+   "name": "Beryl",
+   "library_photos": 46,
+   "collections": 21,
+   "with_all_tested": {
+    "photos": 46,
+    "top1": 0.065,
+    "top3": 0.196,
+    "top3_interval": [
+     0.107,
+     0.332
+    ],
+    "mistaken_for": [
+     "Fluorite",
+     "K-feldspar",
+     "Apatite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "min.limonite": {
+   "name": "Limonite",
+   "library_photos": 46,
+   "collections": 34,
+   "with_all_tested": {
+    "photos": 46,
+    "top1": 0.37,
+    "top3": 0.543,
+    "top3_interval": [
+     0.402,
+     0.678
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Basalt",
+     "Bornite"
+    ]
+   },
+   "with_selected": {
+    "photos": 46,
+    "top1": 0.457,
+    "top3": 0.63,
+    "top3_interval": [
+     0.486,
+     0.755
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Basalt",
+     "Azurite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "rock.jasper": {
+   "name": "Jasper",
+   "library_photos": 45,
+   "collections": 30,
+   "with_all_tested": {
+    "photos": 45,
+    "top1": 0.044,
+    "top3": 0.133,
+    "top3_interval": [
+     0.063,
+     0.262
+    ],
+    "mistaken_for": [
+     "Chert",
+     "Limestone",
+     "Marble"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "rock.pegmatite": {
+   "name": "Pegmatite",
+   "library_photos": 42,
+   "collections": 27,
+   "with_all_tested": {
+    "photos": 42,
+    "top1": 0.095,
+    "top3": 0.214,
+    "top3_interval": [
+     0.117,
+     0.359
+    ],
+    "mistaken_for": [
+     "Muscovite",
+     "Granite",
+     "K-feldspar"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "ore.autunite": {
+   "name": "Autunite",
+   "library_photos": 42,
+   "collections": 15,
+   "with_all_tested": {
+    "photos": 42,
+    "top1": 0.333,
+    "top3": 0.548,
+    "top3_interval": [
+     0.399,
+     0.688
+    ],
+    "mistaken_for": [
+     "Pyromorphite",
+     "Chalcopyrite",
+     "Muscovite"
+    ]
+   },
+   "with_selected": {
+    "photos": 42,
+    "top1": 0.381,
+    "top3": 0.548,
+    "top3_interval": [
+     0.399,
+     0.688
+    ],
+    "mistaken_for": [
+     "Pyromorphite",
+     "Malachite",
+     "Azurite"
+    ]
+   },
+   "passed_the_bar": true
+  },
+  "min.chalcopyrite": {
+   "name": "Chalcopyrite",
+   "library_photos": 41,
+   "collections": 19,
+   "with_all_tested": {
+    "photos": 41,
+    "top1": 0.122,
+    "top3": 0.317,
+    "top3_interval": [
+     0.196,
+     0.47
+    ],
+    "mistaken_for": [
+     "Bornite",
+     "Magnetite",
+     "Limonite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  },
+  "rock.porphyry": {
+   "name": "Porphyry",
+   "library_photos": 40,
+   "collections": 30,
+   "with_all_tested": {
+    "photos": 40,
+    "top1": 0.05,
+    "top3": 0.225,
+    "top3_interval": [
+     0.123,
+     0.375
+    ],
+    "mistaken_for": [
+     "Basalt",
+     "Granite",
+     "Pyrite"
+    ]
+   },
+   "with_selected": null,
+   "passed_the_bar": false
+  }
+ },
+ "live_per_type": {
+  "min.azurite": {
+   "name": "Azurite",
+   "alone": {
+    "photos": 102,
+    "top1": 0.451,
+    "top3": 0.745,
+    "top3_interval": [
+     0.653,
+     0.82
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Magnetite",
+     "Fluorite"
+    ]
+   },
+   "with_selected": {
+    "photos": 102,
+    "top1": 0.324,
+    "top3": 0.657,
+    "top3_interval": [
+     0.561,
+     0.742
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Chrysocolla",
+     "Limonite"
+    ]
+   }
+  },
+  "min.biotite": {
+   "name": "Biotite",
+   "alone": {
+    "photos": 61,
+    "top1": 0.328,
+    "top3": 0.623,
+    "top3_interval": [
+     0.497,
+     0.734
+    ],
+    "mistaken_for": [
+     "Muscovite",
+     "Magnetite",
+     "Granite"
+    ]
+   },
+   "with_selected": {
+    "photos": 61,
+    "top1": 0.311,
+    "top3": 0.607,
+    "top3_interval": [
+     0.481,
+     0.719
+    ],
+    "mistaken_for": [
+     "Muscovite",
+     "Magnetite",
+     "Hematite"
+    ]
+   }
+  },
+  "min.calcite": {
+   "name": "Calcite",
+   "alone": {
+    "photos": 110,
+    "top1": 0.364,
+    "top3": 0.773,
+    "top3_interval": [
+     0.686,
+     0.841
+    ],
+    "mistaken_for": [
+     "Gypsum",
+     "Fluorite",
+     "Quartz"
+    ]
+   },
+   "with_selected": {
+    "photos": 110,
+    "top1": 0.364,
+    "top3": 0.755,
+    "top3_interval": [
+     0.666,
+     0.825
+    ],
+    "mistaken_for": [
+     "Gypsum",
+     "Fluorite",
+     "Quartz"
+    ]
+   }
+  },
+  "min.fluorite": {
+   "name": "Fluorite",
+   "alone": {
+    "photos": 88,
+    "top1": 0.386,
+    "top3": 0.739,
+    "top3_interval": [
+     0.638,
+     0.819
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Muscovite",
+     "Quartz"
+    ]
+   },
+   "with_selected": {
+    "photos": 88,
+    "top1": 0.386,
+    "top3": 0.705,
+    "top3_interval": [
+     0.602,
+     0.79
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Muscovite",
+     "Quartz"
+    ]
+   }
+  },
+  "min.gypsum": {
+   "name": "Gypsum",
+   "alone": {
+    "photos": 119,
+    "top1": 0.403,
+    "top3": 0.647,
+    "top3_interval": [
+     0.558,
+     0.727
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Muscovite",
+     "Quartz"
+    ]
+   },
+   "with_selected": {
+    "photos": 119,
+    "top1": 0.378,
+    "top3": 0.571,
+    "top3_interval": [
+     0.482,
+     0.657
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Muscovite",
+     "Kyanite"
+    ]
+   }
+  },
+  "min.hematite": {
+   "name": "Hematite",
+   "alone": {
+    "photos": 60,
+    "top1": 0.117,
+    "top3": 0.25,
+    "top3_interval": [
+     0.158,
+     0.372
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Chert",
+     "Malachite"
+    ]
+   },
+   "with_selected": {
+    "photos": 60,
+    "top1": 0.1,
+    "top3": 0.183,
+    "top3_interval": [
+     0.106,
+     0.299
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Chert",
+     "Magnetite"
+    ]
+   }
+  },
+  "min.k-feldspar": {
+   "name": "K-feldspar",
+   "alone": {
+    "photos": 118,
+    "top1": 0.475,
+    "top3": 0.771,
+    "top3_interval": [
+     0.688,
+     0.838
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Gypsum",
+     "Fluorite"
+    ]
+   },
+   "with_selected": {
+    "photos": 118,
+    "top1": 0.449,
+    "top3": 0.754,
+    "top3_interval": [
+     0.669,
+     0.823
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Gypsum",
+     "Fluorite"
+    ]
+   }
+  },
+  "min.magnetite": {
+   "name": "Magnetite",
+   "alone": {
+    "photos": 105,
+    "top1": 0.171,
+    "top3": 0.429,
+    "top3_interval": [
+     0.338,
+     0.524
+    ],
+    "mistaken_for": [
+     "Chert",
+     "Fluorite",
+     "Pyrite"
+    ]
+   },
+   "with_selected": {
+    "photos": 105,
+    "top1": 0.152,
+    "top3": 0.4,
+    "top3_interval": [
+     0.311,
+     0.496
+    ],
+    "mistaken_for": [
+     "Chert",
+     "Fluorite",
+     "Pyrite"
+    ]
+   }
+  },
+  "min.malachite": {
+   "name": "Malachite",
+   "alone": {
+    "photos": 100,
+    "top1": 0.54,
+    "top3": 0.84,
+    "top3_interval": [
+     0.756,
+     0.899
+    ],
+    "mistaken_for": [
+     "Azurite",
+     "Quartz",
+     "Magnetite"
+    ]
+   },
+   "with_selected": {
+    "photos": 100,
+    "top1": 0.41,
+    "top3": 0.79,
+    "top3_interval": [
+     0.7,
+     0.858
+    ],
+    "mistaken_for": [
+     "Chrysocolla",
+     "Azurite",
+     "Quartz"
+    ]
+   }
+  },
+  "min.muscovite": {
+   "name": "Muscovite",
+   "alone": {
+    "photos": 97,
+    "top1": 0.299,
+    "top3": 0.691,
+    "top3_interval": [
+     0.593,
+     0.774
+    ],
+    "mistaken_for": [
+     "Biotite",
+     "Gypsum",
+     "Calcite"
+    ]
+   },
+   "with_selected": {
+    "photos": 97,
+    "top1": 0.247,
+    "top3": 0.67,
+    "top3_interval": [
+     0.572,
+     0.756
+    ],
+    "mistaken_for": [
+     "Biotite",
+     "Calcite",
+     "Fluorite"
+    ]
+   }
+  },
+  "min.pyrite": {
+   "name": "Pyrite",
+   "alone": {
+    "photos": 67,
+    "top1": 0.209,
+    "top3": 0.328,
+    "top3_interval": [
+     0.228,
+     0.447
+    ],
+    "mistaken_for": [
+     "Magnetite",
+     "Gneiss",
+     "Hematite"
+    ]
+   },
+   "with_selected": {
+    "photos": 67,
+    "top1": 0.209,
+    "top3": 0.328,
+    "top3_interval": [
+     0.228,
+     0.447
+    ],
+    "mistaken_for": [
+     "Magnetite",
+     "Gneiss",
+     "Sandstone"
+    ]
+   }
+  },
+  "min.quartz": {
+   "name": "Quartz",
+   "alone": {
+    "photos": 159,
+    "top1": 0.44,
+    "top3": 0.799,
+    "top3_interval": [
+     0.73,
+     0.854
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Fluorite",
+     "Malachite"
+    ]
+   },
+   "with_selected": {
+    "photos": 159,
+    "top1": 0.39,
+    "top3": 0.742,
+    "top3_interval": [
+     0.669,
+     0.804
+    ],
+    "mistaken_for": [
+     "Calcite",
+     "Fluorite",
+     "Labradorite"
+    ]
+   }
+  },
+  "rock.basalt": {
+   "name": "Basalt",
+   "alone": {
+    "photos": 140,
+    "top1": 0.343,
+    "top3": 0.714,
+    "top3_interval": [
+     0.635,
+     0.783
+    ],
+    "mistaken_for": [
+     "Limestone",
+     "Granite",
+     "Sandstone"
+    ]
+   },
+   "with_selected": {
+    "photos": 140,
+    "top1": 0.329,
+    "top3": 0.686,
+    "top3_interval": [
+     0.605,
+     0.757
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Limestone",
+     "Granite"
+    ]
+   }
+  },
+  "rock.chert": {
+   "name": "Chert",
+   "alone": {
+    "photos": 151,
+    "top1": 0.272,
+    "top3": 0.556,
+    "top3_interval": [
+     0.477,
+     0.633
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Limestone",
+     "Quartz"
+    ]
+   },
+   "with_selected": {
+    "photos": 151,
+    "top1": 0.212,
+    "top3": 0.47,
+    "top3_interval": [
+     0.392,
+     0.55
+    ],
+    "mistaken_for": [
+     "Malachite",
+     "Labradorite",
+     "Limonite"
+    ]
+   }
+  },
+  "rock.gneiss": {
+   "name": "Gneiss",
+   "alone": {
+    "photos": 128,
+    "top1": 0.5,
+    "top3": 0.781,
+    "top3_interval": [
+     0.702,
+     0.844
+    ],
+    "mistaken_for": [
+     "Granite",
+     "Marble",
+     "Sandstone"
+    ]
+   },
+   "with_selected": {
+    "photos": 128,
+    "top1": 0.477,
+    "top3": 0.789,
+    "top3_interval": [
+     0.71,
+     0.851
+    ],
+    "mistaken_for": [
+     "Granite",
+     "Sandstone",
+     "Marble"
+    ]
+   }
+  },
+  "rock.granite": {
+   "name": "Granite",
+   "alone": {
+    "photos": 238,
+    "top1": 0.773,
+    "top3": 0.882,
+    "top3_interval": [
+     0.835,
+     0.917
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Limestone",
+     "Gneiss"
+    ]
+   },
+   "with_selected": {
+    "photos": 238,
+    "top1": 0.769,
+    "top3": 0.874,
+    "top3_interval": [
+     0.826,
+     0.91
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Limestone",
+     "Gneiss"
+    ]
+   }
+  },
+  "rock.limestone": {
+   "name": "Limestone",
+   "alone": {
+    "photos": 244,
+    "top1": 0.352,
+    "top3": 0.721,
+    "top3_interval": [
+     0.662,
+     0.774
+    ],
+    "mistaken_for": [
+     "Marble",
+     "Sandstone",
+     "Granite"
+    ]
+   },
+   "with_selected": {
+    "photos": 244,
+    "top1": 0.344,
+    "top3": 0.701,
+    "top3_interval": [
+     0.641,
+     0.755
+    ],
+    "mistaken_for": [
+     "Marble",
+     "Sandstone",
+     "Granite"
+    ]
+   }
+  },
+  "rock.marble": {
+   "name": "Marble",
+   "alone": {
+    "photos": 241,
+    "top1": 0.585,
+    "top3": 0.813,
+    "top3_interval": [
+     0.759,
+     0.857
+    ],
+    "mistaken_for": [
+     "Limestone",
+     "Quartzite",
+     "Gneiss"
+    ]
+   },
+   "with_selected": {
+    "photos": 241,
+    "top1": 0.585,
+    "top3": 0.805,
+    "top3_interval": [
+     0.75,
+     0.85
+    ],
+    "mistaken_for": [
+     "Limestone",
+     "Gneiss",
+     "Quartzite"
+    ]
+   }
+  },
+  "rock.quartzite": {
+   "name": "Quartzite",
+   "alone": {
+    "photos": 95,
+    "top1": 0.295,
+    "top3": 0.632,
+    "top3_interval": [
+     0.531,
+     0.722
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Marble",
+     "Granite"
+    ]
+   },
+   "with_selected": {
+    "photos": 95,
+    "top1": 0.295,
+    "top3": 0.632,
+    "top3_interval": [
+     0.531,
+     0.722
+    ],
+    "mistaken_for": [
+     "Sandstone",
+     "Marble",
+     "Granite"
+    ]
+   }
+  },
+  "rock.sandstone": {
+   "name": "Sandstone",
+   "alone": {
+    "photos": 146,
+    "top1": 0.281,
+    "top3": 0.61,
+    "top3_interval": [
+     0.529,
+     0.685
+    ],
+    "mistaken_for": [
+     "Quartzite",
+     "Granite",
+     "Limestone"
+    ]
+   },
+   "with_selected": {
+    "photos": 146,
+    "top1": 0.274,
+    "top3": 0.596,
+    "top3_interval": [
+     0.515,
+     0.672
+    ],
+    "mistaken_for": [
+     "Quartzite",
+     "Granite",
+     "Limestone"
+    ]
+   }
+  },
+  "rock.slate": {
+   "name": "Slate",
+   "alone": {
+    "photos": 35,
+    "top1": 0.029,
+    "top3": 0.114,
+    "top3_interval": [
+     0.045,
+     0.26
+    ],
+    "mistaken_for": [
+     "Basalt",
+     "Quartzite",
+     "Gneiss"
+    ]
+   },
+   "with_selected": {
+    "photos": 35,
+    "top1": 0.029,
+    "top3": 0.114,
+    "top3_interval": [
+     0.045,
+     0.26
+    ],
+    "mistaken_for": [
+     "Basalt",
+     "Quartzite",
+     "Marble"
+    ]
+   }
+  }
+ }
+}

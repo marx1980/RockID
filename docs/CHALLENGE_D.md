@@ -48,4 +48,11 @@ publish the same pictures on Europeana, where D came from, and on Wikimedia Comm
 
 Set D is 367 photos. Autunite (1), vanadinite (2) and rhodochrosite (4) have too few for D to say anything about them.
 
+## Added after the library test, before A, B and D were scored (2026-12-23, 19:10 UTC)
+
+13 types passed the bar, but together they cost the live types 5 points of "in the first three" on test 1, over the
+limit of 3. The rules did not say how to shorten the list. It is shortened on test 1 only: drop the type whose removal
+gives the live types back the most, score again, and stop at the limit. `live_and_passed_the_bar` in the results is
+the longer list, for comparison.
+
 Code: `services/curation/challenge_d.py` (photos), `services/model/new_types.py` (scores).

@@ -6,12 +6,14 @@
 
 select   Every library photo is identified by the app's own ranking after all photos by its photographer (or museum)
          are taken out, so each answer rests on other people's stones. The weakest new type below the bar is dropped
-         and the rest is scored again until every type left passes.
+         and the rest is scored again until every type left passes. If the live types then lose more than allowed, the type
+         whose removal gives them back the most is dropped until they don't.
 confirm  Scores separate test sets with the 21 live types alone and with the selected types added.
 """
 import json
 import sys
 from collections import Counter, defaultdict
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
@@ -34,6 +36,10 @@ class Library:
         self.form = np.array([i.form for i in self.items])
         self.coll = np.array([collection_key(*(rows[i.asset_id][k] for k in ("author", "source_name", "source_url"))) for i in self.items])
 
+    @cached_property
+    def sims(self):
+        return self.vec @ self.vec.T
+
     def rank(self, sims, mask, k=50) -> list:
         """identify() from the app, over the photos in `mask`: vote on the form, then rank types within it."""
         def top(m):
@@ -48,15 +54,15 @@ class Library:
                 near = top(pool)
         return [c.taxon_id for c in aggregate(near)[:3]]
 
-    def held_out(self, types) -> dict[str, list[tuple[bool, bool, str]]]:
-        """type -> (right first, right in the first three, best answer) for each of its photos."""
+    def held_out(self, types, only=None) -> dict[str, list[tuple[bool, bool, str]]]:
+        """type -> (right first, right in the first three, best answer) for each of its photos; `only` limits whose photos."""
         inside = np.isin(self.taxon, sorted(types))
         out = defaultdict(list)
-        for i in np.flatnonzero(inside):
+        for i in np.flatnonzero(inside if only is None else np.isin(self.taxon, sorted(only))):
             mask = inside & (self.coll != self.coll[i]) & (self.stone != self.stone[i])
             if not (mask & (self.taxon == self.taxon[i])).any():
                 continue
-            r = self.rank(self.vec @ self.vec[i], mask)
+            r = self.rank(self.sims[i], mask)
             out[self.taxon[i]].append((r[:1] == [self.taxon[i]], self.taxon[i] in r, r[0]))
         return out
 
@@ -91,16 +97,27 @@ def select(prefix, reference_csv, types, out_json, out_md) -> dict:
         steps.append({"dropped": worst, "top3": round(rate(res[worst], 1), 3)})
         left.remove(worst)
         res = lib.held_out(live | set(left))
-    final = res if left else live_only
+    passed, trimmed = list(left), []
+    live3 = lambda ts: pooled(lib.held_out(live | set(ts), only=live), live, 1)
+    while left and pooled(live_only, live, 1) - (now := live3(left)) > MAX_LIVE_LOSS:
+        gain = {t: live3([x for x in left if x != t]) for t in left}
+        costly = max(left, key=lambda t: gain[t])
+        trimmed.append({"dropped": costly, "live_top3_before": round(now, 3), "live_top3_after": round(gain[costly], 3)})
+        left.remove(costly)
+    after_bar = pooled(res, live, 0), pooled(res, live, 1)
+    final = lib.held_out(live | set(left)) if left else live_only
     out = {
         "rule": {"min_top3": MIN_TOP3, "min_photos": MIN_PHOTOS, "min_collections": MIN_COLLECTIONS, "max_live_loss": MAX_LIVE_LOSS},
-        "library_photos": len(lib.items), "selected": left, "dropped_in_order": steps,
+        "library_photos": len(lib.items), "passed_the_bar": passed, "selected": left, "dropped_in_order": steps,
+        "dropped_for_the_live_types": trimmed,
         "live_types": {"alone": [round(pooled(live_only, live, k), 3) for k in (0, 1)],
                        "with_all_tested": [round(pooled(everything, live, k), 3) for k in (0, 1)],
+                       "with_all_that_passed": [round(x, 3) for x in after_bar],
                        "with_selected": [round(pooled(final, live, k), 3) for k in (0, 1)],
                        "photos": sum(len(v) for v in live_only.values())},
         "new_types": {t: {"name": names[t].canonical_name, "library_photos": counts[t][0], "collections": counts[t][1],
-                          "with_all_tested": per(everything, t), "with_selected": per(final, t) if t in left else None} for t in types},
+                          "with_all_tested": per(everything, t), "with_selected": per(final, t) if t in left else None,
+                          "passed_the_bar": t in passed} for t in types},
         "live_per_type": {t: {"name": names[t].canonical_name, "alone": per(live_only, t), "with_selected": per(final, t)} for t in sorted(live)},
     }
     Path(out_json).parent.mkdir(parents=True, exist_ok=True)
@@ -110,11 +127,12 @@ def select(prefix, reference_csv, types, out_json, out_md) -> dict:
              f"{len(lib.items)} library photos. Every photo is identified without any photo by its own photographer or museum.",
              f"Bar: right type in the first three for at least {pc(MIN_TOP3)} of photos.", "",
              "| 21 live types | right first | in first three |", "|---|---|---|",
-             *[f"| {n} | {pc(L[k][0])} | {pc(L[k][1])} |" for n, k in (("on their own", "alone"), ("with all tested types added", "with_all_tested"), ("with the selected types added", "with_selected"))],
+             *[f"| {n} | {pc(L[k][0])} | {pc(L[k][1])} |" for n, k in (("on their own", "alone"), ("with all tested types added", "with_all_tested"),
+                                                                        ("with every type above the bar added", "with_all_that_passed"), ("with the selected types added", "with_selected"))],
              "", "| type | library photos | photographers, museums | in first three, all tested | in first three, selected | selected | mistaken for |", "|---|---|---|---|---|---|---|"]
-    for t, v in sorted(out["new_types"].items(), key=lambda kv: (kv[0] not in left, -kv[1]["with_all_tested"]["top3"])):
+    for t, v in sorted(out["new_types"].items(), key=lambda kv: (kv[0] not in left, kv[0] not in passed, -kv[1]["with_all_tested"]["top3"])):
         a, s = v["with_all_tested"], v["with_selected"]
-        lines.append(f"| {v['name']} | {v['library_photos']} | {v['collections']} | {pc(a['top3'])} | {pc(s['top3']) if s else ''} | {'yes' if s else 'no'} | {', '.join(a['mistaken_for'])} |")
+        lines.append(f"| {v['name']} | {v['library_photos']} | {v['collections']} | {pc(a['top3'])} | {pc(s['top3']) if s else ''} | {'yes' if s else 'above the bar, costs live types' if v['passed_the_bar'] else 'no'} | {', '.join(a['mistaken_for'])} |")
     Path(out_md).write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
 
@@ -122,7 +140,7 @@ def select(prefix, reference_csv, types, out_json, out_md) -> dict:
 def confirm(prefix, reference_csv, select_json, out_json, sets: dict[str, tuple[str, str]]) -> dict:
     lib, live = Library(prefix, reference_csv), set(load_taxonomy())
     chosen = json.loads(Path(select_json).read_text())
-    groups = {"live": live, "live_and_selected": live | set(chosen["selected"]), "live_and_all_tested": live | set(chosen["new_types"])}
+    groups = {"live": live, "live_and_selected": live | set(chosen["selected"]), "live_and_passed_the_bar": live | set(chosen["passed_the_bar"]), "live_and_all_tested": live | set(chosen["new_types"])}
     out = {}
     for name, (emb, truth_csv) in sets.items():
         vec, meta = load(emb)
@@ -153,7 +171,7 @@ if __name__ == "__main__":
     cmd, *a = sys.argv[1:]
     if cmd == "select":
         r = select(a[0], a[1], Path(a[2]).read_text().split(), a[3], a[4])
-        print(json.dumps({k: r[k] for k in ("selected", "dropped_in_order", "live_types")}, indent=1))
+        print(json.dumps({k: r[k] for k in ("selected", "dropped_for_the_live_types", "live_types")}, indent=1))
     else:
         r = confirm(a[0], a[1], a[2], a[3], {s.split("=", 1)[0]: tuple(s.split("=", 1)[1].rsplit(":", 1)) for s in a[4:]})
         print(json.dumps({n: {m: {g: [v[k] for k in ("cases", "top1", "top3")] for g, v in y.items()} for m, y in x.items()} for n, x in r.items()}, indent=1))
