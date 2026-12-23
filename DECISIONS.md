@@ -163,3 +163,9 @@ Sets A and B hold only live types, so they show what adding a type costs but not
 - The rules did not cover a list that passes the bar but costs the live types too much. The trimming rule was added after the library test and before A, B and D were scored.
 - Two set B cases (b0029, b0053) are by photographers who are in the library for the same type under another spelling of their name. Set B is frozen, so they stay; `photographer_key` now treats the spellings as one person.
 - Of the unknown-stone photos (OOD sets), several show minerals that are among the 26 types (apatite, epidote, kyanite, tourmaline, galena and others). Those need a new truth label when such a type goes live.
+
+## 2026-12-23 Four types released (Marko)
+Petrified wood, limonite, labradorite and chrysocolla join the live app although the nine-type list picked by the rules missed its bar. The four did as well as the live types in both tests; they were picked after the scores were seen, so their 60% on set D may be flattering. Cost: the 21 live types go from 69.5% to 67.7% in the first three (library, own photographer or museum left out).
+- Released types are listed in released.csv and build-model reads only those. Rejected: moving them into mvp21.csv, whose 21 types are the fixed scope of sets A and B and of the harvest rules.
+- The streak test got a sixth colour, yellow, because limonite fits none of the five. Six answers do not fit one line at 360 px, so they stand in a 3 by 2 block.
+- Chrysocolla moved to the copper carbonate look-alike group: it is a silicate, but malachite and azurite are what it is mistaken for, and the group only decides which look check is offered.

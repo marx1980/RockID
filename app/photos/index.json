@@ -20,6 +20,13 @@
   "license": "CC BY 4.0",
   "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X1622"
  },
+ "min.chrysocolla": {
+  "file": "min.chrysocolla-2805758e.jpg",
+  "id": "commons:7271235",
+  "by": "Ra'ike (see also: de:Benutzer:Ra'ike)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chrysokoll.jpg"
+ },
  "min.fluorite": {
   "file": "min.fluorite-b2145197.jpg",
   "id": "commons:10147214",
@@ -48,12 +55,26 @@
   "license": "CC BY 4.0",
   "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X1398"
  },
+ "min.labradorite": {
+  "file": "min.labradorite-6ba73a2f.jpg",
+  "id": "commons:94882647",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Anorthosite_with_labradorite_(Wiborg_Batholith,_1633_Ma;_Kymi_Province,_Finland)_5.jpg"
+ },
+ "min.limonite": {
+  "file": "min.limonite-988808e2.jpg",
+  "id": "commons:162609866",
+  "by": "Jan Czeczotka",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hinsdalit,_Limonit_-_Grube_Sch%C3%B6ne_Aussicht,_Dernbach,_Westerwald_-_70,0_g.jpg"
+ },
  "min.magnetite": {
-  "file": "min.magnetite-c671d859.jpg",
-  "id": "commons:10131684",
-  "by": "Robert M. Lavinsky",
-  "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Magnetite-43275.jpg"
+  "file": "min.magnetite-43868fd0.jpg",
+  "id": "si:nmnhmineralsciences_1072496:ark:/65665/m3f80e07a086d6429699ed6b749ac53b7c",
+  "by": "Smithsonian NMNH Mineral Sciences",
+  "license": "CC0",
+  "url": "http://n2t.net/ark:/65665/38a97a4d5-cffb-4da6-8735-0522b74fd747"
  },
  "min.malachite": {
   "file": "min.malachite-a84e39cd.jpg",
@@ -124,6 +145,13 @@
   "by": "Richi 63",
   "license": "CC BY-SA 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Mramor-skoupy.jpg"
+ },
+ "rock.petrified-wood": {
+  "file": "rock.petrified-wood-5233c521.jpg",
+  "id": "commons:11638906",
+  "by": "Géry PARENT",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Petrified_wood_01.jpg"
  },
  "rock.quartzite": {
   "file": "rock.quartzite-9d23ac8a.jpg",

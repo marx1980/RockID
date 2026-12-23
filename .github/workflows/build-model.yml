@@ -28,12 +28,13 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: npm install --prefix tools/embed --no-audit --no-fund
-      - name: Embed reference set
+      - name: Embed the reference photos of the released types
         run: |
           ln -s "$PWD/tools/embed/node_modules" node_modules
-          node tools/embed/embed.mjs data_manifests/reference/reference.csv asset_id app/model/reference
+          python -m services.model.released data_manifests/reference/reference.csv /tmp/reference.csv
+          node tools/embed/embed.mjs /tmp/reference.csv asset_id app/model/reference
       - name: Pick the typical photo of each type
-        run: python -m services.app.pick_photos app/model/reference data_manifests/reference/reference.csv app/photos
+        run: python -m services.app.pick_photos app/model/reference /tmp/reference.csv app/photos
       - name: Calibrate on reference (leave one specimen out)
         run: python -m services.model.evaluate calibrate app/model/reference app/model/config.json results/loso.json
       - name: Embed challenge images (ids and URLs only, no labels)

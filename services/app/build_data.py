@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from packages.taxonomy.loader import TAXONOMY_DIR, extra_rows, extra_taxa, load_taxonomy
+from packages.taxonomy.loader import TAXONOMY_DIR, extra_rows, extra_taxa, load_taxonomy, released_taxa
 
 
 def field_tests() -> tuple[list[dict], dict[str, dict[str, list[str]]]]:
@@ -19,7 +19,7 @@ def field_tests() -> tuple[list[dict], dict[str, dict[str, list[str]]]]:
 
 
 def build() -> dict:
-    tax = load_taxonomy()
+    tax, released = load_taxonomy(), released_taxa()
     with (TAXONOMY_DIR / "properties.csv").open(newline="", encoding="utf-8") as fh:
         props = {r["taxon_id"]: r for r in csv.DictReader(fh)}
     with (TAXONOMY_DIR / "followups.csv").open(newline="", encoding="utf-8") as fh:
@@ -29,15 +29,15 @@ def build() -> dict:
             groups[r["confusion_group"]] = {"q": r["test"], "a": [{"label": l, "taxon": t} for l, t in answers]}
     tests, can = field_tests()
     taxa = {}
-    # The added taxa are listed too: a model built from the current reference set can name them.
-    # `core` marks the mvp21 types, which are the ones offered in the label list.
+    # The added taxa are listed too, for photos labelled with one. `core` marks the types the live model names
+    # (released.csv), which are the ones offered in the label list.
     for tid, t in {**tax, **extra_taxa()}.items():
         p = props[tid] if tid in tax else extra_rows()[tid]
         taxa[tid] = {
             "name": t.canonical_name, "category": t.category.title(), "group": t.confusion_group,
             "makeup": p["formula_or_makeup"], "hardness": p["hardness"], "streak": p["streak"],
             "luster": p["luster"], "class": p["class"], "features": [f for f in p["features"].split("|") if f],
-            **({"core": 1} if tid in tax else {}), **({"tests": can[tid]} if tid in can else {}),
+            **({"core": 1} if tid in released else {}), **({"tests": can[tid]} if tid in can else {}),
         }
     return {"taxonomy_version": "mvp21-v1", "taxa": taxa, "followups": groups, "tests": tests}
 
