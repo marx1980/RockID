@@ -147,4 +147,4 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 ## Release of four types (2026-12-23)
 - The live app names 25 types: the 21 of mvp21 and petrified wood, limonite, labradorite and chrysocolla.
 - To release a type: add it to packages/taxonomy/released.csv, give it a row in field_tests.csv (and a look check in followups.csv if it shares a confusion group), rebuild app/data.json, run build-model.
-- Unknown stones, checked before the release: of 423 photos of things the app does not know (both OOD sets and the 22 other types of set D), the 21-type model names 26 and the 25-type model 23.
+- Unknown stones, checked before the release: of 423 photos of things the app does not know (both OOD sets and the 22 other types of set D), the 21-type model and the 25-type model each name 26.
