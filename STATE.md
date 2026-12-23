@@ -135,3 +135,11 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - App: Tests card on the result screen (scratch, streak, vinegar, magnet, look check) re-ranks the matches. Logic in app/fieldtests.mjs, data in packages/taxonomy/field_tests.csv, field_test_questions.csv and followups.csv
 - Simulation: `python -m services.model.field_test_sim results/FIELD_TESTS.md`. Needs real answers (label exports carry them) before the 9-out-of-10 assumption can be checked
 - To do when types are added to the model: fill in their rows in field_tests.csv
+
+## New types: test set D and first scores (2026-12-23)
+- The live app names 21 types; 26 more have 40+ library photos. Rules in docs/CHALLENGE_D.md, results in results/new_types/RESULT.md. Nothing was released.
+- Set D: 367 new photos of the 26 types (743 found, 470 passed review, 53 copies and 50 photos from a museum already in the library removed). Labels are not in the repo; the label-free list is data_manifests/candidates/challenge_d_photos.csv.
+- Petrified wood, limonite, labradorite and chrysocolla did as well as the live types. The nine types chosen by the rules missed the bar as a group (46% in the first three on D, bar 50%).
+- Do not run build-model as it stands: it embeds all 214 types, which drops set A from 76% to 62% in the first three and B from 66% to 50%. It needs a list of released types first.
+- Europeana and the Natural History Museum had not been harvested for the 26 types; that run added 1,164 candidates.
+- Any later merge_round must be given the set D file along with A, B and the OOD sets.
