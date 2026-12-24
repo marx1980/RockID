@@ -158,4 +158,10 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - A saved find has a "My find" card: further photos, place, GPS position, date, size, price paid, notes. They are saved while typing, in `find` and `photos` of the collection item; the photos themselves are in their own IndexedDB (`rockid-photos`, 1024 px) and are read only when a find is open.
 - A deleted photo stays stored until the next start of the app, so that Undo works; then every photo no find refers to is dropped.
 - The collection is listed by the date of the find and searched by name, other names, class, place, size, price, notes and date (`matches` in app/catalog.mjs).
-- The label export does not hold the details. There is no export or backup of the collection yet.
+- The label export does not hold the details.
+
+## Backup, restore and spreadsheet
+- Settings > Collection backup (`app/backup.mjs`). Back up gives one zip: `collection.json` (every find and label) and `photos/` with all photos as ordinary image files. Spreadsheet gives an xlsx with one row per find.
+- Restore adds what is missing and never deletes. When a find is on the phone too, the version changed last stays (`changed`, set by `keep`); a deleted find in the backup comes back.
+- A file is checked first (format, CRC of each photo); a damaged one or a full phone adds no finds.
+- A new field of a find is in the backup by itself. A new store, or a photo kept outside `photo` and `photos`, has to be added to `pack` and to the restore.

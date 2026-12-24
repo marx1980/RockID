@@ -1,7 +1,7 @@
 // Drives the identify app at phone size: node tests/browser/app_page.cjs <app folder> [screenshot folder]
 // The image network is a stand-in (it returns the vector the check asks for); reference data, ranking,
 // verdict and screens are the real ones.
-const assert = require("assert"), path = require("path");
+const assert = require("assert"), fs = require("fs"), path = require("path");
 const { serve, launch, checks } = require("./common.cjs");
 const [dir, shots] = process.argv.slice(2);
 
@@ -52,6 +52,8 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
   const text = (pg, s) => pg.textContent(s), shot = (pg, n) => shots && pg.screenshot({ path: path.join(shots, n + ".png") });
   const field = (pg, name) => pg.locator(`.find label:has(span:text-is("${name}"))`).locator("input, textarea");
   const FIND = { Place: "Đurđevac, sand pit", Size: "6 × 4 × 3 cm", "Price paid": "€12", Notes: "Found under the big oak by the stream.\nHeavier than it looks, one side is polished." };
+  const png = async (pg, color) => ({ name: color + ".png", mimeType: "image/png", buffer: Buffer.from(await pg.evaluate(c => { const x = document.createElement("canvas"); x.width = 1500; x.height = 1000; const g = x.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 1500, 1000); return x.toDataURL().split(",")[1]; }, color), "base64") });
+  const saved = async (pg, button) => { const [d] = await Promise.all([pg.waitForEvent("download"), pg.click(button)]); return { name: d.suggestedFilename(), path: await d.path() }; };
   const titles = pg => pg.$$eval(".item b", b => b.map(x => x.textContent));
   // A reload right after a tap can overtake the write on a slow disk, so wait until the saved item is as expected.
   const stored = (pg, ok) => pg.waitForFunction(async ok => { const [R] = await COL.all(); return R && (0, eval)(ok)(R); }, String(ok));
@@ -181,7 +183,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     }],
     ["further photos of a find are kept, open large, and can be deleted and brought back", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
-      const file = async color => ({ name: color + ".png", mimeType: "image/png", buffer: Buffer.from(await pg.evaluate(c => { const x = document.createElement("canvas"); x.width = 1500; x.height = 1000; const g = x.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 1500, 1000); return x.toDataURL().split(",")[1]; }, color), "base64") });
+      const file = color => png(pg, color);
       const count = n => pg.waitForFunction(n => { const i = [...document.querySelectorAll(".shots img")]; return i.length === n && i.every(x => x.naturalWidth === 1024); }, n), kept = () => pg.evaluate(() => PHO.count());
       await field(pg, "Place").fill("Zagreb"); await pg.setInputFiles("#moreAny", [await file("teal"), await file("brown")]); await count(2);
       await pg.setInputFiles("#moreAny", { name: "a.jpg", mimeType: "image/jpeg", buffer: Buffer.from("no") }); await pg.waitForSelector("#toast:has-text('Unreadable')");
@@ -213,6 +215,48 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       const pg = await open({ size: { width: 360, height: 560 }, geo: { latitude: -45.812345, longitude: -115.98 } }); await query(pg, null); await photo(pg); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
       await pg.click(".gps button"); await pg.waitForSelector(".gps div"); await shot(pg, "find-360");
       assert.ok(await pg.evaluate(() => res.scrollWidth <= innerWidth && [...document.querySelectorAll(".find>:not(.long)")].every(r => r.offsetHeight <= 49 && r.scrollWidth <= r.clientWidth)));
+    }],
+    ["a backup brings the whole collection back on an empty phone, and never overwrites something newer", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg);
+      await pg.click("#label"); await pg.fill("#otherName", "Đumbir / stone"); await pg.click("#otherOk"); await pg.waitForSelector(".chip.ok");
+      await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
+      for (const [k, v] of Object.entries(FIND)) await field(pg, k).fill(v);
+      await pg.setInputFiles("#moreAny", await png(pg, "teal")); await pg.waitForFunction(() => document.querySelectorAll(".shots img[src]").length === 1);
+      await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); await pg.evaluate(o => keep(o), legacy(3));
+      const all = p => p.evaluate(async () => ({ items: (await COL.all()).sort(byDate), photos: await PHO.all(), labels: await LAB.all() })), was = await all(pg);
+      assert.deepEqual([was.items.length, was.photos.length, was.labels.length], [2, 1, 1]);
+      await pg.click("#closeCol"); await pg.click("#openSettings"); assert.equal(await text(pg, "#backAt"), "Never");
+      const zip = await saved(pg, "#backUp"); assert.match(zip.name, /^rockid-backup-\d{4}-\d\d-\d\d\.zip$/); await pg.waitForSelector("#toast:has-text('Backed up')"); assert.notEqual(await text(pg, "#backAt"), "Never");
+      const fresh = await open(); await fresh.click("#openSettings"); await fresh.setInputFiles("#backFile", zip.path); await fresh.waitForSelector("#toast:has-text('Restored 2')"); assert.deepEqual(await all(fresh), was);
+      await fresh.setInputFiles("#backFile", zip.path); await fresh.waitForSelector("#toast:has-text('Nothing new')");
+      await reopen(fresh); assert.deepEqual(await titles(fresh), await pg.evaluate(() => S.items.map(itemName)));
+      await fresh.click(".item:has-text('Đurđevac')"); await fresh.waitForFunction(() => document.querySelector(".shots img").naturalWidth); await field(fresh, "Place").fill("Zagreb"); await fresh.click("#closeRes"); await fresh.waitForSelector("#col.on");
+      await fresh.setInputFiles("#backFile", zip.path); await fresh.waitForSelector("#toast:has-text('Nothing new')"); assert.ok((await fresh.evaluate(() => S.items.map(x => x.find && x.find.place))).includes("Zagreb"));
+      await fresh.click("#closeCol"); await fresh.click("#openSettings"); const later = await saved(fresh, "#backUp");
+      await pg.setInputFiles("#backFile", later.path); await pg.waitForSelector("#toast:has-text('Restored 1')"); assert.ok((await pg.evaluate(() => S.items.map(x => x.find && x.find.place))).includes("Zagreb"));
+      assert.deepEqual([...pg.errors, ...fresh.errors], []);
+    }],
+    ["a file that is no backup, a damaged one and a full phone change nothing", async () => {
+      const pg = await open(); await pg.evaluate(o => keep(o), { ...legacy(1), photos: ["a/1"] }); await pg.evaluate(() => PHO.put({ id: "a/1", photo: S.items[0].photo }));
+      await pg.click("#openSettings"); const zip = fs.readFileSync((await saved(pg, "#backUp")).path), sheet = fs.readFileSync((await saved(pg, "#toSheet")).path);
+      const fresh = await open(), give = async (buffer, says) => {
+        await fresh.setInputFiles("#backFile", { name: "x.zip", mimeType: "application/zip", buffer }); await fresh.waitForSelector(`#toast:has-text('${says}')`);
+        assert.deepEqual(await fresh.evaluate(async () => [await COL.count(), await PHO.count()]), [0, 0], says); await fresh.evaluate(() => { document.getElementById("toast").textContent = ""; });
+      };
+      await give(Buffer.from("no"), "Not a RockID backup"); await give(sheet, "Not a RockID backup"); await give(zip.subarray(0, zip.length - 30), "Not a RockID backup");
+      const bad = Buffer.from(zip); bad[bad.lastIndexOf("GIF89a", bad.indexOf("collection.json")) + 8] ^= 1; await give(bad, "Damaged backup");
+      await fresh.evaluate(() => { COL.realPut = COL.put; COL.put = async () => { throw new DOMException("full", "QuotaExceededError"); }; }); await give(zip, "Storage full");
+      await fresh.evaluate(() => { COL.put = COL.realPut; }); await fresh.setInputFiles("#backFile", { name: "x.zip", mimeType: "application/zip", buffer: zip }); await fresh.waitForSelector("#toast:has-text('Restored 1')");
+      assert.deepEqual(fresh.errors, []);
+    }],
+    ["a cancelled share does not count as a backup", async () => {
+      const pg = await open({ init: () => { navigator.canShare = () => true; navigator.share = async d => { window.__shared = d.files[0].name; if (!window.__ok) throw new DOMException("", "AbortError"); }; } });
+      await pg.evaluate(o => keep(o), legacy(1)); await pg.click("#openSettings"); await pg.click("#backUp"); await pg.waitForFunction(() => window.__shared && !backUp.disabled); assert.equal(await text(pg, "#backAt"), "Never");
+      await pg.evaluate(() => { window.__ok = 1; }); await pg.click("#backUp"); await pg.waitForSelector("#toast:has-text('Backed up')"); assert.notEqual(await text(pg, "#backAt"), "Never");
+    }],
+    ["backup buttons fit a small phone", async () => {
+      const pg = await open({ size: { width: 360, height: 560 } }); await pg.click("#openSettings"); await shot(pg, "backup-360");
+      assert.ok(await pg.$$eval("#backRow button", b => b.length === 3 && b.every(x => x.scrollWidth <= x.clientWidth && x.offsetTop === b[0].offsetTop))); assert.ok(await pg.evaluate(() => document.querySelector("#settings .panel").getBoundingClientRect().top >= 0));
     }],
     ["delete can be undone", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.waitForSelector("#cam.on");
