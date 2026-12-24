@@ -29,10 +29,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
 #frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
 #frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
-#camBottom{position:absolute;left:0;right:0;bottom:0;padding:24px 28px calc(var(--sb) + 22px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:2}
+#camBottom{position:absolute;left:0;right:0;bottom:0;padding:24px 12px calc(var(--sb) + 22px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:2}
 #shutter{width:78px;height:78px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
 #shutter span{width:62px;height:62px;border-radius:50%;background:#fff;transition:transform .1s}
 #shutter:active span{transform:scale(.88)}
+.sides{display:flex;justify-content:flex-end;gap:6px}
 .side{width:56px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#e6e6e6}
 .side .round{width:52px;height:52px;border-radius:14px}
 #badge{position:absolute;margin:-6px 0 0 34px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#000;font-size:12px;font-weight:700;display:none;place-items:center}
@@ -51,7 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #res.on{display:block}
 #hero{position:relative;height:34vh;background:#000}
 #hero img{width:100%;height:100%;object-fit:cover}
-#heroTop{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 10px) 16px 0;display:flex;justify-content:space-between}
+.heroTop{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 10px) 16px 0;display:flex;justify-content:space-between}
 #sheet{position:relative;margin-top:-22px;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(var(--sb) + 110px);min-height:60vh}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--dim)}
@@ -80,8 +81,8 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .ans button{flex:1 1 auto;min-height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:0 4px;font-size:14px;white-space:nowrap}
 .ans.six{display:grid;grid-template-columns:repeat(3,1fr)}
 .ans button.sel{border-color:var(--ok);color:var(--ok)}
-.props{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
-.props dt{color:var(--dim)}.props dd{text-align:right}
+.props{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px}
+.props dt{color:var(--dim)}.props dd{text-align:right;overflow-wrap:anywhere}
 #actions{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(var(--sb) + 12px);display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 30%);z-index:3}
 #actions button{flex:1;height:54px;border-radius:16px;font-weight:600;font-size:16px}
 /* your photo and the typical one, large */
@@ -90,6 +91,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #cmp figure{position:relative;flex:1;min-height:0}
 #cmp figure img{width:100%;height:100%;object-fit:contain;display:block}
 #cmp figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-weight:600;font-size:15px}
+#cmp.one figure:first-of-type{display:none}
 #cmpTop{position:absolute;left:16px;top:calc(var(--st) + 10px);z-index:1}
 #cmpBy{padding:12px 16px calc(var(--sb) + 12px);font-size:13px;color:var(--dim);text-align:center;text-decoration:none}
 /* collection */
@@ -97,13 +99,38 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #colTop{padding:calc(var(--st) + 10px) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 #colTop h3{flex:1;font-size:22px}
 #colTop .round{background:var(--card)}
-#grid{flex:1;overflow-y:auto;padding:12px 12px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start}
+#grid{flex:1;overflow-y:auto;padding:12px 12px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}
 @media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
 .item{padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left}
 .item .ph{position:relative;padding-top:100%}
 .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item div.t{padding:10px 12px}.item b{display:block}.item span{font-size:13px;color:var(--dim)}
 #empty{display:none;flex:1;align-items:center;justify-content:center;color:var(--dim)}
+/* catalog */
+#cat{background:var(--bg)}
+#catTop{padding:calc(var(--st) + 10px) 12px 10px;display:grid;grid-template-columns:48px 1fr;gap:10px 8px;border-bottom:1px solid var(--line)}
+#catTop .round{background:var(--card)}
+#catQ{min-width:0;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;padding:0 14px;font:inherit;-webkit-appearance:none;appearance:none}
+#catQ::placeholder{color:var(--dim)}
+#catKind{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#catKind button{height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+#catKind button span{color:var(--dim)}
+#catKind button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#catGrid{flex:1;overflow-y:auto;padding:10px 10px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:max-content;gap:8px;align-content:start}
+@media(min-width:700px){#catGrid{grid-template-columns:repeat(6,1fr)}}
+.tile{padding:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column}
+.tile .ph{display:block;width:100%;aspect-ratio:1;background:var(--line)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .t{flex:1;width:100%;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:5px 2px;font-size:13px;line-height:17px}
+.alts .tile{flex:0 0 112px}
+.tile .t span{color:var(--acc)}
+#catNone{display:none;flex:1;align-items:center;justify-content:center;color:var(--dim)}
+#type{position:fixed;inset:0;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;z-index:8}
+#type.on{display:block}
+#typeHero{position:relative;height:44vh;background:#000}
+#typeHero img{width:100%;height:100%;object-fit:cover;display:block}
+#typeHero.none{height:calc(var(--st) + 88px)}#typeHero.none img,#typeHero.none #typeBig{display:none}
+#typeSheet{position:relative;margin-top:-22px;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(var(--sb) + 24px)}
 /* settings */
 #settings{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}
 #settings.on{display:flex}
@@ -143,7 +170,8 @@ input[type=file]{display:none}
   <div id="camBottom">
     <div class="side"><button class="round" id="gallery" aria-label="Upload"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></button>Photos</div>
     <button id="shutter" aria-label="Identify"><span></span></button>
-    <div class="side"><button class="round" id="openCol" aria-label="Collection"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 10h16M9 5v14"/></svg></button><span id="badge"></span>Collection</div>
+    <div class="sides"><div class="side"><button class="round" id="openCat" aria-label="Catalog"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>Catalog</div>
+    <div class="side"><button class="round" id="openCol" aria-label="Collection"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 10h16M9 5v14"/></svg></button><span id="badge"></span>Collection</div></div>
   </div>
   <input type="file" accept="image/*" id="fileAny">
   <input type="file" accept="image/*" capture="environment" id="fileCam">
@@ -153,7 +181,7 @@ input[type=file]{display:none}
 
 <section class="screen" id="res">
   <div id="hero"><img id="heroImg" alt="">
-    <div id="heroTop">
+    <div class="heroTop">
       <button class="round" id="closeRes" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <button class="round" id="delItem" aria-label="Delete" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
     </div>
@@ -173,6 +201,20 @@ input[type=file]{display:none}
   <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><h3>Collection</h3><span id="colCount" style="color:var(--dim)"></span></div>
   <div id="grid"></div><div id="empty">Empty</div>
 </section>
+
+<section class="screen" id="cat">
+  <div id="catTop"><button class="round" id="closeCat" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button>
+    <input id="catQ" type="search" placeholder="Search" aria-label="Search" enterkeyhint="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div id="catKind"></div></div>
+  <div id="catGrid"></div><div id="catNone">Nothing found</div>
+</section>
+
+<div id="type">
+  <div id="typeHero"><img id="typeImg" alt="">
+    <div class="heroTop"><button class="round" id="closeType" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><button class="round" id="typeBig" aria-label="Enlarge"></button></div>
+  </div>
+  <div id="typeSheet"></div>
+</div>
 
 <div id="settings"><div class="panel">
   <div class="row" id="demoRow"><span>Demo results</span><button class="switch" id="demoSw" role="switch" aria-checked="false" aria-label="Demo results"></button></div>
@@ -308,7 +350,7 @@ function itemName(R){return R.truth?truthName(R):R.status==="retake"||unnamed(R)
 const EXPAND='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
 function openCompare(R,id){const p=S.photos[id];
   $("cmpMine").src=R.hero||R.photo;$("cmpRef").src="photos/"+p.file;$("cmpName").textContent=taxon(id).name;
-  $("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").classList.add("on")}
+  $("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").classList.remove("one");$("cmp").classList.add("on")}
 $("closeCmp").onclick=()=>$("cmp").classList.remove("on");
 function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":"")),p=S.photos&&S.photos[a.taxon];
   if(p){const ph=el("span","ph"),im=el("img");im.alt="";im.src="photos/"+p.file;im.onerror=()=>ph.remove();if(sel)ph.innerHTML=EXPAND;ph.prepend(im);b.appendChild(ph)}
@@ -348,6 +390,13 @@ function testCard(R,c){
     box.append(q,ans);card.appendChild(box);
   }
   return card;
+}
+function chipList(sh,title,list){if(!list||!list.length)return;const c=el("div","chips");for(const x of list)c.appendChild(el("span","chip",x));sh.append(el("h2",null,title),c)}
+function facts(sh,t){
+  const dl=el("dl","props card");
+  for(const [k,v] of [["Composition",t.makeup&&t.makeup.replace(/(?!^)\(/g,"\u200b(")],["Hardness",t.hardness],["Streak",t.streak],["Luster",t.luster],["Class",t.class]]){if(!v||v==="—")continue;dl.append(el("dt",null,k),el("dd",null,v))}
+  if(dl.children.length)sh.append(el("h2",null,"Properties"),dl);
+  chipList(sh,"Features",t.features);
 }
 function renderResult(stay){
   const R=S.current;oldCheck(R);
@@ -395,11 +444,7 @@ function renderResult(stay){
       if(tested)h.appendChild(el("span",null,taxon(top.taxon).name+" "+pct(top)));
       sh.append(h,testCard(R,c));
     }
-    const dl=el("dl","props card");
-    for(const [k,v] of [["Composition",t.makeup],["Hardness",t.hardness],["Streak",t.streak],["Luster",t.luster],["Class",t.class]]){if(!v||v==="—")continue;dl.append(el("dt",null,k),el("dd",null,v))}
-    if(dl.children.length)sh.append(el("h2",null,"Properties"),dl);
-    const fc=el("div","chips");for(const x of t.features)fc.appendChild(el("span","chip",x));
-    if(t.features.length)sh.append(el("h2",null,"Features"),fc);
+    facts(sh,t);
   }
   show("res");if(!stay)$("res").scrollTop=0;
 }
@@ -484,6 +529,48 @@ function openCollection(){
   show("col");
 }
 $("openCol").onclick=openCollection;$("closeCol").onclick=()=>show("cam");
+
+/* ---------- catalog: every type of the taxonomy, also those the model does not name ---------- */
+const CAT={photos:null,kind:""};
+// Types the model names have their photo in photos/, the others in catalog/. Small ones for all are in catalog/small/.
+function typePhoto(id){const live=S.photos&&S.photos[id],own=CAT.photos&&CAT.photos[id];return live?{...live,src:"photos/"+live.file}:own&&{...own,src:"catalog/"+own.file}}
+function tile(id,via){
+  const b=el("button","tile"),ph=el("span","ph"),p=CAT.photos&&CAT.photos[id],t=el("span","t",taxon(id).name.replace(/^(Meta|Pseudo)(?=\w{8})/,"$1\u00ad"));  // the longest names may only break after the prefix
+  if(p){const im=el("img");im.alt="";im.loading="lazy";im.src="catalog/small/"+p.file;im.onerror=()=>im.remove();ph.appendChild(im)}
+  if(via)t.appendChild(el("span",null,via));
+  b.append(ph,t);b.onclick=()=>openType(id);return b;
+}
+function renderCatalog(){
+  const found=CAT.search(S.data.taxa,$("catQ").value),of=k=>found.filter(f=>!k||taxon(f.id).category===k),list=of(CAT.kind);
+  $("catKind").replaceChildren(...[["","All"],["Mineral","Minerals"],["Rock","Rocks"]].map(([k,name])=>{
+    const b=el("button",null,name+" ");b.appendChild(el("span",null,of(k).length));b.setAttribute("aria-pressed",k===CAT.kind);b.onclick=()=>{CAT.kind=k;renderCatalog()};return b}));
+  $("catGrid").replaceChildren(...list.map(f=>tile(f.id,f.via)));$("catGrid").scrollTop=0;
+  $("catGrid").style.display=list.length?"":"none";$("catNone").style.display=list.length?"none":"flex";
+}
+async function openCatalog(){
+  if(!S.data){toast("Loading");return}
+  try{
+    if(!CAT.search)CAT.search=(await import("./catalog.mjs")).search;
+    if(!CAT.photos)CAT.photos=await fetch("catalog/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);  // the names still work without photos
+  }catch(e){console.error(e);toast(navigator.onLine?"Failed":"Offline");return}
+  if(!$("cam").classList.contains("on"))return;
+  renderCatalog();show("cat");
+}
+function openType(id){
+  const t=taxon(id),p=typePhoto(id),im=$("typeImg"),sh=$("typeSheet"),chips=el("div","chips");
+  $("typeHero").classList.toggle("none",!p);
+  im.onerror=()=>{im.onerror=null;$("typeHero").classList.add("none")};if(p)im.src=p.src;else im.removeAttribute("src");
+  im.onclick=$("typeBig").onclick=()=>{$("cmpRef").src=p.src;$("cmpName").textContent=t.name;$("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").classList.add("on","one")};
+  sh.replaceChildren(chips,el("h1",null,t.name));
+  chips.appendChild(el("span","chip",t.category));if(S.photos&&S.photos[id])chips.appendChild(el("span","chip ok","Photo ID"));
+  chipList(sh,"Other names",t.also);facts(sh,t);
+  const near=Object.keys(S.data.taxa).filter(x=>x!==id&&t.group&&S.data.taxa[x].group===t.group);
+  if(near.length){const row=el("div","alts");for(const x of near)row.appendChild(tile(x));sh.append(el("h2",null,"Similar"),row)}
+  $("type").classList.add("on");$("type").scrollTop=0;
+}
+$("typeBig").innerHTML=EXPAND;
+$("openCat").onclick=openCatalog;$("closeCat").onclick=()=>show("cam");$("closeType").onclick=()=>$("type").classList.remove("on");
+$("catQ").oninput=renderCatalog;$("catQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 
 /* ---------- settings ---------- */
 $("openSettings").onclick=()=>{refreshLabCount();$("demoSw").setAttribute("aria-checked",S.demo);$("settings").classList.add("on")};

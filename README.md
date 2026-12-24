@@ -30,7 +30,7 @@ The identifier has no Challenge Vault credentials, network route or code path. C
 | `services/ingestion` | candidate harvesting, review decisions, promote to reference manifest, DB ingest, duplicate and split-leakage detection |
 | `services/review`, `apps/review` | phone review page (GitHub Pages) and its site builder |
 | `services/curation` | contact sheets for agent review, reference/challenge split |
-| `app/`, `services/app` | camera-first identify app, its data builder and the picker of its typical photos |
+| `app/`, `services/app` | camera-first identify app with its rock catalog, its data builder and the pickers of its photos |
 | `services/evaluator` | blind run harness (freeze then reveal), metrics |
 | `packages/taxonomy` | MVP21 taxonomy with stable IDs and confusion groups |
 | `infra/db/reference` | pgvector schema (reference domain) |

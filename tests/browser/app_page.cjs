@@ -192,6 +192,47 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.waitForFunction(() => !document.querySelector(".alt .ph")); await pg.click(".alt"); assert.equal(await text(pg, "#sheet h1"), "Quartz");
       assert.deepEqual(pg.errors, []);
     }],
+    ["a full collection shows every photo at full height", async () => {
+      const pg = await open(), old = Array.from({ length: 30 }, (_, i) => legacy(i));
+      await pg.evaluate(async o => { for (const r of o) await keep(r); }, old); await pg.click("#openCol");
+      assert.ok(await pg.$$eval(".item", b => b.length === 30 && b.every(x => x.clientHeight > x.clientWidth)));
+    }],
+    ["the catalog lists every type with its photo and finds other names", async () => {
+      const pg = await open(), names = () => pg.$$eval(".tile .t", t => t.map(x => x.textContent.replace("\u00ad", "")));
+      await pg.click("#openCat"); await pg.waitForSelector("#cat.on"); const all = await names();
+      assert.equal(all.length, await pg.evaluate(() => Object.keys(S.data.taxa).length)); assert.deepEqual(all, [...all].sort((a, b) => a.localeCompare(b)));
+      await pg.waitForFunction(() => document.querySelector(".tile img").naturalWidth); await shot(pg, "catalog");
+      await pg.click("#catKind button:has-text('Rocks')"); assert.ok(!(await names()).includes("Quartz") && (await names()).includes("Granite"));
+      await pg.fill("#catQ", "ruby"); assert.equal(await pg.isVisible("#catNone"), true); await pg.click("#catKind button:has-text('All')");
+      assert.equal((await names())[0], "CorundumRuby"); await shot(pg, "catalog-search");
+      await pg.fill("#catQ", ""); assert.equal((await names()).length, all.length); assert.deepEqual(pg.errors, []);
+    }],
+    ["a type opens with its photo, credit, facts and similar types, and going back keeps the list", async () => {
+      const pg = await open(); await pg.click("#openCat"); await pg.waitForSelector("#cat.on");
+      await pg.locator(".tile:has-text('Galena')").scrollIntoViewIfNeeded(); const at = () => pg.evaluate(() => catGrid.scrollTop), was = await at(); assert.ok(was > 0);
+      await pg.click("#catGrid .tile:has-text('Galena')"); assert.equal(await text(pg, "#typeSheet h1"), "Galena");
+      assert.ok((await text(pg, "#typeSheet")).includes("Lead-grey")); assert.equal(await pg.locator("#typeSheet .chip.ok").count(), 0);
+      await pg.waitForFunction(() => typeImg.naturalWidth); await shot(pg, "type");
+      await pg.click("#typeBig"); assert.equal(await text(pg, "#cmpName"), "Galena"); assert.ok(/^http/.test(await pg.getAttribute("#cmpBy", "href")));
+      assert.equal(await pg.isVisible("#cmpMine"), false); await shot(pg, "type-large"); await pg.click("#closeCmp");
+      await pg.click("#typeSheet .tile:has-text('Pyrite')"); assert.equal(await text(pg, "#typeSheet h1"), "Pyrite"); assert.equal(await text(pg, "#typeSheet .chip.ok"), "Photo ID");
+      await pg.click("#closeType"); assert.equal(await pg.isVisible("#type"), false); assert.equal(await at(), was);
+      await query(pg, 0); await pg.click("#closeCat"); await photo(pg);
+      await rank(pg, { "min.quartz": .6, "min.calcite": .4 }); await pg.click(".alt.sel"); assert.equal(await pg.isVisible("#cmpMine"), true); assert.deepEqual(pg.errors, []);
+    }],
+    ["the catalog works without its photos", async () => {
+      const pg = await open({ routes: p => p.route("**/catalog/**", r => r.abort()) }); await pg.click("#openCat"); await pg.waitForSelector("#cat.on");
+      await pg.fill("#catQ", "topaz"); await pg.click("#catGrid .tile"); assert.equal(await text(pg, "#typeSheet h1"), "Topaz"); assert.equal(await pg.isVisible("#typeBig"), false);
+      assert.deepEqual(pg.errors, []);
+    }],
+    ["catalog names fit their tiles on a small phone", async () => {
+      const pg = await open({ size: { width: 360, height: 560 } }); await pg.click("#openCat"); await pg.waitForSelector("#cat.on"); await shot(pg, "catalog-360");
+      assert.deepEqual(await pg.$$eval(".tile .t", t => t.filter(x => x.scrollWidth > x.clientWidth || x.clientHeight > 46).map(x => x.textContent)), []);
+      assert.ok(await pg.evaluate(() => [...document.querySelectorAll("#catKind button")].every(b => b.scrollWidth <= b.clientWidth) && document.documentElement.scrollWidth <= innerWidth));
+      for (const id of await pg.evaluate(() => Object.keys(S.data.taxa))) {
+        await pg.evaluate(id => openType(id), id); assert.ok(await pg.evaluate(() => document.getElementById("type").scrollWidth <= innerWidth), id);
+      }
+    }],
     ["nothing is wider than a small phone", async () => {
       const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
       assert.ok(await pg.evaluate(() => document.getElementById("res").scrollWidth <= innerWidth));

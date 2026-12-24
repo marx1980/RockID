@@ -148,3 +148,8 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - The live app names 25 types: the 21 of mvp21 and petrified wood, limonite, labradorite and chrysocolla.
 - To release a type: add it to packages/taxonomy/released.csv, give it a row in field_tests.csv (and a look check in followups.csv if it shares a confusion group), rebuild app/data.json, run build-model.
 - Unknown stones, checked before the release: of 423 photos of things the app does not know (both OOD sets and the 22 other types of set D), the 21-type model and the 25-type model each name 26.
+
+## Rock catalog in the app
+- Catalog button on the camera screen: all 221 types with photo, search (names, other names, class, features, formula) and a Minerals / Rocks filter; `app/catalog.mjs` searches, `packages/taxonomy/aliases.csv` holds the other names. "Photo ID" marks the types the model names.
+- Photos: `python -m services.app.catalog_photos <vectors> app`; 105 of the 196 types outside the model use a photo chosen by eye (`catalog_choices.csv`), the rest the most typical one. Run it again after a release of new types, so that their small photo is the match-card one.
+- Talc carbonate rock has no photo.
