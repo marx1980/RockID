@@ -14,7 +14,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
 (async () => {
   const site = await serve(dir), browser = await launch();
   const open = async (opt = {}) => {
-    const ctx = await browser.newContext({ viewport: opt.size || { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["camera"] });
+    const ctx = await browser.newContext({ viewport: opt.size || { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["camera", ...(opt.geo ? ["geolocation"] : [])], ...(opt.geo ? { geolocation: opt.geo } : {}) });
     const pg = await ctx.newPage();
     pg.setDefaultTimeout(8000);
     pg.errors = []; pg.on("pageerror", e => pg.errors.push(String(e)));
@@ -50,6 +50,8 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
   }, ps);
   const tap = (pg, q, a) => pg.click(`.test:has(.q:text("${q}")) button:text-is("${a}")`);
   const text = (pg, s) => pg.textContent(s), shot = (pg, n) => shots && pg.screenshot({ path: path.join(shots, n + ".png") });
+  const field = (pg, name) => pg.locator(`.find label:has(span:text-is("${name}"))`).locator("input, textarea");
+  const FIND = { Place: "Đurđevac, sand pit", Size: "6 × 4 × 3 cm", "Price paid": "€12", Notes: "Found under the big oak by the stream.\nHeavier than it looks, one side is polished." };
   const titles = pg => pg.$$eval(".item b", b => b.map(x => x.textContent));
   // A reload right after a tap can overtake the write on a slow disk, so wait until the saved item is as expected.
   const stored = (pg, ok) => pg.waitForFunction(async ok => { const [R] = await COL.all(); return R && (0, eval)(ok)(R); }, String(ok));
@@ -158,6 +160,59 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.click("#openCol"); assert.equal((await titles(pg)).length, 202);
       await pg.evaluate(async () => { for (let i = 0; i < 120; i++) if (!await keep({ ...S.items[0], id: "big" + i, photo: "data:," + window.__pad })) throw new Error("not stored"); });
       await reopen(pg); assert.equal((await titles(pg)).length, 322);
+    }],
+    ["details of a find are saved while typing and still there after a reload", async () => {
+      const pg = await open({ geo: { latitude: 45.812345, longitude: 15.98 } }); await query(pg, 0); await photo(pg); assert.equal(await pg.locator(".find").count(), 0);
+      await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#toast button"); await pg.waitForSelector(".find"); await shot(pg, "find-empty");
+      const today = await pg.evaluate(() => localDay(new Date())); assert.equal(await field(pg, "Date").inputValue(), today);
+      for (const [k, v] of Object.entries(FIND)) await field(pg, k).fill(v);
+      await field(pg, "Date").fill("2026-08-03"); await pg.click(".gps button"); await pg.waitForSelector(".gps:has-text('45.81235, 15.98000')"); await shot(pg, "find-full");
+      await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); assert.ok((await text(pg, ".item")).includes("Đurđevac")); await shot(pg, "find-collection");  // closed before the half second is over
+      await reopen(pg); await pg.click(".item"); for (const [k, v] of Object.entries(FIND)) assert.equal(await field(pg, k).inputValue(), v);
+      assert.equal(await field(pg, "Date").inputValue(), "2026-08-03"); assert.ok(await pg.$eval(".find textarea", t => t.clientHeight >= t.scrollHeight && t.clientHeight > 60));
+      await pg.click(".gps button"); await pg.click("#toast button"); assert.ok((await text(pg, ".gps")).includes("45.81235"));
+      await pg.click(".gps button"); await field(pg, "Size").fill(""); await field(pg, "Date").fill(""); assert.equal(await field(pg, "Date").inputValue(), today);
+      await stored(pg, R => !R.find.gps && !R.find.size && !R.find.date && R.find.price); assert.deepEqual(pg.errors, []);
+    }],
+    ["a deleted find does not come back through a detail that was still being saved", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
+      await field(pg, "Place").fill("Zagreb"); await pg.click("#delItem"); await pg.waitForSelector("#empty", { state: "visible" }); await pg.waitForTimeout(800);
+      assert.equal(await pg.evaluate(() => COL.count()), 0); await pg.click("#toast button"); await pg.waitForSelector(".item"); await stored(pg, R => R.find.place === "Zagreb");
+    }],
+    ["further photos of a find are kept, open large, and can be deleted and brought back", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
+      const file = async color => ({ name: color + ".png", mimeType: "image/png", buffer: Buffer.from(await pg.evaluate(c => { const x = document.createElement("canvas"); x.width = 1500; x.height = 1000; const g = x.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 1500, 1000); return x.toDataURL().split(",")[1]; }, color), "base64") });
+      const count = n => pg.waitForFunction(n => { const i = [...document.querySelectorAll(".shots img")]; return i.length === n && i.every(x => x.naturalWidth === 1024); }, n), kept = () => pg.evaluate(() => PHO.count());
+      await field(pg, "Place").fill("Zagreb"); await pg.setInputFiles("#moreAny", [await file("teal"), await file("brown")]); await count(2);
+      await pg.setInputFiles("#moreAny", { name: "a.jpg", mimeType: "image/jpeg", buffer: Buffer.from("no") }); await pg.waitForSelector("#toast:has-text('Unreadable')");
+      await pg.setInputFiles("#moreCam", await file("olive")); await count(3); await shot(pg, "find-photos");
+      await reopen(pg); await pg.click(".item"); await count(3); assert.equal(await field(pg, "Place").inputValue(), "Zagreb"); const src = () => pg.$$eval(".shots img", i => i.map(x => x.src)), was = await src();
+      await pg.click(".shots button:nth-child(4)"); assert.equal(await pg.isVisible("#cmpMine"), false); assert.equal(await pg.isVisible("#cmpBy"), false); await shot(pg, "find-photo-large");
+      await pg.click("#delShot"); await count(2); await pg.click("#toast button"); await count(3); assert.deepEqual(await src(), was);
+      await pg.click(".shots button:nth-child(3)"); await pg.click("#delShot"); await count(2); assert.equal(await kept(), 3);
+      await reopen(pg); await pg.waitForFunction(async () => await PHO.count() === 2);
+      await pg.click(".item"); await pg.click(".alt.sel"); assert.equal(await pg.isVisible("#delShot"), false); assert.equal(await pg.isVisible("#cmpBy"), true); await pg.click("#closeCmp");
+      await pg.click("#delItem"); await pg.waitForSelector("#empty", { state: "visible" }); await reopen(pg); await pg.waitForFunction(async () => await PHO.count() === 0); assert.deepEqual(pg.errors, []);
+    }],
+    ["the collection is searched by name, other name, place, notes and date", async () => {
+      const pg = await open(), mk = (n, taxon, find) => ({ ...legacy(n), candidates: [{ taxon, p: .8 }], find });
+      await pg.evaluate(async o => { await colReady; for (const r of o) await keep(r); }, [mk(1, "min.pyrite", { place: "Čačak", date: "2026-03-05" }), mk(2, "min.quartz", { notes: "Found near the river, гора" }), mk(3, "min.quartz"), ...Array.from({ length: 12 }, (_, i) => mk(i + 4, "rock.basalt"))]);
+      await pg.click("#openCol"); const seen = async q => { await pg.fill("#colQ", q); return pg.$$eval(".item:not([hidden]) b", b => b.map(x => x.textContent)); };
+      assert.equal((await seen("")).length, 15); assert.equal(await text(pg, "#colCount"), "15");
+      assert.deepEqual(await seen("quartz"), ["Quartz", "Quartz"]); assert.equal(await text(pg, "#colCount"), "2 / 15"); await shot(pg, "find-search");
+      await seen(""); assert.ok(await pg.$$eval(".item", b => b.every(x => x.querySelector(".ph").getBoundingClientRect().top - x.getBoundingClientRect().top < 2)));  // also next to a taller tile
+      for (const [q, n] of [["cacak", "Pyrite"], ["fool", "Pyrite"], ["march 2026", "Pyrite"], ["river quartz", "Quartz"], ["гора", "Quartz"]]) assert.deepEqual(await seen(q), [n], q);
+      assert.deepEqual(await seen("ruby"), []); assert.equal(await pg.isVisible("#colNone"), true);
+      await seen("basalt"); await pg.evaluate(() => { grid.scrollTop = 300; }); const at = await pg.evaluate(() => grid.scrollTop); assert.ok(at > 0);
+      await pg.evaluate(() => [...document.querySelectorAll(".item:not([hidden])")].pop().click()); await pg.click("#closeRes"); await pg.waitForSelector("#col.on");
+      assert.equal(await pg.inputValue("#colQ"), "basalt"); assert.equal(await text(pg, "#colCount"), "12 / 15"); assert.equal(await pg.evaluate(() => grid.scrollTop), at);
+      assert.equal((await titles(pg)).pop(), "Pyrite");  // listed by the day it was found
+      await pg.click("#closeCol"); await pg.click("#openCol"); assert.equal(await pg.inputValue("#colQ"), ""); assert.deepEqual(pg.errors, []);
+    }],
+    ["details fit a small phone", async () => {
+      const pg = await open({ size: { width: 360, height: 560 }, geo: { latitude: -45.812345, longitude: -115.98 } }); await query(pg, null); await photo(pg); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
+      await pg.click(".gps button"); await pg.waitForSelector(".gps div"); await shot(pg, "find-360");
+      assert.ok(await pg.evaluate(() => res.scrollWidth <= innerWidth && [...document.querySelectorAll(".find>:not(.long)")].every(r => r.offsetHeight <= 49 && r.scrollWidth <= r.clientWidth)));
     }],
     ["delete can be undone", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.waitForSelector("#cam.on");

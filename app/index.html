@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes sweep{from{top:15%}to{top:85%}}
 #scanPct{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 40px);text-align:center;font-size:15px;color:#fff;text-shadow:0 1px 3px #000}
 /* result */
-#res{overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+#res{overflow-y:auto;scroll-padding:80px 0 100px;-webkit-overflow-scrolling:touch;display:none}
 #res.on{display:block}
 #hero{position:relative;height:34vh;background:#000}
 #hero img{width:100%;height:100%;object-fit:cover}
@@ -85,6 +85,26 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .props dt{color:var(--dim)}.props dd{text-align:right;overflow-wrap:anywhere}
 #actions{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(var(--sb) + 12px);display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 30%);z-index:3}
 #actions button{flex:1;height:54px;border-radius:16px;font-weight:600;font-size:16px}
+/* what you know about a find */
+.shots{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots button{flex:0 0 72px;padding:0;height:72px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);font-size:13px}
+.shots svg{display:block;width:24px;height:24px;margin:0 auto 3px}
+.shots img{display:block;width:100%;height:100%;object-fit:cover}
+.find{padding:0 14px}
+.find>*{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);font-size:15px}
+.find>:first-child{border-top:0}
+.find span{color:var(--dim);white-space:nowrap}
+.find input,.find textarea{flex:1;min-width:0;height:47px;padding:0;border:0;border-radius:0;outline:0;background:none;color:inherit;font:inherit;font-size:16px;text-align:right;-webkit-appearance:none;appearance:none}
+.find input::placeholder,.find textarea::placeholder{color:var(--dim);opacity:.7}
+.find input[type=date]{display:flex;justify-content:flex-end;color-scheme:dark}
+.find input::-webkit-date-and-time-value{text-align:right}
+.find input:focus::placeholder,.find textarea:focus::placeholder{color:transparent}
+.find .long{align-items:flex-start}.find .long span{padding-top:13px}
+.find textarea{display:block;height:auto;min-height:47px;padding:12px 0;line-height:22px;resize:none;overflow:hidden}
+.find textarea:not(:placeholder-shown){text-align:left}
+.find .gps{justify-content:flex-end}.find .gps span{margin-right:auto}
+.find .gps button{padding:0;min-height:40px;color:var(--acc)}
 /* your photo and the typical one, large */
 #cmp{position:fixed;inset:0;background:#000;display:none;flex-direction:column;gap:2px;z-index:9}
 #cmp.on{display:flex}
@@ -92,26 +112,28 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #cmp figure img{width:100%;height:100%;object-fit:contain;display:block}
 #cmp figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-weight:600;font-size:15px}
 #cmp.one figure:first-of-type{display:none}
-#cmpTop{position:absolute;left:16px;top:calc(var(--st) + 10px);z-index:1}
+#cmp.mine figcaption,#cmp.mine #cmpBy,#cmp:not(.mine) #delShot{display:none}
+#cmpTop{position:absolute;left:16px;right:16px;display:flex;justify-content:space-between;top:calc(var(--st) + 10px);z-index:1}
 #cmpBy{padding:12px 16px calc(var(--sb) + 12px);font-size:13px;color:var(--dim);text-align:center;text-decoration:none}
 /* collection */
 #col{background:var(--bg)}
 #colTop{padding:calc(var(--st) + 10px) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-#colTop h3{flex:1;font-size:22px}
 #colTop .round{background:var(--card)}
 #grid{flex:1;overflow-y:auto;padding:12px 12px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}
 @media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
-.item{padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left}
-.item .ph{position:relative;padding-top:100%}
+.item{display:flex;flex-direction:column;padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left}
+.item[hidden]{display:none}
+.item .ph{width:100%;position:relative;padding-top:100%}
 .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.item div.t{padding:10px 12px}.item b{display:block}.item span{font-size:13px;color:var(--dim)}
-#empty{display:none;flex:1;align-items:center;justify-content:center;color:var(--dim)}
+.item div.t{padding:10px 12px}.item b{display:block}.item span{display:block;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+#empty,#colNone{display:none;flex:1;align-items:center;justify-content:center;color:var(--dim)}
 /* catalog */
 #cat{background:var(--bg)}
 #catTop{padding:calc(var(--st) + 10px) 12px 10px;display:grid;grid-template-columns:48px 1fr;gap:10px 8px;border-bottom:1px solid var(--line)}
 #catTop .round{background:var(--card)}
-#catQ{min-width:0;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;padding:0 14px;font:inherit;-webkit-appearance:none;appearance:none}
-#catQ::placeholder{color:var(--dim)}
+#colQ{flex:1}
+#catQ,#colQ{min-width:0;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;padding:0 14px;font:inherit;-webkit-appearance:none;appearance:none}
+#catQ::placeholder,#colQ::placeholder{color:var(--dim)}
 #catKind{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #catKind button{height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
 #catKind button span{color:var(--dim)}
@@ -176,6 +198,8 @@ input[type=file]{display:none}
   <input type="file" accept="image/*" id="fileAny">
   <input type="file" accept="image/*" capture="environment" id="fileCam">
 </section>
+<input type="file" accept="image/*" multiple id="moreAny">
+<input type="file" accept="image/*" capture="environment" id="moreCam">
 
 <section class="screen" id="scan"><img id="scanImg" alt=""><div id="scanLine"></div><div id="scanPct"></div></section>
 
@@ -191,15 +215,15 @@ input[type=file]{display:none}
 </section>
 
 <div id="cmp">
-  <div id="cmpTop"><button class="round" id="closeCmp" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="cmpTop"><button class="round" id="closeCmp" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="round" id="delShot" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
   <figure><img id="cmpMine" alt=""><figcaption>Yours</figcaption></figure>
   <figure><img id="cmpRef" alt=""><figcaption id="cmpName"></figcaption></figure>
   <a id="cmpBy" target="_blank" rel="noopener"></a>
 </div>
 
 <section class="screen" id="col">
-  <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><h3>Collection</h3><span id="colCount" style="color:var(--dim)"></span></div>
-  <div id="grid"></div><div id="empty">Empty</div>
+  <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><input id="colQ" type="search" placeholder="Search collection" aria-label="Search collection" enterkeyhint="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><span id="colCount" style="color:var(--dim)"></span></div>
+  <div id="grid"></div><div id="empty">Empty</div><div id="colNone">Nothing found</div>
 </section>
 
 <section class="screen" id="cat">
@@ -271,13 +295,14 @@ $("shutter").onclick=()=>{
 $("gallery").onclick=$("uploadPhoto").onclick=()=>$("fileAny").click();
 $("takePhoto").onclick=()=>$("fileCam").click();
 for(const id of ["fileAny","fileCam"])$(id).onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)loadFile(f)};
-function loadFile(f){
+function readImage(f,max){return new Promise((ok,no)=>{
   const url=URL.createObjectURL(f),img=new Image();
-  img.onload=()=>{const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");
-    c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);analyze(c)};
-  img.onerror=()=>{URL.revokeObjectURL(url);toast("Unreadable image")};
+  img.onload=()=>{const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c)};
+  img.onerror=()=>{URL.revokeObjectURL(url);no(new Error("Unreadable image"))};
   img.src=url;
-}
+})}
+function loadFile(f){readImage(f,1600).then(analyze,()=>toast("Unreadable image"))}
 
 /* ---------- quality (mirrors services/identifier/quality.py) ---------- */
 function quality(src){
@@ -350,7 +375,7 @@ function itemName(R){return R.truth?truthName(R):R.status==="retake"||unnamed(R)
 const EXPAND='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
 function openCompare(R,id){const p=S.photos[id];
   $("cmpMine").src=R.hero||R.photo;$("cmpRef").src="photos/"+p.file;$("cmpName").textContent=taxon(id).name;
-  $("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").classList.remove("one");$("cmp").classList.add("on")}
+  $("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").className="on"}
 $("closeCmp").onclick=()=>$("cmp").classList.remove("on");
 function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":"")),p=S.photos&&S.photos[a.taxon];
   if(p){const ph=el("span","ph"),im=el("img");im.alt="";im.src="photos/"+p.file;im.onerror=()=>ph.remove();if(sel)ph.innerHTML=EXPAND;ph.prepend(im);b.appendChild(ph)}
@@ -446,9 +471,78 @@ function renderResult(stay){
     }
     facts(sh,t);
   }
+  if(S.fromCol)(sh.querySelector(".conf")||sh.querySelector("h1")).after(...findCard(R));
   show("res");if(!stay)$("res").scrollTop=0;
+  for(const n of sh.querySelectorAll("textarea"))fitText(n);
 }
-$("closeRes").onclick=()=>{if(S.fromCol){openCollection()}else show("cam")};
+$("closeRes").onclick=async()=>{if(S.fromCol){await flushFind();openCollection()}else show("cam")};
+
+/* ---------- what you know about a find: place, date, size, price, notes, more photos ---------- */
+const CAM_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>',
+  PIC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>';
+function localDay(at){const d=new Date(at);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function foundOn(R){return (R.find&&R.find.date)||localDay(R.at)}
+function dayText(R,opt){return new Date(foundOn(R)+"T12:00").toLocaleDateString(undefined,opt)}
+let findTimer=0,findDirty=null;
+function setFind(R,key,v){if(findDirty&&findDirty!==R)flushFind();const {[key]:old,...rest}=R.find||{};R.find=v?{...rest,[key]:v}:rest;
+  findDirty=R;clearTimeout(findTimer);findTimer=setTimeout(flushFind,500)}
+function flushFind(){clearTimeout(findTimer);const R=findDirty;findDirty=null;return R?keep(R):Promise.resolve(true)}
+// Photos and the position arrive late: the find may be closed, opened again or deleted by then.
+function latest(id){return S.fromCol&&S.current.id===id?S.current:S.items.find(x=>x.id===id)}
+function fitText(n){n.style.height="auto";n.style.height=n.scrollHeight+"px"}
+function findCard(R){
+  const strip=el("div","shots"),card=el("div","card find");
+  const row=(name,key,n,opt={})=>{const l=el("label",opt.long?"long":"");Object.assign(n,{placeholder:"Add",maxLength:opt.max||60,autocomplete:"off",value:(R.find||{})[key]||""});
+    n.oninput=()=>{setFind(R,key,n.value.trim());if(opt.long)fitText(n)};l.append(el("span",null,name),n);card.appendChild(l)};
+  row("Place","place",el("input"));
+  gpsRow(R,card.appendChild(el("div","gps")));
+  const date=el("input"),day=el("label");date.type="date";date.value=foundOn(R);
+  date.onchange=()=>{setFind(R,"date",date.value);date.value=foundOn(R)};day.append(el("span",null,"Date"),date);card.appendChild(day);
+  row("Size","size",el("input"));row("Price paid","price",el("input"));
+  const notes=el("textarea");notes.rows=1;row("Notes","notes",notes,{long:true,max:4000});
+  fillShots(R,strip);return[el("h2",null,"My find"),strip,card];
+}
+function gpsRow(R,box){
+  const g=R.find&&R.find.gps,b=el("button",null,g?"Remove":"Use current");
+  box.replaceChildren(el("span",null,"GPS"),...(g?[el("div",null,g.map(x=>x.toFixed(5)).join(", "))]:[]),b);
+  const put=v=>{const T=latest(R.id);if(!T)return;const t=T===S.current?T:{...T};setFind(t,"gps",v);
+    const now=document.querySelector(".gps");if(t===S.current&&now)gpsRow(t,now)};
+  b.onclick=()=>{
+    if(g){put(null);toast("Removed","Undo",()=>put(g));return}
+    if(!navigator.geolocation){toast("No location");return}
+    b.disabled=true;b.textContent="Locating";
+    navigator.geolocation.getCurrentPosition(p=>put([p.coords.latitude,p.coords.longitude].map(x=>Math.round(x*1e5)/1e5)),
+      e=>{toast(e.code===1?"Location blocked":"No location");gpsRow(R,box)},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+  };
+}
+function fillShots(R,strip){
+  const add=(name,icon,input)=>{const b=el("button");b.innerHTML=icon;b.append(name);b.onclick=()=>$(input).click();return b};
+  strip.replaceChildren(add("Camera",CAM_ICON,"moreCam"),add("Photos",PIC_ICON,"moreAny"),...(R.photos||[]).map((id,i)=>{
+    const b=el("button"),im=el("img");im.alt="";b.setAttribute("aria-label","Photo "+(i+2));b.appendChild(im);  // the photo on top is the first
+    PHO.get(id).then(p=>{if(!p)return;im.src=p.photo;b.onclick=()=>openShot(R,id,p.photo)}).catch(e=>console.error(e));return b}));
+}
+function refreshShots(R){const s=document.querySelector(".shots");if(s&&S.current===R)fillShots(R,s)}
+async function setPhotos(id,change){  // change: old list of photo ids -> new list
+  const T=latest(id);if(!T)return false;
+  const t=T===S.current?T:{...T},was=t.photos||[];t.photos=change(was);
+  if(await keep(t)){refreshShots(t);return true}
+  t.photos=was;return false;
+}
+for(const id of ["moreAny","moreCam"])$(id).onchange=async e=>{
+  const files=[...e.target.files],item=S.current.id;e.target.value="";
+  for(const f of files){
+    let c;try{c=await readImage(f,1024)}catch(e){toast("Unreadable image");continue}
+    const pid=item+"/"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await PHO.put({id:pid,photo:c.toDataURL("image/jpeg",.85)})}catch(e){storageFailed(e);return}
+    if(!await setPhotos(item,l=>[...l,pid]))return;
+  }
+};
+function openShot(R,id,src){
+  $("cmpRef").src=src;$("cmp").className="on one mine";
+  $("delShot").onclick=async()=>{const at=(R.photos||[]).indexOf(id);
+    if(at<0||!await setPhotos(R.id,l=>l.filter(x=>x!==id)))return;
+    $("cmp").className="";toast("Deleted","Undo",()=>setPhotos(R.id,l=>l.includes(id)?l:[...l.slice(0,at),id,...l.slice(at)]))};
+}
 $("retake").onclick=()=>show("cam");
 /* ---------- storage: labels and collection, on this phone only ---------- */
 function idb(name,kind){return{db:null,
@@ -457,27 +551,31 @@ function idb(name,kind){return{db:null,
   async tx(mode,fn,again){const d=await this.open();let t;
     try{t=d.transaction(kind,mode)}catch(e){if(again)throw e;this.db=null;return this.tx(mode,fn,true)}  // the phone may drop the connection in the background
     return new Promise((ok,no)=>{const q=fn(t.objectStore(kind));t.oncomplete=()=>ok(q&&q.result);t.onabort=()=>no(t.error)})},
-  put(...recs){return this.tx("readwrite",s=>{for(const r of recs)s.put(r)})},del(id){return this.tx("readwrite",s=>s.delete(id))},
+  put(...recs){return this.tx("readwrite",s=>{for(const r of recs)s.put(r)})},del(...ids){return this.tx("readwrite",s=>{for(const id of ids)s.delete(id)})},
+  get(id){return this.tx("readonly",s=>s.get(id))},keys(){return this.tx("readonly",s=>s.getAllKeys())},
   all(){return this.tx("readonly",s=>s.getAll())},count(){return this.tx("readonly",s=>s.count())}}}
-const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items");
-const byDate=(a,b)=>a.at<b.at?1:-1;
+const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items"),PHO=idb("rockid-photos","photos");  // PHO: the further photos of the finds, read only when a find is open
+const byDate=(a,b)=>{const x=foundOn(a),y=foundOn(b);return x===y?(a.at<b.at?1:-1):x<y?1:-1};
 async function loadCollection(){
   const old=store.get(K.col,[]);  // saved by earlier versions in localStorage, which holds only a few MB
-  try{if(old.length){await COL.put(...old);localStorage.removeItem(K.col)}S.items=(await COL.all()).sort(byDate)}
+  try{if(old.length){await COL.put(...old);localStorage.removeItem(K.col)}S.items=(await COL.all()).sort(byDate);dropUnusedPhotos().catch(e=>console.error(e))}
   catch(e){console.error(e);S.items=old}
   updateBadge();
 }
+async function dropUnusedPhotos(){  // deleted photos stay until the next start, so that a delete can be undone
+  const used=new Set(S.items.flatMap(x=>x.photos||[])),gone=(await PHO.keys()).filter(k=>!used.has(k));if(gone.length)await PHO.del(...gone)}
 const colReady=loadCollection();
 function bare(R){const rec={...R};delete rec.hero;delete rec.big;return rec}
+function storageFailed(e){console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":"Storage failed")}
 async function keep(R){  // add or replace one item
   await colReady;const rec=bare(R);
-  try{await COL.put(rec)}catch(e){console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":"Storage failed");return false}
+  try{await COL.put(rec)}catch(e){storageFailed(e);return false}
   S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();return true;
 }
-$("save").onclick=async()=>{const R=S.current;if(await keep(R)){toast("Saved");if(S.current===R)show("cam")}};
+$("save").onclick=async()=>{const R=S.current;if(await keep(R)){toast("Saved","Add details",()=>openItem(R.id));if(S.current===R)show("cam")}};
 function persistCurrent(){return keep(S.current)}
 $("delItem").onclick=async()=>{
-  const rec=S.current;
+  const rec=S.current;clearTimeout(findTimer);findDirty=null;
   try{await COL.del(rec.id)}catch(e){console.error(e);toast("Storage failed");return}
   S.items=S.items.filter(x=>x.id!==rec.id);updateBadge();openCollection();
   toast("Deleted","Undo",async()=>{if(await keep(rec)&&$("col").classList.contains("on"))openCollection()});
@@ -516,22 +614,35 @@ async function refreshLabCount(){try{$("labCount").textContent=await LAB.count()
 
 /* ---------- collection ---------- */
 function updateBadge(){const n=S.items.length,b=$("badge");b.textContent=n;b.style.display=n?"grid":"none"}
+function openItem(id){const it=S.items.find(x=>x.id===id);if(!it)return;S.current={...it,candidates:[...it.candidates]};S.fromCol=true;renderResult()}
+function findTexts(it){  // everything a find can be searched by
+  const c=it.candidates[it.sel],id=it.truth?it.truth:unnamed(it)||!c?null:c.taxon,t=id&&id!=="other"?taxon(id):{},f=it.find||{};
+  return[itemName(it),...(t.also||[]),t.category,t.class,f.place,f.size,f.price,f.notes,dayText(it,{dateStyle:"long"})].filter(Boolean);
+}
 function openCollection(){
   if(!S.data){toast("Loading");return}
-  const items=S.items,g=$("grid");g.innerHTML="";
-  $("colCount").textContent=items.length||"";$("empty").style.display=items.length?"none":"flex";g.style.display=items.length?"grid":"none";
+  const items=S.listed=S.items,g=$("grid");g.innerHTML="";
+  $("empty").style.display=items.length?"none":"flex";$("colQ").style.visibility=items.length?"":"hidden";
   for(const it of items){
     const b=el("button","item"),ph=el("div","ph"),im=el("img");im.src=it.photo;im.alt="";ph.appendChild(im);
     const t=el("div","t");
-    t.append(el("b",null,itemName(it)),el("span",null,new Date(it.at).toLocaleDateString()));
-    b.append(ph,t);b.onclick=()=>{S.current={...it,candidates:[...it.candidates]};S.fromCol=true;renderResult()};g.appendChild(b);
+    t.append(el("b",null,itemName(it)),el("span",null,dayText(it)));if(it.find&&it.find.place)t.appendChild(el("span",null,it.find.place));
+    b.append(ph,t);b.onclick=()=>{S.colAt=g.scrollTop;openItem(it.id)};g.appendChild(b);
   }
-  show("col");
+  filterCollection();show("col");g.scrollTop=S.colAt||0;loadSearch().then(filterCollection,e=>console.error(e));
 }
-$("openCol").onclick=openCollection;$("closeCol").onclick=()=>show("cam");
+function filterCollection(){
+  const q=$("colQ").value,items=S.listed,tiles=$("grid").children;let n=0;$("colQ").disabled=!CAT.matches;
+  items.forEach((it,i)=>{const on=!CAT.matches||CAT.matches(findTexts(it),q);if(on)n++;tiles[i].hidden=!on});
+  $("colCount").textContent=!items.length?"":n<items.length?n+" / "+items.length:n;
+  $("grid").style.display=n?"grid":"none";$("colNone").style.display=items.length&&!n?"flex":"none";
+}
+$("openCol").onclick=()=>{$("colQ").value="";S.colAt=0;openCollection()};$("closeCol").onclick=()=>show("cam");
+$("colQ").oninput=()=>{filterCollection();$("grid").scrollTop=0};$("colQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 
 /* ---------- catalog: every type of the taxonomy, also those the model does not name ---------- */
 const CAT={photos:null,kind:""};
+async function loadSearch(){if(!CAT.search){const m=await import("./catalog.mjs");CAT.search=m.search;CAT.matches=m.matches}}
 // Types the model names have their photo in photos/, the others in catalog/. Small ones for all are in catalog/small/.
 function typePhoto(id){const live=S.photos&&S.photos[id],own=CAT.photos&&CAT.photos[id];return live?{...live,src:"photos/"+live.file}:own&&{...own,src:"catalog/"+own.file}}
 function tile(id,via){
@@ -550,7 +661,7 @@ function renderCatalog(){
 async function openCatalog(){
   if(!S.data){toast("Loading");return}
   try{
-    if(!CAT.search)CAT.search=(await import("./catalog.mjs")).search;
+    await loadSearch();
     if(!CAT.photos)CAT.photos=await fetch("catalog/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);  // the names still work without photos
   }catch(e){console.error(e);toast(navigator.onLine?"Failed":"Offline");return}
   if(!$("cam").classList.contains("on"))return;
@@ -560,7 +671,7 @@ function openType(id){
   const t=taxon(id),p=typePhoto(id),im=$("typeImg"),sh=$("typeSheet"),chips=el("div","chips");
   $("typeHero").classList.toggle("none",!p);
   im.onerror=()=>{im.onerror=null;$("typeHero").classList.add("none")};if(p)im.src=p.src;else im.removeAttribute("src");
-  im.onclick=$("typeBig").onclick=()=>{$("cmpRef").src=p.src;$("cmpName").textContent=t.name;$("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").classList.add("on","one")};
+  im.onclick=$("typeBig").onclick=()=>{$("cmpRef").src=p.src;$("cmpName").textContent=t.name;$("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").className="on one"};
   sh.replaceChildren(chips,el("h1",null,t.name));
   chips.appendChild(el("span","chip",t.category));if(S.photos&&S.photos[id])chips.appendChild(el("span","chip ok","Photo ID"));
   chipList(sh,"Other names",t.also);facts(sh,t);
@@ -579,7 +690,7 @@ $("demoSw").onclick=()=>{S.demo=!S.demo;store.set(K.demo,S.demo);$("demoSw").set
 
 /* ---------- boot ---------- */
 (async()=>{
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if($("cam").classList.contains("on"))startCam()});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stopCam();flushFind()}else if($("cam").classList.contains("on"))startCam()});
   startCam();installModel();
   fetch("photos/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(p=>{S.photos=p}).catch(e=>console.error(e));
   import("./fieldtests.mjs").then(m=>{S.F=m}).catch(e=>console.error(e));
