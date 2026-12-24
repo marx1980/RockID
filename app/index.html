@@ -161,19 +161,27 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #backRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
 #backRow button{height:48px;padding:0;border-radius:14px;font-size:14px;white-space:nowrap}
 #backRow button:disabled{opacity:.5}
+#offGet{min-height:40px;font-weight:600;color:var(--acc)}
+#backAt.due{color:var(--warn)!important}
 .switch{width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;transition:background .2s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
 .switch[aria-checked=true]{background:var(--acc)}.switch[aria-checked=true]::after{left:23px}
 #pick{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}
 #pick.on{display:flex}
-#pick .panel{width:100%;max-height:82vh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(var(--sb) + 18px)}
-#pick h3{margin:0 0 12px}
-#pickList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#pickList button{padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:left;font-size:15px}
+#pick .panel{width:100%;height:calc(100% - var(--st) - 24px);display:flex;flex-direction:column;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px 0}
+#pickTop{display:flex;gap:8px;margin-bottom:12px}
+#pickTop .round{background:var(--bg);flex:none}
+#pickQ{flex:1;min-width:0;height:48px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:inherit;padding:0 14px;font:inherit;-webkit-appearance:none;appearance:none}
+#pickQ::placeholder{color:var(--dim)}
+#pickList{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:8px;padding-bottom:calc(var(--sb) + 18px)}
+#pickList button{min-height:48px;min-width:0;padding:6px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:left;font-size:15px;line-height:18px;overflow-wrap:anywhere}
+#pickList button span{display:block;font-size:13px;color:var(--acc)}
 #pickList button.sel{border-color:var(--acc)}
-#otherRow{display:flex;gap:8px;margin-top:10px}
-#otherName{flex:1;height:48px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:inherit;padding:0 12px;font-size:16px}
-#otherOk{height:48px;padding:0 18px;border-radius:12px;font-weight:600}
+#pickList .own{grid-column:span 2}
+#colBack{display:flex;align-items:center;gap:8px;padding:8px 12px 0}
+#colBack[hidden]{display:none}
+#colBack span{flex:1;padding-left:4px;color:var(--warn);font-size:15px}
+#colBack button{height:40px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:calc(var(--sb) + 100px);transform:translateX(-50%);background:rgba(20,20,22,.95);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;display:none;z-index:10;white-space:nowrap}
 #toast button{margin:-8px -14px -8px 6px;padding:0 14px;min-height:40px;font-weight:600;color:var(--acc)}
 input[type=file]{display:none}
@@ -227,6 +235,7 @@ input[type=file]{display:none}
 
 <section class="screen" id="col">
   <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><input id="colQ" type="search" placeholder="Search collection" aria-label="Search collection" enterkeyhint="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><span id="colCount" style="color:var(--dim)"></span></div>
+  <div id="colBack" hidden><span></span><button class="secondary" id="backLater">Later</button><button class="primary" id="backNow">Back up</button></div>
   <div id="grid"></div><div id="empty">Empty</div><div id="colNone">Nothing found</div>
 </section>
 
@@ -248,19 +257,20 @@ input[type=file]{display:none}
   <div class="row" id="demoRow"><span>Demo results</span><button class="switch" id="demoSw" role="switch" aria-checked="false" aria-label="Demo results"></button></div>
   <div class="row"><span>Collection backup</span><span id="backAt" style="color:var(--dim)"></span></div>
   <div id="backRow"><button class="primary" id="backUp">Back up</button><button class="secondary" id="restore">Restore</button><button class="secondary" id="toSheet">Spreadsheet</button></div>
+  <div class="row"><span>Offline use</span><span id="offState" style="color:var(--dim)"></span><button id="offGet">Download</button></div>
   <div class="row"><span>Labelled</span><span id="labCount" style="color:var(--dim)"></span></div>
   <div class="row"><button class="secondary" id="exportLab" style="width:100%;height:48px;border-radius:14px">Export labels</button></div>
   <div class="row"><span>Model</span><span id="modelName" style="color:var(--dim)"></span></div>
   <div class="row"><span>Taxonomy</span><span id="taxVer" style="color:var(--dim)"></span></div>
 </div></div>
-<div id="pick"><div class="panel"><h3>Label</h3><div id="pickList"></div><div id="otherRow"><input id="otherName" placeholder="Other" autocapitalize="none" autocomplete="off"><button class="primary" id="otherOk">OK</button></div></div></div>
+<div id="pick"><div class="panel"><div id="pickTop"><input id="pickQ" type="search" placeholder="Search all types" aria-label="Search all types" enterkeyhint="search" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false"><button class="round" id="closePick" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="pickList"></div></div></div>
 <div id="toast"></div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const K={col:"rockid.collection.v1",demo:"rockid.demo.v1",back:"rockid.backup.v1"};
+const K={col:"rockid.collection.v1",demo:"rockid.demo.v1",back:"rockid.backup.v1",later:"rockid.backup-later.v1"};
 const S={data:null,stream:null,track:null,torch:false,current:null,fromCol:null,items:[],demo:store.get(K.demo,false)};
 const ISSUE={too_small:"Too small",blurry:"Blurry",too_dark:"Too dark",too_bright:"Too bright",clipped_exposure:"Glare"};
 
@@ -352,15 +362,18 @@ async function identify(canvas){
 }
 async function analyze(canvas){
   if(!S.data){toast("Loading");return}
-  try{await analyzeNow(canvas)}catch(e){console.error(e);toast("Failed");show("cam")}
+  try{await analyzeNow(canvas)}catch(e){console.error(e);toast("Failed");scanning++;show("cam")}
 }
+let scanning=0;  // going back while a photo is looked at drops it
 async function analyzeNow(canvas){
+  const my=++scanning;
   const url=canvas.toDataURL("image/jpeg",.9);
   $("scanImg").src=url;$("scanPct").textContent="";show("scan");
   const t0=performance.now();
   const q=quality(canvas);
   const r=q.issues.length?{status:"retake",candidates:[]}:await identify(canvas);
   const wait=900-(performance.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait));
+  if(my!==scanning)return;
   const thumb=document.createElement("canvas"),s=Math.min(1,560/Math.max(canvas.width,canvas.height));
   thumb.width=Math.round(canvas.width*s);thumb.height=Math.round(canvas.height*s);thumb.getContext("2d").drawImage(canvas,0,0,thumb.width,thumb.height);
   const big=document.createElement("canvas"),sb=Math.min(1,1024/Math.max(canvas.width,canvas.height));
@@ -422,6 +435,11 @@ function testCard(R,c){
   }
   return card;
 }
+function testSection(sh,R,c){
+  const h=el("h2","h2row","Tests"),top=R.candidates[0];
+  if(answers(R).length)h.appendChild(el("span",null,taxon(top.taxon).name+" "+pct(top)));
+  sh.append(h,testCard(R,c));
+}
 function chipList(sh,title,list){if(!list||!list.length)return;const c=el("div","chips");for(const x of list)c.appendChild(el("span","chip",x));sh.append(el("h2",null,title),c)}
 function facts(sh,t){
   const dl=el("dl","props card");
@@ -436,9 +454,19 @@ function renderResult(stay){
   $("save").style.display=S.fromCol||!(R.candidates.length||R.truth)?"none":"";
   const sh=$("sheet");sh.innerHTML="";
   const chips=el("div","chips");sh.appendChild(chips);
-  if(R.truth)chips.appendChild(el("span","chip ok","Labelled: "+truthName(R)));
+  const own=R.truth&&R.truth!=="other"?taxon(R.truth):null;  // your own name comes before the photo's
+  if(R.truth)chips.appendChild(el("span","chip ok","Labelled"));
   if(R.status!=="retake"&&(R.form==="tumbled"||R.form==="polished"))chips.appendChild(el("span","chip acc",R.form==="tumbled"?"Tumbled":"Polished"));
-  if(R.status==="retake"){
+  if(R.truth){
+    if(own){chips.appendChild(el("span","chip",own.category));if(own.class)chips.appendChild(el("span","chip",own.class))}
+    sh.appendChild(el("h1",null,truthName(R)));
+    if(R.candidates.length){
+      sh.appendChild(el("h2",null,"From the photo"));
+      const alts=el("div","alts");R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));sh.appendChild(alts);
+      if(S.F&&S.data.tests)testSection(sh,R,R.candidates[R.sel]);
+    }
+    if(own)facts(sh,own);
+  }else if(R.status==="retake"){
     for(const i of R.issues)chips.appendChild(el("span","chip bad",ISSUE[i]||i));
     sh.appendChild(el("h1",null,"Retake"));
   }else if(unnamed(R)){
@@ -470,11 +498,7 @@ function renderResult(stay){
       R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));
       sh.appendChild(alts);
     }
-    if(S.F&&S.data.tests){
-      const h=el("h2","h2row","Tests"),top=R.candidates[0];
-      if(tested)h.appendChild(el("span",null,taxon(top.taxon).name+" "+pct(top)));
-      sh.append(h,testCard(R,c));
-    }
+    if(S.F&&S.data.tests)testSection(sh,R,c);
     facts(sh,t);
   }
   if(S.fromCol)(sh.querySelector(".conf")||sh.querySelector("h1")).after(...findCard(R));
@@ -576,7 +600,7 @@ function storageFailed(e){console.error(e);toast(e&&e.name==="QuotaExceededError
 async function keep(R){  // add or replace one item
   await colReady;const rec={...bare(R),changed:new Date().toISOString()};  // a restore keeps the later version
   try{await COL.put(rec)}catch(e){storageFailed(e);return false}
-  S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();return true;
+  S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();keepStorage();return true;
 }
 $("save").onclick=async()=>{const R=S.current;if(await keep(R)){toast("Saved","Add details",()=>openItem(R.id));if(S.current===R)show("cam")}};
 function persistCurrent(){return keep(S.current)}
@@ -588,13 +612,24 @@ $("delItem").onclick=async()=>{
 };
 
 /* ---------- labels (your own photos, kept on this phone until exported) ---------- */
-function openPick(){
-  const R=S.current,list=$("pickList");list.innerHTML="";$("otherName").value="";
-  const guess=R.candidates&&R.candidates[R.sel]?R.candidates[R.sel].taxon:null;
+function pickButton(name,via,cls,fn){const b=el("button",cls,name);if(via)b.appendChild(el("span",null,via));b.onclick=fn;return b}
+function renderPick(){  // without a search the types of the model, with one every type of the catalog and the name as typed
+  const R=S.current,q=$("pickQ").value.trim(),taxa=S.data.taxa,shown=R.truth||(R.candidates&&R.candidates[R.sel]||{}).taxon;
   const offered=new Set([R.truth,...(R.candidates||[]).map(c=>c.taxon)]);
-  Object.entries(S.data.taxa).filter(([id,t])=>t.core||offered.has(id)).sort((a,b)=>a[1].category.localeCompare(b[1].category)||a[1].name.localeCompare(b[1].name)).forEach(([id,t])=>{
-    const b=el("button",id===(R.truth||guess)?"sel":"",t.name);b.onclick=()=>saveLabel(id,"");list.appendChild(b)});
-  $("pick").classList.add("on");
+  const list=q?CAT.search?CAT.search(taxa,q):Object.keys(taxa).filter(id=>taxa[id].name.toLowerCase().includes(q.toLowerCase())).map(id=>({id}))
+    :Object.keys(taxa).filter(id=>taxa[id].core||offered.has(id)).sort((a,b)=>taxa[a].category.localeCompare(taxa[b].category)||taxa[a].name.localeCompare(taxa[b].name)).map(id=>({id}));
+  const rows=list.map(({id,via})=>pickButton(taxa[id].name,via,id===shown?"sel":"",()=>id===R.truth?removeLabel():saveLabel(id,"")));
+  if(!q&&R.truth==="other")rows.unshift(pickButton(R.other,"","own sel",removeLabel));
+  if(q&&!list.some(({id})=>taxa[id].name.toLowerCase()===q.toLowerCase()))rows.push(pickButton(q,"Own name","own",()=>saveLabel("other",q)));
+  $("pickList").replaceChildren(...rows);$("pickList").scrollTop=0;
+}
+function openPick(){
+  if(!S.data){toast("Loading");return}
+  $("pickQ").value="";renderPick();$("pick").classList.add("on");loadSearch().then(()=>{if($("pickQ").value)renderPick()},e=>console.error(e));
+}
+async function removeLabel(){
+  const R=S.current;try{await LAB.del(R.id)}catch(e){toast("Storage failed");return}
+  delete R.truth;delete R.other;$("pick").classList.remove("on");renderResult();if(!S.fromCol||await persistCurrent())toast("Label removed");
 }
 async function saveLabel(truth,other){
   const R=S.current;
@@ -607,7 +642,8 @@ async function saveLabel(truth,other){
 }
 $("label").onclick=openPick;
 $("pick").onclick=e=>{if(e.target.id==="pick")$("pick").classList.remove("on")};
-$("otherOk").onclick=()=>{const n=$("otherName").value.trim();if(n)saveLabel("other",n)};
+$("closePick").onclick=()=>$("pick").classList.remove("on");
+$("pickQ").oninput=renderPick;$("pickQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 $("exportLab").onclick=async()=>{
   let items;try{items=await LAB.all()}catch(e){toast("Storage failed");return}
   if(!items.length){toast("Nothing yet");return}
@@ -638,6 +674,7 @@ function openCollection(){
     t.append(el("b",null,itemName(it)),el("span",null,dayText(it)));if(it.find&&it.find.place)t.appendChild(el("span",null,it.find.place));
     b.append(ph,t);b.onclick=()=>{S.colAt=g.scrollTop;openItem(it.id)};g.appendChild(b);
   }
+  if(items.length)keepStorage();showBackupDue();
   filterCollection();show("col");g.scrollTop=S.colAt||0;loadSearch().then(filterCollection,e=>console.error(e));
 }
 function filterCollection(){
@@ -652,15 +689,26 @@ $("colQ").oninput=()=>{filterCollection();$("grid").scrollTop=0};$("colQ").onkey
 /* ---------- backup, restore and spreadsheet of the collection ---------- */
 const loadBackup=()=>import("./backup.mjs");
 const BACK_ERROR={not_backup:"Not a RockID backup",damaged:"Damaged backup",newer:"Newer app needed",too_large:"Too large"};
-function showBackAt(){const at=store.get(K.back,null);$("backAt").textContent=at?new Date(at).toLocaleDateString(undefined,{dateStyle:"medium"}):"Never"}
+const DAY=864e5;
+function notBackedUp(){const at=store.get(K.back,null);return S.items.filter(x=>!at||Date.parse(x.changed||x.at)>Date.parse(at))}
+function backupDue(){  // finds without a copy, once the last backup (or the first find, if there was none) is 30 days old
+  const open=notBackedUp();if(!open.length)return 0;
+  const since=Date.parse(store.get(K.back,null)||open.reduce((a,x)=>x.at<a?x.at:a,open[0].at));return Date.now()-since>30*DAY?open.length:0;
+}
+function showBackupDue(){const n=Date.now()<store.get(K.later,0)?0:backupDue();$("colBack").hidden=!n;$("colBack").firstChild.textContent=n+" not backed up"}
+$("backLater").onclick=()=>{store.set(K.later,Date.now()+7*DAY);showBackupDue()};
+$("backNow").onclick=()=>$("backUp").click();
+let asked=false;
+function keepStorage(){if(asked||!navigator.storage||!navigator.storage.persist)return;asked=true;navigator.storage.persist().catch(e=>console.error(e))}  // or the browser may clear the collection when the phone is full
+function showBackAt(){const at=store.get(K.back,null);$("backAt").classList.toggle("due",backupDue()>0);showBackupDue();$("backAt").textContent=at?new Date(at).toLocaleDateString(undefined,{dateStyle:"medium"}):"Never"}
 function backJob(fn){return async e=>{  // one at a time
-  const buttons=$("backRow").children;for(const b of buttons)b.disabled=true;
+  const buttons=$("backRow").children;for(const b of buttons)b.disabled=true;$("backNow").disabled=true;
   try{
     if(!S.data){toast("Loading");return}
     let m;try{m=await loadBackup()}catch(x){console.error(x);toast(navigator.onLine?"Failed":"Offline");return}
     await colReady;await flushFind();await fn(m,e);
   }catch(x){if(BACK_ERROR[x.code]){console.error(x);toast(BACK_ERROR[x.code])}else storageFailed(x)}
-  finally{for(const b of buttons)b.disabled=false;showBackAt()}
+  finally{for(const b of buttons)b.disabled=false;$("backNow").disabled=false;showBackAt()}
 }}
 const backStep=(n,all)=>{$("backAt").textContent=n+" / "+all};
 $("backUp").onclick=backJob(async m=>{
@@ -671,7 +719,7 @@ $("backUp").onclick=backJob(async m=>{
 $("restore").onclick=()=>$("backFile").click();
 $("backFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)restoreFile(f)};
 const restoreFile=backJob(async(m,f)=>{  // adds what is missing and never deletes; of two versions of a find the later one stays
-  const back=await m.unpack(f),mine=new Map((await COL.all()).map(x=>[x.id,x])),labelled=new Set(await LAB.keys()),since=x=>x.changed||x.at;
+  const covered=!notBackedUp().length,back=await m.unpack(f),mine=new Map((await COL.all()).map(x=>[x.id,x])),labelled=new Set(await LAB.keys()),since=x=>x.changed||x.at;
   const items=back.items.filter(x=>!mine.has(x.id)||Date.parse(since(x))>Date.parse(since(mine.get(x.id)))),labels=back.labels.filter(x=>!labelled.has(x.id));
   const had=new Set(await PHO.keys()),added=[],recs=[],all=items.length+labels.length;let n=0;
   try{
@@ -685,7 +733,8 @@ const restoreFile=backJob(async(m,f)=>{  // adds what is missing and never delet
   }catch(x){if(added.length)await PHO.del(...added).catch(y=>console.error(y));throw x}
   S.items=(await COL.all()).sort(byDate);updateBadge();
   for(const l of labels){await LAB.put({...l,photo:await back.photo(l.photo)});backStep(++n,all)}
-  refreshLabCount();toast(all?"Restored "+(items.length||labels.length):"Nothing new");
+  const last=store.get(K.back,null);if(covered&&back.at&&(!last||Date.parse(back.at)>Date.parse(last)))store.set(K.back,back.at);  // what came from the file has a copy: the file
+  keepStorage();refreshLabCount();toast(all?"Restored "+(items.length||labels.length):"Nothing new");
 });
 $("toSheet").onclick=backJob(async m=>{
   if(!S.items.length){toast("Nothing yet");return}
@@ -739,14 +788,54 @@ $("openCat").onclick=openCatalog;$("closeCat").onclick=()=>show("cam");$("closeT
 $("catQ").oninput=renderCatalog;$("catQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 
 /* ---------- settings ---------- */
-$("openSettings").onclick=()=>{refreshLabCount();if(!$("backUp").disabled)showBackAt();loadBackup().catch(()=>{});$("demoSw").setAttribute("aria-checked",S.demo);$("settings").classList.add("on")};
+$("openSettings").onclick=()=>{refreshLabCount();if(!$("backUp").disabled)showBackAt();loadBackup().catch(()=>{});$("demoSw").setAttribute("aria-checked",S.demo);showOffline();$("settings").classList.add("on")};
 $("settings").onclick=e=>{if(e.target.id==="settings")$("settings").classList.remove("on")};
 $("demoSw").onclick=()=>{S.demo=!S.demo;store.set(K.demo,S.demo);$("demoSw").setAttribute("aria-checked",S.demo)};
+
+/* ---------- use without signal ---------- */
+const OFF={m:null,busy:false};
+async function showOffline(){
+  const row=$("offState").parentNode,m=OFF.m;row.style.display=m?"":"none";if(!m||OFF.busy)return;
+  const ok=await m.ready().catch(()=>false);if(OFF.busy)return;
+  $("offState").textContent=ok?"Ready":"";$("offGet").style.display=ok?"none":"";
+}
+async function getOffline(){
+  if(OFF.busy||!OFF.m)return;OFF.busy=true;$("offGet").style.display="none";$("offState").textContent="Downloading";
+  try{if(!window.RockIDModel)await installModel();await OFF.m.download(window.RockIDModel.prepare,f=>{if(f<1)$("offState").textContent="Downloading "+Math.round(f*100)+"%"})}
+  finally{OFF.busy=false;showOffline()}
+}
+$("offGet").onclick=()=>getOffline().catch(e=>{console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":navigator.onLine?"Failed":"Offline")});
+async function startOffline(){
+  const m=await import("./offline.mjs");if(!m.supported())return;
+  await m.start(()=>!depth(),use=>{if(!depth())toast("New version","Update",use)});OFF.m=m;showOffline();
+  const net=navigator.connection||{};  // about 30 MB: not by itself on mobile data
+  if(navigator.onLine&&!net.saveData&&net.type!=="cellular"&&!await m.ready())await getOffline();
+}
+
+/* ---------- the phone's back button: every screen above the camera is one step in the browser's history ---------- */
+const HIST={at:0,busy:false},isOn=id=>$(id).classList.contains("on");
+const LAYERS=[["settings",()=>$("settings").classList.remove("on")],["pick",()=>$("closePick").click()],["cmp",()=>$("closeCmp").click()],["type",()=>$("closeType").click()],
+  ["res",()=>$("closeRes").onclick()],["scan",()=>{scanning++;show("cam")}],["col",()=>$("closeCol").click()],["cat",()=>$("closeCat").click()]];  // topmost first
+function depth(){return LAYERS.filter(([id])=>isOn(id)).length+(isOn("res")&&S.fromCol?1:0)}
+function syncHistory(){
+  if(HIST.busy)return;const d=depth();
+  while(HIST.at<d)history.pushState({d:++HIST.at},"");
+  if(HIST.at>d){HIST.busy=true;history.go(d-HIST.at)}
+}
+addEventListener("popstate",async e=>{
+  const to=e.state&&e.state.d||0;HIST.at=to;
+  if(!HIST.busy){HIST.busy=true;try{for(let n=depth();n>to;n=depth()){await LAYERS.find(([id])=>isOn(id))[1]();if(depth()>=n)break}}catch(x){console.error(x)}}
+  HIST.busy=false;syncHistory();
+});
+function startHistory(){
+  HIST.at=history.state&&history.state.d||0;const seen=new MutationObserver(syncHistory);
+  for(const [id] of LAYERS)seen.observe($(id),{attributes:true,attributeFilter:["class"]});syncHistory();
+}
 
 /* ---------- boot ---------- */
 (async()=>{
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stopCam();flushFind()}else if($("cam").classList.contains("on"))startCam()});
-  startCam();installModel();
+  startHistory();startCam();installModel().then(startOffline).catch(e=>console.error(e));
   fetch("photos/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(p=>{S.photos=p}).catch(e=>console.error(e));
   import("./fieldtests.mjs").then(m=>{S.F=m}).catch(e=>console.error(e));
   while(!S.data){

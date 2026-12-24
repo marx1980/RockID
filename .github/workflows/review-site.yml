@@ -7,6 +7,7 @@ on:
       - index.html
       - apps/review/**
       - services/review/**
+      - services/app/build_offline.py
       - services/ingestion/candidates.py
       - services/ingestion/decisions.py
       - packages/taxonomy/**
@@ -38,6 +39,7 @@ jobs:
           # one site: the identify app at /app/, the review page at /review/, a redirect at the root
           python -m services.review.build_site data_manifests/candidates/candidates.csv site/review data_manifests/candidates/decisions.json
           cp -r app site/app
+          python -m services.app.build_offline site/app
           cp index.html site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

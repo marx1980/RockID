@@ -2,6 +2,7 @@
 // The image network is a stand-in (it returns the vector the check asks for); reference data, ranking,
 // verdict and screens are the real ones.
 const assert = require("assert"), fs = require("fs"), path = require("path");
+const { execFileSync } = require("child_process"), os = require("os");
 const { serve, launch, checks } = require("./common.cjs");
 const [dir, shots] = process.argv.slice(2);
 
@@ -14,7 +15,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
 (async () => {
   const site = await serve(dir), browser = await launch();
   const open = async (opt = {}) => {
-    const ctx = await browser.newContext({ viewport: opt.size || { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["camera", ...(opt.geo ? ["geolocation"] : [])], ...(opt.geo ? { geolocation: opt.geo } : {}) });
+    const ctx = await browser.newContext({ viewport: opt.size || { width: 390, height: 664 }, isMobile: true, hasTouch: true, serviceWorkers: "block", permissions: ["camera", ...(opt.geo ? ["geolocation"] : [])], ...(opt.geo ? { geolocation: opt.geo } : {}) });
     const pg = await ctx.newPage();
     pg.setDefaultTimeout(8000);
     pg.errors = []; pg.on("pageerror", e => pg.errors.push(String(e)));
@@ -60,6 +61,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
   const reopen = async pg => { await pg.reload(); await pg.waitForFunction(() => document.getElementById("modelName").textContent.length > 0); await pg.click("#openCol"); await pg.waitForSelector("#col.on"); };
   const legacy = n => ({ id: "old" + n, at: `2026-11-${String(n % 28 + 1).padStart(2, "0")}T10:00:00Z`, photo: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", status: "identified", form: "natural", candidates: [{ taxon: "min.pyrite", p: .8 }], issues: [], answer: null, sel: 0 });
 
+  const only = process.env.ONLY;
   const failed = await checks([
     ["photo is identified, saved and still there after a reload", async () => {
       const pg = await open(), t = await query(pg, 0);
@@ -96,9 +98,9 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     ["your own label names the photo in the collection", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg);
       await pg.click("#label"); assert.equal(await pg.locator("#pickList button").count(), 25);
-      await pg.fill("#otherName", "Sulfur"); await pg.click("#otherOk"); await pg.waitForSelector(".chip.ok");
+      await pg.fill("#pickQ", "Sea glass"); await shot(pg, "label-own"); await pg.click("#pickList .own"); await pg.waitForSelector(".chip.ok");
       await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.click("#openCol"); await shot(pg, "collection");
-      assert.deepEqual(await titles(pg), ["Sulfur"]);
+      assert.deepEqual(await titles(pg), ["Sea glass"]);
     }],
     ["field tests re-rank the matches, can be taken back, and are saved", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg);
@@ -218,7 +220,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     }],
     ["a backup brings the whole collection back on an empty phone, and never overwrites something newer", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg);
-      await pg.click("#label"); await pg.fill("#otherName", "Đumbir / stone"); await pg.click("#otherOk"); await pg.waitForSelector(".chip.ok");
+      await pg.click("#label"); await pg.fill("#pickQ", "Đumbir / stone"); await pg.click("#pickList .own"); await pg.waitForSelector(".chip.ok");
       await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find");
       for (const [k, v] of Object.entries(FIND)) await field(pg, k).fill(v);
       await pg.setInputFiles("#moreAny", await png(pg, "teal")); await pg.waitForFunction(() => document.querySelectorAll(".shots img[src]").length === 1);
@@ -332,6 +334,78 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
         await pg.evaluate(id => openType(id), id); assert.ok(await pg.evaluate(() => document.getElementById("type").scrollWidth <= innerWidth), id);
       }
     }],
+    ["a find can be named after any type of the catalog, and the name taken back", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); const guess = await text(pg, "#sheet h1");
+      await pg.click("#label"); await shot(pg, "label"); await pg.fill("#pickQ", "obsid"); await shot(pg, "label-search"); await pg.click("#pickList button:has-text('Obsidian')"); await pg.waitForSelector(".chip.ok:has-text('Labelled')");
+      assert.equal(await text(pg, "#sheet h1"), "Obsidian"); assert.ok((await text(pg, "#sheet")).includes("Properties")); await shot(pg, "labelled");
+      await tap(pg, "Magnet", "No pull"); assert.equal(await text(pg, "#sheet h1"), "Obsidian");
+      await pg.click("#save"); await pg.waitForSelector("#cam.on"); await reopen(pg); assert.deepEqual(await titles(pg), ["Obsidian"]);
+      assert.equal(await pg.evaluate(() => itemType(S.items[0])), "rock.obsidian"); assert.equal(await pg.evaluate(async () => (await LAB.all())[0].truth), "rock.obsidian");
+      await pg.click(".item"); await pg.click("#label"); await pg.fill("#pickQ", "ruby"); assert.equal(await text(pg, "#pickList button"), "CorundumRuby");
+      await pg.fill("#pickQ", "OBSIDIAN"); assert.equal(await pg.locator("#pickList .own").count(), 0); await pg.click("#pickList .sel"); await pg.waitForSelector(".chip.ok:has-text('Labelled')", { state: "detached" });
+      assert.equal(await text(pg, "#sheet h1"), guess); assert.equal(await pg.evaluate(() => LAB.count()), 0); await stored(pg, R => !R.truth); assert.deepEqual(pg.errors, []);
+    }],
+    ["back goes one screen back, and leaves only from the camera", async () => {
+      const pg = await open(), on = () => pg.evaluate(() => LAYERS.filter(([id]) => isOn(id)).map(x => x[0]).join()), settled = () => pg.waitForFunction(() => !HIST.busy && HIST.at === depth());
+      const back = async want => { await settled(); await pg.evaluate(() => history.back()); await pg.waitForFunction(w => !HIST.busy && LAYERS.filter(([id]) => isOn(id)).map(x => x[0]).join() === w, want); await settled(); };
+      const start = await pg.evaluate(() => history.length);
+      await pg.click("#openCat"); await pg.waitForSelector("#cat.on"); await pg.click("#catGrid .tile"); await pg.click("#typeBig"); assert.equal(await on(), "cmp,type,cat");
+      await back("type,cat"); await back("cat"); await back("");
+      await query(pg, 0); await photo(pg); await pg.click("#label"); await back("res"); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); assert.equal(await on(), "res");
+      await field(pg, "Place").fill("Zagreb"); await back("col"); await stored(pg, R => R.find.place === "Zagreb");
+      await pg.click(".item"); await settled(); await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); await settled(); assert.equal(await pg.evaluate(() => HIST.at), 1);
+      await back(""); await pg.click("#openSettings"); await back("");
+      for (let i = 0; i < 5; i++) { await pg.click("#openCol"); await pg.click("#closeCol"); } await settled(); assert.equal(await pg.evaluate(() => HIST.at), 0); assert.ok(await pg.evaluate(() => history.length) <= start + 3);
+      await pg.click("#openCol"); await settled(); await pg.reload(); await pg.waitForFunction(() => S.data && !HIST.busy && HIST.at === 0 && !(history.state && history.state.d));
+      assert.deepEqual(pg.errors, []);
+    }],
+    ["going back while a photo is looked at drops it", async () => {
+      const pg = await open(); await query(pg, 0); await pg.setInputFiles("#fileAny", await png(pg, "teal")); await pg.waitForSelector("#scan.on"); await pg.waitForFunction(() => HIST.at === 1);
+      await pg.evaluate(() => history.back()); await pg.waitForSelector("#cam.on"); await pg.waitForTimeout(1300); assert.ok(await pg.isVisible("#cam")); assert.deepEqual(pg.errors, []);
+    }],
+    ["finds without a copy for 30 days bring up a reminder, which a backup or Later ends", async () => {
+      const day = n => new Date(Date.now() - n * 864e5).toISOString(), pg = await open({ size: { width: 360, height: 560 }, init: () => { navigator.storage.persist = async () => { window.__persist = (window.__persist || 0) + 1; return true; }; } });
+      const put = (n, days) => pg.evaluate(async r => { await COL.put(r); S.items = (await COL.all()).sort(byDate); }, { ...legacy(n), at: day(days), changed: day(days) }), due = async () => { await pg.click("#openCol"); await pg.waitForSelector("#col.on"); return pg.isVisible("#colBack"); };
+      await put(1, 20); assert.equal(await due(), false); assert.equal(await pg.evaluate(() => window.__persist), 1); await pg.click("#closeCol");
+      await put(2, 40); assert.equal(await due(), true); assert.equal(await text(pg, "#colBack span"), "2 not backed up"); await shot(pg, "reminder-360");
+      assert.ok(await pg.evaluate(() => col.scrollWidth <= innerWidth && [...document.querySelectorAll("#colBack>*")].every(x => x.scrollWidth <= x.clientWidth)));
+      await pg.click("#backLater"); assert.equal(await pg.isVisible("#colBack"), false); await pg.evaluate(() => localStorage.removeItem(K.later)); await pg.click("#closeCol"); assert.equal(await due(), true);
+      await saved(pg, "#backNow"); await pg.waitForSelector("#colBack", { state: "hidden" });
+      await pg.evaluate(d => store.set(K.back, d), day(31)); await pg.click("#closeCol"); assert.equal(await due(), true);  // changed after the backup
+      await pg.evaluate(d => store.set(K.back, d), day(10)); await pg.click("#closeCol"); assert.equal(await due(), false); assert.deepEqual(pg.errors, []);
+    }],
+    ["the published app opens and identifies without signal, and takes over a new version", async () => {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rockid-")), CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@";
+      let stub, port; const publish = () => {  // the library comes from a local stand-in: requests of a service worker cannot be replaced here
+        fs.rmSync(tmp, { recursive: true }); fs.cpSync(dir, tmp, { recursive: true });
+        for (const f of ["sw.js", "model/model.mjs"]) { const t = fs.readFileSync(path.join(tmp, f), "utf8"); assert.ok(t.includes(CDN)); fs.writeFileSync(path.join(tmp, f), t.replace(CDN, `http://127.0.0.1:${port}/lib@`)); }
+      };
+      const list = () => execFileSync("python3", ["-m", "services.app.build_offline", tmp], { cwd: path.resolve(__dirname, "../..") });
+      const pub = await serve(tmp), ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, permissions: ["camera"] });
+      const keeps = LIB.replace("AutoModel = { from_pretrained: async () =>", `AutoModel = { from_pretrained: async id => { const c = await caches.open("transformers-cache");
+        for (const f of ["config.json", "preprocessor_config.json", "onnx/model_quantized.onnx"]) await c.put("https://huggingface.co/" + id + "/resolve/main/" + f, new Response("x")); return`).replace("dims: [1, 2, 384] } }) };", "dims: [1, 2, 384] } }) } };");
+      stub = await new Promise(ok => { const s = require("http").createServer((q, r) => { r.writeHead(200, { "content-type": "text/javascript", "access-control-allow-origin": "*" }); r.end(keeps); }).listen(0, "127.0.0.1", () => ok(s)); });
+      port = stub.address().port; publish(); list();
+      try {
+        const pg = await ctx.newPage(); pg.setDefaultTimeout(20000); pg.errors = []; pg.on("pageerror", e => pg.errors.push(String(e)));
+        await pg.goto(pub.url); await pg.click("#openSettings"); await pg.waitForFunction(() => offState.textContent === "Ready"); await shot(pg, "offline-ready"); await pg.click("#settings", { position: { x: 5, y: 5 } });
+        stub.close(); stub.closeAllConnections(); pub.close(); await ctx.setOffline(true);
+        await pg.goto(pub.url + "?again"); await pg.waitForFunction(() => S.data && modelName.textContent.startsWith("DINO")); await query(pg, 0); await photo(pg);
+        assert.notEqual(await text(pg, "#sheet h1"), "Not identified"); await pg.waitForFunction(() => document.querySelector(".alt img").naturalWidth); await pg.click("#save");
+        await pg.waitForSelector("#cam.on"); await pg.click("#openCat"); await pg.click("#catGrid .tile"); await pg.waitForFunction(() => typeImg.naturalWidth > 0); assert.deepEqual(pg.errors, []);
+        // back online with a new version
+        const again = await serve(tmp, +new URL(pub.url).port); await ctx.setOffline(false);
+        try {
+          await pg.goto(pub.url); await pg.waitForFunction(() => OFF.m);
+          publish(); fs.writeFileSync(path.join(tmp, "index.html"), fs.readFileSync(path.join(tmp, "index.html"), "utf8").replace("<title>RockID", "<title>New")); list();
+          await pg.evaluate(async () => { (await navigator.serviceWorker.getRegistration()).update(); }); await pg.waitForSelector("#toast:has-text('New version')"); await shot(pg, "new-version");
+          await Promise.all([pg.waitForEvent("load"), pg.click("#toast button")]); assert.equal(await pg.title(), "New");
+          assert.equal(await pg.evaluate(async () => (await (await caches.open("rockid-files")).keys()).filter(r => r.url.includes("/index.html?")).length), 1);
+          publish(); list(); await pg.reload(); await pg.waitForFunction(() => document.title === "RockID" || document.getElementById("toast").textContent.startsWith("New version"));
+          if (await pg.title() !== "RockID") await pg.reload(); await pg.waitForFunction(() => document.title === "RockID");  // one that is ready at the start is used without a tap
+        } finally { again.close(); }
+      } finally { await ctx.close(); fs.rmSync(tmp, { recursive: true }); }
+    }],
     ["nothing is wider than a small phone", async () => {
       const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
       assert.ok(await pg.evaluate(() => document.getElementById("res").scrollWidth <= innerWidth));
@@ -342,6 +416,6 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
         assert.ok(await pg.$$eval(".ans", a => a.every(x => x.clientHeight < (x.classList.contains("six") ? 100 : 60))), `answers of ${g} need another line in the ${font} font`);
       }
     }],
-  ]);
+  ].filter(([name]) => !only || new RegExp(only).test(name)));
   await browser.close(); site.close(); process.exit(failed ? 1 : 0);
 })();
