@@ -158,6 +158,9 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #settings.on{display:flex}
 #settings .panel{width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(var(--sb) + 18px)}
 .row{display:flex;align-items:center;justify-content:space-between;min-height:52px}
+#backRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+#backRow button{height:48px;padding:0;border-radius:14px;font-size:14px;white-space:nowrap}
+#backRow button:disabled{opacity:.5}
 .switch{width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;transition:background .2s}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
 .switch[aria-checked=true]{background:var(--acc)}.switch[aria-checked=true]::after{left:23px}
@@ -200,6 +203,7 @@ input[type=file]{display:none}
 </section>
 <input type="file" accept="image/*" multiple id="moreAny">
 <input type="file" accept="image/*" capture="environment" id="moreCam">
+<input type="file" accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream" id="backFile">
 
 <section class="screen" id="scan"><img id="scanImg" alt=""><div id="scanLine"></div><div id="scanPct"></div></section>
 
@@ -242,8 +246,10 @@ input[type=file]{display:none}
 
 <div id="settings"><div class="panel">
   <div class="row" id="demoRow"><span>Demo results</span><button class="switch" id="demoSw" role="switch" aria-checked="false" aria-label="Demo results"></button></div>
+  <div class="row"><span>Collection backup</span><span id="backAt" style="color:var(--dim)"></span></div>
+  <div id="backRow"><button class="primary" id="backUp">Back up</button><button class="secondary" id="restore">Restore</button><button class="secondary" id="toSheet">Spreadsheet</button></div>
   <div class="row"><span>Labelled</span><span id="labCount" style="color:var(--dim)"></span></div>
-  <div class="row"><button class="secondary" id="exportLab" style="width:100%;height:48px;border-radius:14px">Export</button></div>
+  <div class="row"><button class="secondary" id="exportLab" style="width:100%;height:48px;border-radius:14px">Export labels</button></div>
   <div class="row"><span>Model</span><span id="modelName" style="color:var(--dim)"></span></div>
   <div class="row"><span>Taxonomy</span><span id="taxVer" style="color:var(--dim)"></span></div>
 </div></div>
@@ -254,7 +260,7 @@ input[type=file]{display:none}
 "use strict";
 const $=id=>document.getElementById(id);
 const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const K={col:"rockid.collection.v1",demo:"rockid.demo.v1"};
+const K={col:"rockid.collection.v1",demo:"rockid.demo.v1",back:"rockid.backup.v1"};
 const S={data:null,stream:null,track:null,torch:false,current:null,fromCol:null,items:[],demo:store.get(K.demo,false)};
 const ISSUE={too_small:"Too small",blurry:"Blurry",too_dark:"Too dark",too_bright:"Too bright",clipped_exposure:"Glare"};
 
@@ -568,7 +574,7 @@ const colReady=loadCollection();
 function bare(R){const rec={...R};delete rec.hero;delete rec.big;return rec}
 function storageFailed(e){console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":"Storage failed")}
 async function keep(R){  // add or replace one item
-  await colReady;const rec=bare(R);
+  await colReady;const rec={...bare(R),changed:new Date().toISOString()};  // a restore keeps the later version
   try{await COL.put(rec)}catch(e){storageFailed(e);return false}
   S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();return true;
 }
@@ -606,17 +612,20 @@ $("exportLab").onclick=async()=>{
   let items;try{items=await LAB.all()}catch(e){toast("Storage failed");return}
   if(!items.length){toast("Nothing yet");return}
   const body=JSON.stringify({app:"rockid-labels",v:1,model:window.RockIDModel?window.RockIDModel.version:"",items});
-  const file=new File([body],"rockid-labels-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  await giveFile(new File([body],"rockid-labels-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"}));
 };
+async function giveFile(file){  // share sheet where the phone takes the file, else a download; false when the share was cancelled
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return true}}catch(e){if(e&&e.name==="AbortError")return false}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true;
+}
 async function refreshLabCount(){try{$("labCount").textContent=await LAB.count()}catch(e){$("labCount").textContent="0"}}
 
 /* ---------- collection ---------- */
 function updateBadge(){const n=S.items.length,b=$("badge");b.textContent=n;b.style.display=n?"grid":"none"}
 function openItem(id){const it=S.items.find(x=>x.id===id);if(!it)return;S.current={...it,candidates:[...it.candidates]};S.fromCol=true;renderResult()}
+function itemType(it){const c=it.candidates[it.sel],id=it.truth?it.truth:it.status==="retake"||unnamed(it)||!c?null:c.taxon;return id==="other"?null:id}  // null: no type of the taxonomy
 function findTexts(it){  // everything a find can be searched by
-  const c=it.candidates[it.sel],id=it.truth?it.truth:unnamed(it)||!c?null:c.taxon,t=id&&id!=="other"?taxon(id):{},f=it.find||{};
+  const id=itemType(it),t=id?taxon(id):{},f=it.find||{};
   return[itemName(it),...(t.also||[]),t.category,t.class,f.place,f.size,f.price,f.notes,dayText(it,{dateStyle:"long"})].filter(Boolean);
 }
 function openCollection(){
@@ -639,6 +648,52 @@ function filterCollection(){
 }
 $("openCol").onclick=()=>{$("colQ").value="";S.colAt=0;openCollection()};$("closeCol").onclick=()=>show("cam");
 $("colQ").oninput=()=>{filterCollection();$("grid").scrollTop=0};$("colQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+
+/* ---------- backup, restore and spreadsheet of the collection ---------- */
+const loadBackup=()=>import("./backup.mjs");
+const BACK_ERROR={not_backup:"Not a RockID backup",damaged:"Damaged backup",newer:"Newer app needed",too_large:"Too large"};
+function showBackAt(){const at=store.get(K.back,null);$("backAt").textContent=at?new Date(at).toLocaleDateString(undefined,{dateStyle:"medium"}):"Never"}
+function backJob(fn){return async e=>{  // one at a time
+  const buttons=$("backRow").children;for(const b of buttons)b.disabled=true;
+  try{
+    if(!S.data){toast("Loading");return}
+    let m;try{m=await loadBackup()}catch(x){console.error(x);toast(navigator.onLine?"Failed":"Offline");return}
+    await colReady;await flushFind();await fn(m,e);
+  }catch(x){if(BACK_ERROR[x.code]){console.error(x);toast(BACK_ERROR[x.code])}else storageFailed(x)}
+  finally{for(const b of buttons)b.disabled=false;showBackAt()}
+}}
+const backStep=(n,all)=>{$("backAt").textContent=n+" / "+all};
+$("backUp").onclick=backJob(async m=>{
+  const items=(await COL.all()).sort(byDate),labels=await LAB.all();if(!items.length&&!labels.length){toast("Nothing yet");return}
+  const at=new Date().toISOString(),zip=await m.pack({items,labels,title:it=>foundOn(it)+" "+itemName(it),extra:id=>PHO.get(id),step:backStep});
+  if(await giveFile(new File([zip],"rockid-backup-"+localDay(at)+".zip",{type:zip.type}))){store.set(K.back,at);toast("Backed up")}
+});
+$("restore").onclick=()=>$("backFile").click();
+$("backFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)restoreFile(f)};
+const restoreFile=backJob(async(m,f)=>{  // adds what is missing and never deletes; of two versions of a find the later one stays
+  const back=await m.unpack(f),mine=new Map((await COL.all()).map(x=>[x.id,x])),labelled=new Set(await LAB.keys()),since=x=>x.changed||x.at;
+  const items=back.items.filter(x=>!mine.has(x.id)||Date.parse(since(x))>Date.parse(since(mine.get(x.id)))),labels=back.labels.filter(x=>!labelled.has(x.id));
+  const had=new Set(await PHO.keys()),added=[],recs=[],all=items.length+labels.length;let n=0;
+  try{
+    for(const {photos,...x} of items){
+      const rec={...x,photo:await back.photo(x.photo),issues:x.issues||[]};
+      if(photos){rec.photos=photos.map(p=>p.id);
+        for(const p of photos)if(!had.has(p.id)){const photo=await back.photo(p.photo);added.push(p.id);await PHO.put({id:p.id,photo})}}
+      recs.push(rec);backStep(++n,all);
+    }
+    if(recs.length)await COL.put(...recs);  // all finds or none
+  }catch(x){if(added.length)await PHO.del(...added).catch(y=>console.error(y));throw x}
+  S.items=(await COL.all()).sort(byDate);updateBadge();
+  for(const l of labels){await LAB.put({...l,photo:await back.photo(l.photo)});backStep(++n,all)}
+  refreshLabCount();toast(all?"Restored "+(items.length||labels.length):"Nothing new");
+});
+$("toSheet").onclick=backJob(async m=>{
+  if(!S.items.length){toast("Nothing yet");return}
+  const rows=S.items.map(it=>{const id=itemType(it),t=id?taxon(id):{},f=it.find||{},g=f.gps||[];
+    return[itemName(it),t.category,t.class,{day:foundOn(it)},f.place,g[0],g[1],f.size,f.price,f.notes,1+(it.photos||[]).length]});
+  const x=m.sheet("Collection",[["Name",22],["Type",10],["Class",18],["Date",12],["Place",26],["Latitude",11],["Longitude",11],["Size",16],["Price paid",12],["Notes",50],["Photos",8]],rows);
+  await giveFile(new File([x],"rockid-collection-"+localDay(new Date())+".xlsx",{type:x.type}));
+});
 
 /* ---------- catalog: every type of the taxonomy, also those the model does not name ---------- */
 const CAT={photos:null,kind:""};
@@ -684,7 +739,7 @@ $("openCat").onclick=openCatalog;$("closeCat").onclick=()=>show("cam");$("closeT
 $("catQ").oninput=renderCatalog;$("catQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 
 /* ---------- settings ---------- */
-$("openSettings").onclick=()=>{refreshLabCount();$("demoSw").setAttribute("aria-checked",S.demo);$("settings").classList.add("on")};
+$("openSettings").onclick=()=>{refreshLabCount();if(!$("backUp").disabled)showBackAt();loadBackup().catch(()=>{});$("demoSw").setAttribute("aria-checked",S.demo);$("settings").classList.add("on")};
 $("settings").onclick=e=>{if(e.target.id==="settings")$("settings").classList.remove("on")};
 $("demoSw").onclick=()=>{S.demo=!S.demo;store.set(K.demo,S.demo);$("demoSw").setAttribute("aria-checked",S.demo)};
 
