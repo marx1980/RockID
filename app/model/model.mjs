@@ -2,7 +2,7 @@
 // reference vectors built by the build-model workflow. Weights are fetched on first use and cached.
 import { MODEL_ID, DTYPE, embed, ReferenceIndex, identify, decide } from "./core.mjs";
 
-const TJS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+export const TJS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
 const here = p => new URL(p, import.meta.url).href;
 let loading = null;
 
@@ -41,11 +41,20 @@ async function load(cfg, onProgress) {
 
 export async function install() {
   const cfg = await (await get("config.json", { cache: "no-cache" })).json();
+  const listeners = new Set();
+  // The model may already be on its way, for use without signal, when a photo asks for it.
+  async function prepare(onProgress) {
+    if (onProgress) listeners.add(onProgress);
+    try {
+      if (!loading) loading = load(cfg, f => { for (const l of listeners) l(f); }).catch(e => { loading = null; throw e; });
+      return await loading;
+    } finally { listeners.delete(onProgress); }
+  }
   window.RockIDModel = {
     version: `DINOv2-small ${cfg.dtype} · ${cfg.reference_photos}`,
+    prepare,
     async identify(canvas, onProgress) {
-      if (!loading) loading = load(cfg, onProgress).catch(e => { loading = null; throw e; });
-      const m = await loading;
+      const m = await prepare(onProgress);
       onProgress && onProgress(1);
       const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
       const image = await m.lib.RawImage.fromBlob(blob);

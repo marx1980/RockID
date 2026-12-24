@@ -165,3 +165,12 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - Restore adds what is missing and never deletes. When a find is on the phone too, the version changed last stays (`changed`, set by `keep`); a deleted find in the backup comes back.
 - A file is checked first (format, CRC of each photo); a damaged one or a full phone adds no finds.
 - A new field of a find is in the backup by itself. A new store, or a photo kept outside `photo` and `photos`, has to be added to `pack` and to the restore.
+
+## Use without signal, back button, reminder, naming (2026-12-24)
+- `app/sw.js` stores the app on the phone at the first visit (about 14 MB; large catalog photos only once seen). `services/app/build_offline.py` fills in its file list with hashes when review-site publishes; in the repo the list is empty and sw.js does nothing. A new file in `app/` is in the list by itself.
+- `app/offline.mjs` then fetches the library and the model (about 28 MB), not by itself on mobile data where the phone tells. Settings > Offline use shows "Ready" or a Download button. It checks the library's files by name: update `LIBRARY` there when the transformers.js version changes.
+- A new version is fetched in the background and used at the next start, or with "Update" on the camera screen.
+- Back button: every screen above the camera is one history step, kept in line with the screens by `syncHistory`. A new screen or overlay needs a line in `LAYERS`.
+- The app asks the browser to keep its storage. The collection shows "n not backed up" once the last backup, or the first find without one, is 30 days old and something changed since. Later hides it for 7 days.
+- Label searches all catalog types; a name that fits none is kept as typed. Your name is now the title of the find, with that type's facts. Tapping the chosen name again takes it back.
+- Label exports can now hold catalog types outside the model. own_photos adds them to reference.csv; build-model still reads only released types.

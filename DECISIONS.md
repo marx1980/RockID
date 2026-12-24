@@ -169,3 +169,8 @@ Petrified wood, limonite, labradorite and chrysocolla join the live app although
 - Released types are listed in released.csv and build-model reads only those. Rejected: moving them into mvp21.csv, whose 21 types are the fixed scope of sets A and B and of the harvest rules.
 - The streak test got a sixth colour, yellow, because limonite fits none of the five. Six answers do not fit one line at 360 px, so they stand in a 3 by 2 block.
 - Chrysocolla moved to the copper carbonate look-alike group: it is a silicate, but malachite and azurite are what it is mistaken for, and the group only decides which look check is offered.
+
+## 2026-12-24 Offline copy of the app
+- One stored set of files per version, checked by hash, instead of asking the network first: with a weak signal the latter can mix files of two versions. Cost: a new version shows one start later, unless Update is tapped.
+- The file list is made when the site is published, not committed, so it cannot go stale when build-model changes the app's files.
+- The model is stored by transformers.js itself in the browser's cache; the app only checks that it is there.

@@ -99,7 +99,7 @@ export async function unpack(file) {
   if (d.v > VERSION) throw fail("newer");
   if (!Array.isArray(d.items) || !d.items.every(isFind) || !Array.isArray(d.labels) || !d.labels.every(l => l && text(l.id) && text(l.photo))) throw fail("damaged");
   return {
-    items: d.items, labels: d.labels,
+    at: d.at, items: d.items, labels: d.labels,
     async photo(path) {
       if (path.startsWith("data:")) return path;
       const type = MIME[path.split(".").pop()]; if (!type) throw fail("damaged", path);
