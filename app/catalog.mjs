@@ -1,6 +1,6 @@
 // Search of the catalog: every word typed must fit a type. Names come before other names, then class, features and formula.
 const SPELLING = { gray: "grey", colorless: "colourless", color: "colour", sulphide: "sulfide", sulphate: "sulfate", luster: "lustre" };
-const words = s => s.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(w => SPELLING[w] || w);
+const words = s => s.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/đ/g, "d").split(/[^\p{L}\p{Nd}]+/u).filter(Boolean).map(w => SPELLING[w] || w);
 const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 // How well one typed word fits: 0 is best, Infinity is not at all.
@@ -25,4 +25,10 @@ export function search(taxa, query) {
     out.push({ id, score, name: t.name, ...(via ? { via } : {}) });
   }
   return out.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name)).map(({ id, via }) => (via ? { id, via } : { id }));
+}
+
+/** Whether every word typed starts a word in one of the texts. */
+export function matches(texts, query) {
+  const have = texts.flatMap(words);
+  return words(query).every(w => have.some(x => x.startsWith(w)));
 }
