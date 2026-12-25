@@ -53,6 +53,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
   const text = (pg, s) => pg.textContent(s), shot = (pg, n) => shots && pg.screenshot({ path: path.join(shots, n + ".png") });
   const field = (pg, name) => pg.locator(`.find label:has(span:text-is("${name}"))`).locator("input, textarea");
   const FIND = { Place: "Đurđevac, sand pit", Size: "6 × 4 × 3 cm", "Price paid": "€12", Notes: "Found under the big oak by the stream.\nHeavier than it looks, one side is polished." };
+  const shown = pg => text(pg, "#colKind button[aria-pressed=true] span"), verdict = pg => text(pg, ".name .v"), view = (pg, name) => pg.click(`#colKind button:has-text("${name}")`);
   const png = async (pg, color) => ({ name: color + ".png", mimeType: "image/png", buffer: Buffer.from(await pg.evaluate(c => { const x = document.createElement("canvas"); x.width = 1500; x.height = 1000; const g = x.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 1500, 1000); return x.toDataURL().split(",")[1]; }, color), "base64") });
   const saved = async (pg, button) => { const [d] = await Promise.all([pg.waitForEvent("download"), pg.click(button)]); return { name: d.suggestedFilename(), path: await d.path() }; };
   const titles = pg => pg.$$eval(".item b", b => b.map(x => x.textContent));
@@ -202,14 +203,14 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       const pg = await open(), mk = (n, taxon, find) => ({ ...legacy(n), candidates: [{ taxon, p: .8 }], find });
       await pg.evaluate(async o => { await colReady; for (const r of o) await keep(r); }, [mk(1, "min.pyrite", { place: "Čačak", date: "2026-03-05" }), mk(2, "min.quartz", { notes: "Found near the river, гора" }), mk(3, "min.quartz"), ...Array.from({ length: 12 }, (_, i) => mk(i + 4, "rock.basalt"))]);
       await pg.click("#openCol"); const seen = async q => { await pg.fill("#colQ", q); return pg.$$eval(".item:not([hidden]) b", b => b.map(x => x.textContent)); };
-      assert.equal((await seen("")).length, 15); assert.equal(await text(pg, "#colCount"), "15");
-      assert.deepEqual(await seen("quartz"), ["Quartz", "Quartz"]); assert.equal(await text(pg, "#colCount"), "2 / 15"); await shot(pg, "find-search");
+      assert.equal((await seen("")).length, 15); assert.equal(await shown(pg), "15");
+      assert.deepEqual(await seen("quartz"), ["Quartz", "Quartz"]); assert.equal(await shown(pg), "2"); await shot(pg, "find-search");
       await seen(""); assert.ok(await pg.$$eval(".item", b => b.every(x => x.querySelector(".ph").getBoundingClientRect().top - x.getBoundingClientRect().top < 2)));  // also next to a taller tile
       for (const [q, n] of [["cacak", "Pyrite"], ["fool", "Pyrite"], ["march 2026", "Pyrite"], ["river quartz", "Quartz"], ["гора", "Quartz"]]) assert.deepEqual(await seen(q), [n], q);
       assert.deepEqual(await seen("ruby"), []); assert.equal(await pg.isVisible("#colNone"), true);
       await seen("basalt"); await pg.evaluate(() => { grid.scrollTop = 300; }); const at = await pg.evaluate(() => grid.scrollTop); assert.ok(at > 0);
       await pg.evaluate(() => [...document.querySelectorAll(".item:not([hidden])")].pop().click()); await pg.click("#closeRes"); await pg.waitForSelector("#col.on");
-      assert.equal(await pg.inputValue("#colQ"), "basalt"); assert.equal(await text(pg, "#colCount"), "12 / 15"); assert.equal(await pg.evaluate(() => grid.scrollTop), at);
+      assert.equal(await pg.inputValue("#colQ"), "basalt"); assert.equal(await shown(pg), "12"); assert.equal(await pg.evaluate(() => grid.scrollTop), at);
       assert.equal((await titles(pg)).pop(), "Pyrite");  // listed by the day it was found
       await pg.click("#closeCol"); await pg.click("#openCol"); assert.equal(await pg.inputValue("#colQ"), ""); assert.deepEqual(pg.errors, []);
     }],
@@ -351,7 +352,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       const start = await pg.evaluate(() => history.length);
       await pg.click("#openCat"); await pg.waitForSelector("#cat.on"); await pg.click("#catGrid .tile"); await pg.click("#typeBig"); assert.equal(await on(), "cmp,type,cat");
       await back("type,cat"); await back("cat"); await back("");
-      await query(pg, 0); await photo(pg); await pg.click("#label"); await back("res"); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); assert.equal(await on(), "res");
+      await query(pg, 0); await photo(pg); await pg.click("#label"); await back("res"); await rank(pg, { "min.quartz": .5, "min.calcite": .3 }); await pg.click("button:text-is('Compare')"); await pg.click(".two .ph"); await back("pair,res"); await back("res"); await pg.click("#share"); await pg.waitForSelector("#give.on"); await back("res"); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); assert.equal(await on(), "res");
       await field(pg, "Place").fill("Zagreb"); await back("col"); await stored(pg, R => R.find.place === "Zagreb");
       await pg.click(".item"); await settled(); await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); await settled(); assert.equal(await pg.evaluate(() => HIST.at), 1);
       await back(""); await pg.click("#openSettings"); await back("");
@@ -405,6 +406,86 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
           if (await pg.title() !== "RockID") await pg.reload(); await pg.waitForFunction(() => document.title === "RockID");  // one that is ready at the start is used without a tap
         } finally { again.close(); }
       } finally { await ctx.close(); fs.rmSync(tmp, { recursive: true }); }
+    }],
+    ["confidence is a word, never a percentage", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); assert.equal(await verdict(pg), "Likely"); assert.ok(!(await text(pg, "#sheet")).includes("%"));
+      const base = { "min.pyrite": .43, "min.quartz": .2, "min.calcite": .15 };
+      await rank(pg, base); assert.equal(await verdict(pg), "Unsure");
+      await pg.evaluate(() => { S.current.status = "identified"; renderResult(); }); assert.equal(await verdict(pg), "Likely");  // the 43% pyrite
+      assert.deepEqual(await pg.$$eval(".alt span:last-child", b => b.map(x => x.textContent)), ["Best match", "2nd match", "3rd match"]);
+      await tap(pg, "Streak", "Black"); assert.equal(await verdict(pg), "Likely"); assert.ok((await text(pg, ".h2row:has-text('Tests')")).includes("Pyrite Likely"));
+      await pg.click(".alt:has-text('Quartz')"); assert.equal(await verdict(pg), "Unsure"); await shot(pg, "verdict");
+      await rank(pg, base); await tap(pg, "Vinegar", "Fizzes"); await tap(pg, "Scratched by", "Coin"); assert.equal(await text(pg, "#sheet h1"), "Calcite"); assert.equal(await verdict(pg), "Likely");  // the tests decide
+      await pg.click("#retake"); await query(pg, null); await photo(pg); assert.equal(await verdict(pg), "No match"); assert.ok(!(await text(pg, "#sheet")).includes("%")); assert.deepEqual(pg.errors, []);
+    }],
+    ["two candidates are compared, and the test that tells them apart is answered there", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); await rank(pg, { "min.quartz": .4, "min.calcite": .3, "rock.chert": .2 });
+      const names = () => pg.$$eval(".two>div>b", b => b.map(x => x.textContent)), qs = () => pg.$$eval(".apart .q", b => b.map(x => x.firstChild.textContent));
+      await pg.click("button:text-is('Compare')"); assert.deepEqual(await names(), ["Quartz", "Calcite"]); assert.deepEqual(await qs(), ["Scratched by", "Vinegar"]);
+      await pg.waitForFunction(() => [...document.querySelectorAll(".two img")].every(x => x.naturalWidth)); await shot(pg, "pair");
+      assert.deepEqual(await pg.$$eval(".apart .ans", a => a.map(x => [...x.children].map(b => b.textContent).join())), ["Nothing", "Coin", "No fizz", "Fizzes"]);
+      await pg.click("#pairTop .seg button:has-text('Chert')"); assert.deepEqual(await qs(), ["Broken surface"]); await shot(pg, "pair-look"); await pg.click("#pairTop .seg button:has-text('Calcite')");
+      await pg.click(".apart button:text-is('Fizzes')"); assert.equal(await text(pg, ".apart .sel"), "Fizzes"); assert.equal(await text(pg, ".two>div:first-child .v"), "Mismatch"); await shot(pg, "pair-answered");
+      await pg.click(".two .ph >> nth=1"); assert.equal(await text(pg, "#cmpName"), "Calcite"); await pg.click("#closeCmp"); await pg.click("#closePair");
+      assert.equal(await text(pg, "#sheet h1"), "Calcite"); assert.equal(await text(pg, "#sheet .ans .sel"), "Fizzes");
+      await rank(pg, { "rock.granite": .5, "min.quartz": .3 }); await pg.click("button:text-is('Compare')"); assert.equal(await pg.locator(".apart").count(), 0); assert.ok((await text(pg, ".vs")).includes("Speckled")); assert.deepEqual(pg.errors, []);
+    }],
+    ["every pair of types fits the comparison on a small phone", async () => {
+      const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg);
+      await rank(pg, { "rock.petrified-wood": .4, "min.k-feldspar": .3, "min.chrysocolla": .2 }); await pg.click("button:text-is('Compare')"); await shot(pg, "pair-360");
+      const bad = await pg.evaluate(() => { const ids = Object.keys(S.data.taxa).filter(x => S.data.taxa[x].core), out = [];
+        for (const a of ids) for (const b of ids) if (a !== b) { S.pair = { ...S.pair, a, b, others: [b] }; renderPair();
+          if (pair.scrollWidth > innerWidth || [...pair.querySelectorAll(".ans button,.two b,.vs dd,.vs dt")].some(x => x.scrollWidth > x.clientWidth)) out.push(a + "/" + b); } return out; });
+      assert.deepEqual(bad, []); assert.deepEqual(pg.errors, []);
+    }],
+    ["a scan that was not saved stays under Recent until it is saved or deleted", async () => {
+      const pg = await open(), recent = () => pg.evaluate(async () => (await REC.all()).length); await query(pg, 0); await photo(pg);
+      await rank(pg, { "min.quartz": .5, "min.calcite": .4 }); await tap(pg, "Vinegar", "Fizzes"); await pg.click("#closeRes"); await pg.waitForSelector("#cam.on");
+      await pg.waitForFunction(async () => { const [r] = await REC.all(); return r && r.tests.acid === "fizz"; });
+      await reopen(pg); assert.deepEqual(await titles(pg), []); assert.equal(await pg.isVisible("#empty"), true); await view(pg, "Recent"); assert.deepEqual(await titles(pg), ["Calcite"]); await shot(pg, "recent");
+      await pg.click(".item"); assert.equal(await pg.locator(".find").count(), 0); assert.equal(await pg.isVisible("#fav"), false); await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); assert.equal(await shown(pg), "1");
+      await pg.click(".item"); await pg.click("#delItem"); await pg.waitForSelector("#empty", { state: "visible" }); await pg.click("#toast button"); await pg.waitForSelector(".item"); await pg.waitForFunction(async () => await REC.count() === 1);
+      await pg.click(".item"); await pg.click("#save"); await pg.waitForSelector("#col.on"); assert.equal(await shown(pg), "0"); await view(pg, "All"); assert.deepEqual(await titles(pg), ["Calcite"]); await pg.waitForFunction(async () => await REC.count() === 0);
+      await pg.click("#closeCol"); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.waitForSelector("#cam.on"); await pg.waitForFunction(async () => await REC.count() === 0 && await COL.count() === 2);
+      await pg.setInputFiles("#fileAny", await png(pg, "teal")); await pg.waitForSelector("#res.on"); assert.equal(await text(pg, "#sheet h1"), "Retake"); assert.equal(await pg.isVisible("#share"), false); assert.equal(await recent(), 0);
+      await pg.evaluate(async o => { for (let i = 0; i < 33; i++) await keepRecent({ ...o, id: "r" + i, at: new Date(1.7e12 + i * 1000).toISOString() }); }, legacy(1));
+      assert.equal(await recent(), 30); assert.deepEqual(await pg.evaluate(() => [S.recent.length, S.recent[0].id, S.recent[29].id]), [30, "r32", "r3"]); assert.deepEqual(pg.errors, []);
+    }],
+    ["the collection is sorted and shows favorites", async () => {
+      const pg = await open(), mk = (n, taxon, find) => ({ ...legacy(n), candidates: [{ taxon, p: .8 }], find });
+      await pg.evaluate(async o => { await colReady; for (const r of o) await keep(r); }, [mk(1, "min.quartz", { place: "Zagreb" }), mk(2, "min.azurite"), mk(3, "min.pyrite", { place: "Ajdovščina" })]);
+      const by = async v => { await pg.selectOption("#colSort", v); return titles(pg); };
+      await pg.click("#openCol"); assert.deepEqual(await titles(pg), ["Pyrite", "Azurite", "Quartz"]); assert.deepEqual(await by("old"), ["Quartz", "Azurite", "Pyrite"]); assert.deepEqual(await by("name"), ["Azurite", "Pyrite", "Quartz"]); assert.deepEqual(await by("place"), ["Pyrite", "Quartz", "Azurite"]);
+      await pg.click(".item:has-text('Quartz')"); await pg.click("#fav"); await stored(pg, async () => (await COL.all()).filter(x => x.fav).length === 1); await shot(pg, "favorite"); await pg.click("#closeRes");
+      await pg.waitForSelector("#col.on"); assert.equal(await pg.locator(".item .mark").count(), 1); await shot(pg, "collection-sorted"); await view(pg, "Favorites"); assert.deepEqual(await titles(pg), ["Quartz"]);
+      await reopen(pg); assert.equal(await pg.inputValue("#colSort"), "place"); assert.deepEqual(await titles(pg), ["Pyrite", "Quartz", "Azurite"]);
+      await pg.click(".item:has-text('Quartz')"); await pg.click("#fav"); await stored(pg, async () => !(await COL.all()).some(x => x.fav)); assert.deepEqual(pg.errors, []);
+    }],
+    ["the collection's controls fit a small phone", async () => {
+      const pg = await open({ size: { width: 360, height: 560 } }); await pg.evaluate(async o => { await colReady; S.items = Array.from({ length: 1234 }, (_, i) => ({ ...o, id: "x" + i, fav: i < 200 })); }, legacy(1));
+      await pg.click("#openCol"); await shot(pg, "collection-360");
+      assert.ok(await pg.evaluate(() => col.scrollWidth <= innerWidth && colQ.clientWidth > 120 && [...document.querySelectorAll("#colKind button")].every(b => b.scrollWidth <= b.clientWidth)));
+    }],
+    ["the catalog marks the types you have", async () => {
+      const pg = await open({ size: { width: 360, height: 560 } }), mk = (n, x) => ({ ...legacy(n), ...x });
+      await pg.evaluate(async o => { await colReady; for (const r of o) await keep(r); }, [mk(1, {}), mk(2, {}), mk(3, { truth: "rock.obsidian" }), mk(4, { truth: "other", other: "Quartz thing" }), mk(5, { status: "unknown", candidates: [{ taxon: "min.gypsum", p: .3 }] })]);
+      await pg.click("#openCat"); await pg.waitForSelector("#cat.on"); assert.equal(await pg.locator("#catGrid .mark").count(), 2); assert.equal(await text(pg, "#catHave"), "Have it 2");
+      await pg.click("#catHave"); assert.deepEqual(await pg.$$eval("#catGrid .t", t => t.map(x => x.textContent)), ["Obsidian", "Pyrite"]); await shot(pg, "have-360"); assert.ok(await pg.evaluate(() => cat.scrollWidth <= innerWidth));
+      await pg.click("#catGrid .tile:has-text('Pyrite')"); assert.ok(await pg.isVisible("#typeSheet .chip:text-is('Have it')")); await pg.click("#closeType"); await pg.click("#catHave"); assert.ok(await pg.locator("#catGrid .tile").count() > 200); assert.deepEqual(pg.errors, []);
+    }],
+    ["a find is shared as one picture, with the place only when asked for", async () => {
+      const pg = await open({ size: { width: 360, height: 560 }, init: () => {
+        window.__text = []; const real = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { window.__text.push(t); return real.call(this, t, ...a); };
+        navigator.canShare = () => true; navigator.share = async d => { if (!navigator.userActivation.isActive) throw new Error("no tap"); window.__shared = d.files[0]; if (!window.__ok) throw new DOMException("", "AbortError"); }; } });
+      const drawn = async fn => { await pg.evaluate(() => { window.__text = []; }); await fn(); await pg.waitForFunction(() => isOn("give") && !giveGo.disabled && giveImg.complete && giveImg.naturalWidth); return (await pg.evaluate(() => window.__text)).join("|"); };
+      await query(pg, 0); await photo(pg); let t = await drawn(() => pg.click("#share")); assert.ok(t.includes(await text(pg, "#sheet h1")) && t.includes("Likely")); assert.equal(await pg.isVisible("#givePlace"), false); await pg.click("#closeGive");
+      await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); for (const [k, v] of Object.entries(FIND)) await field(pg, k).fill(v);
+      t = await drawn(() => pg.click("#share")); assert.ok(t.includes("6 × 4 × 3 cm")); for (const x of ["Đurđevac", "€12", "oak"]) assert.ok(!t.includes(x), x);
+      t = await drawn(() => pg.click("#placeSw")); assert.ok(t.includes("Đurđevac")); await shot(pg, "share-360"); assert.ok(await pg.evaluate(() => giveRow.getBoundingClientRect().bottom <= innerHeight && document.querySelector("#give .panel").getBoundingClientRect().top >= 0));
+      await pg.click("#giveGo"); await pg.waitForFunction(() => window.__shared); assert.equal(await pg.isVisible("#give"), true);  // cancelled: still there
+      await pg.evaluate(() => { window.__ok = 1; }); await pg.click("#giveGo"); await pg.waitForSelector("#give", { state: "hidden" }); assert.match(await pg.evaluate(() => window.__shared.name), /^rockid-[a-z-]+\.jpg$/);
+      if (shots) fs.writeFileSync(path.join(shots, "card.jpg"), Buffer.from(await pg.evaluate(async () => { const b = new Uint8Array(await window.__shared.arrayBuffer()); let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s); }), "base64"));
+      assert.deepEqual(pg.errors, []);
     }],
     ["nothing is wider than a small phone", async () => {
       const pg = await open({ size: { width: 360, height: 560 } }); await query(pg, 0); await photo(pg); await shot(pg, "result-360");
