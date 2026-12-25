@@ -409,7 +409,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     }],
     ["confidence is a word, never a percentage", async () => {
       const pg = await open(); await query(pg, 0); await photo(pg); assert.equal(await verdict(pg), "Likely"); assert.ok(!(await text(pg, "#sheet")).includes("%"));
-      const base = { "min.pyrite": .43, "min.quartz": .2, "min.calcite": .15 };
+      const base = { "min.pyrite": .43, "min.quartz": .25, "min.calcite": .15 };
       await rank(pg, base); assert.equal(await verdict(pg), "Unsure");
       await pg.evaluate(() => { S.current.status = "identified"; renderResult(); }); assert.equal(await verdict(pg), "Likely");  // the 43% pyrite
       assert.deepEqual(await pg.$$eval(".alt span:last-child", b => b.map(x => x.textContent)), ["Best match", "2nd match", "3rd match"]);
