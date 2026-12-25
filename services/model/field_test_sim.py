@@ -1,6 +1,6 @@
 """How much could the field tests help?  python -m services.model.field_test_sim results/FIELD_TESTS.md
 
-Every reference photo is ranked against the photos of all other photographers, as a new phone photo would
+Every reference photo with a known photographer is ranked against the photos of all other photographers, as a new phone photo would
 be. Then a person answers the tests as packages/taxonomy/field_tests.csv expects for the true type, and gives
 a wrong answer in a set share of cases. This is a simulation on reference photos: it shows what the ranking
 does with such answers, not how well people do the tests. No challenge or OOD photo is read."""
@@ -34,6 +34,8 @@ def rankings() -> dict:
 
     cases = []
     for q, item in enumerate(items):
+        if item.asset_id not in by:  # an uploaded photo: its photographer is unknown, so their other photos cannot be left out
+            continue
         other = (author != author[q]) & (specimen != specimen[q])
         row = np.where(other, sims[q], -np.inf)
         found = near(row)

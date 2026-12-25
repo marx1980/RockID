@@ -19,7 +19,7 @@ def test_app_data_is_current_and_valid():
     assert check(data) == []
     assert json.loads((ROOT / "app/data.json").read_text()) == data
     core = [t for t in data["taxa"].values() if t.get("core")]
-    assert len(core) == 25 and all(t["hardness"] and t["makeup"] for t in core)
+    assert len(core) == 29 and all(t["hardness"] and t["makeup"] for t in core)
 
 
 def test_live_model_holds_exactly_the_released_types():

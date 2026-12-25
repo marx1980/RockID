@@ -24,9 +24,9 @@ rock.andesite,Andesite,ROCK,rock_type,dark_fine_grained,igneous.volcanic.interme
 rock.trachyte,Trachyte,ROCK,rock_type,fine_light,igneous.volcanic.intermediate,,,,,,Rough surface|Pale grey|Feldspar laths
 rock.phonolite,Phonolite,ROCK,rock_type,fine_light,igneous.volcanic.intermediate,,,,,,Rings when struck|Grey green|Fine grained
 rock.tephrite,Tephrite,ROCK,rock_type,dark_fine_grained,igneous.volcanic.mafic,,,,,,Dark fine grained|Alkaline lava
-rock.obsidian,Obsidian,ROCK,rock_type,volcanic_glass,igneous.volcanic.glass,,,,,,Black glass|Conchoidal fracture|Sharp edges
-rock.pumice,Pumice,ROCK,rock_type,volcanic_froth,igneous.volcanic.pyroclastic,,,,,,Light foam-like|Floats on water|Pale grey
-rock.scoria,Scoria,ROCK,rock_type,volcanic_froth,igneous.volcanic.pyroclastic,,,,,,Dark red or black|Bubbly|Heavier than pumice
+rock.obsidian,Obsidian,ROCK,rock_type,volcanic_glass,igneous.volcanic.glass,Silica-rich volcanic glass,5–5.5,—,—,,Black glass|Conchoidal fracture|Sharp edges
+rock.pumice,Pumice,ROCK,rock_type,volcanic_froth,igneous.volcanic.pyroclastic,Volcanic glass with gas bubbles,5–6,—,—,,Light foam-like|Floats on water|Pale grey
+rock.scoria,Scoria,ROCK,rock_type,volcanic_froth,igneous.volcanic.pyroclastic,Basalt or andesite with gas bubbles,5–6,—,—,,Dark red or black|Bubbly|Heavier than pumice
 rock.tuff,Tuff,ROCK,rock_type,pyroclastic,igneous.volcanic.pyroclastic,,,,,,Compacted ash|Soft|Light coloured with fragments
 rock.ignimbrite,Ignimbrite,ROCK,rock_type,pyroclastic,igneous.volcanic.pyroclastic,,,,,,Welded ash flow|Flattened pumice|Often pink or grey
 rock.volcanic-breccia,Volcanic breccia,ROCK,rock_type,pyroclastic,igneous.volcanic.pyroclastic,,,,,,Angular volcanic fragments|Mixed colours
@@ -40,7 +40,7 @@ rock.mudstone,Mudstone,ROCK,rock_type,clastic,sedimentary.clastic,,,,,,Massive s
 rock.shale,Shale,ROCK,rock_type,clastic,sedimentary.clastic,,,,,,Thin splitting layers|Grey black or red|Soft
 rock.claystone,Claystone,ROCK,rock_type,clastic,sedimentary.clastic,,,,,,Smooth clay|Sticks to tongue|Breaks blocky
 rock.oil-shale,Oil shale,ROCK,rock_type,clastic,sedimentary.organic,,,,,,Brown-black shale|Burns|Smells of oil
-rock.coal,Coal,ROCK,rock_type,organic,sedimentary.organic,,,,,,Black and light|Dull to shiny|Burns
+rock.coal,Coal,ROCK,rock_type,organic,sedimentary.organic,Carbon from buried plants,2–3,—,—,,Black and light|Dull to shiny|Burns
 rock.lignite,Lignite,ROCK,rock_type,organic,sedimentary.organic,,,,,,Brown coal|Plant remains visible|Crumbly
 rock.anthracite,Anthracite,ROCK,rock_type,organic,metamorphic.coal,,,,,,Hard glossy black coal|Conchoidal fracture
 rock.chalk,Chalk,ROCK,rock_type,carbonate,sedimentary.carbonate,,,,,,Soft white|Marks surfaces|Often with flint

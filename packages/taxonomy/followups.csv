@@ -6,3 +6,4 @@ feldspar,Tilted in light,Blue-green flash=min.labradorite|No flash=min.k-feldspa
 mica,Sheet colour,Silvery or clear=min.muscovite|Dark brown or black=min.biotite
 coarse_crystalline,Pattern,Even speckles=rock.granite|Bands=rock.gneiss
 dark_fine_grained,Breaks into,Flat thin sheets=rock.slate|Blocky pieces=rock.basalt
+volcanic_froth,In water,Floats=rock.pumice|Sinks=rock.scoria
