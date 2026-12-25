@@ -35,7 +35,7 @@ jobs:
           node tools/embed/embed.mjs /tmp/reference.csv asset_id app/model/reference
       - name: Pick the typical photo of each type
         run: python -m services.app.pick_photos app/model/reference /tmp/reference.csv app/photos
-      - name: Add the vectors of the uploaded photos (after the pick: they have no picture or credit to show)
+      - name: Add the vectors of the uploaded photos (after the pick, since they have no picture or credit to show)
         run: python -m services.model.private app/model/reference data_manifests/private/uploads_ref
       - name: Calibrate on reference (leave one specimen out)
         run: python -m services.model.evaluate calibrate app/model/reference app/model/config.json results/loso.json
