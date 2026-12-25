@@ -31,3 +31,22 @@ What was tried and left out:
 - kutlayusta/type-of-rocks-and-minerals-dataset (`archive_5_7`): crops of the neelgajare photos and thumbnails about 85 px high. 2,415 thumbnails of 13 types changed no score.
 - floriangeillon/mineral-photos (39,000 crystal photos): 300 per mineral lift hematite from 15% to 42% and lower the rocks; no overall gain.
 - Rhyolite, andesite, schist, shale, porphyry, gabbro, skarn, syenite, serpentinite, breccia and pegmatite stay under 50% even with these photos.
+
+## Choosing the 100 photos by how well they identify others (Marko's idea)
+
+Each photo was scored by the share of its votes that go to the right type when it identifies the others, without credit for photos
+that look like it (similarity 0.85 or more: nine in ten photos by different photographers stay below that), and the best 100 per type were kept.
+Compared with the mean of four random draws, on photos that played no part in the choice (± is the 95% range):
+
+| tested on | photos | right first | in the first three |
+|---|---|---|---|
+| other photos of the same collections | 2,943 | +2.3 ± 0.9 | +0.1 ± 0.7 |
+| same, when look-alikes do count in the score | 2,943 | +1.5 ± 0.9 | -0.2 ± 0.7 |
+| archive_6_6, when it was left out | 1,992 | -0.3 ± 0.5 | -0.3 ± 0.4 |
+| November minerals, left out | 715 | -1.1 ± 1.5 | +0.5 ± 1.0 |
+| neelgajare rocks, left out | 236 | +0.3 ± 2.2 | +0.1 ± 2.4 |
+| museum photos | 2,276 | +0.3 ± 0.6 | -0.4 ± 0.5 |
+
+The gain stays inside the collections, so the random draw is kept. Credit only for recognising photos of another collection, a set
+that is as varied as possible, and a set chosen photo by photo for what each adds did no better either. Taking every good photo
+shows the same pattern: +4.8 right first within the collections, -1.3 on archive_6_6 when it was left out.
