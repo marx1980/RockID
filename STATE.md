@@ -174,3 +174,11 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - The app asks the browser to keep its storage. The collection shows "n not backed up" once the last backup, or the first find without one, is 30 days old and something changed since. Later hides it for 7 days.
 - Label searches all catalog types; a name that fits none is kept as typed. Your name is now the title of the find, with that type's facts. Tapping the chosen name again takes it back.
 - Label exports can now hold catalog types outside the model. own_photos adds them to reference.csv; build-model still reads only released types.
+
+## Confidence words, compare, recent scans, favorites, share (2026-12-25)
+- `verdict` in app/index.html gives "Likely", "Unsure" or "No match"; no percentage is shown. Likely = the model's own "identified", or a share of 0.6 after field tests, and no test that disagrees. 0.6 comes from the field-test simulation: 79-86% right with one answer in ten wrong, 74% with one in five.
+- Compare on the result screen shows two of the matches with every test whose answers never overlap (`apart` in app/fieldtests.mjs). 53 of the 300 pairs of live types have no such test (granite and quartz, for example); they get the differences only.
+- Scans that were not saved are under Collection > Recent, the last 30, in their own IndexedDB (`rockid-recent`). They are not in the backup. Saving a scan moves it to the collection.
+- A favorite is `fav` on the find, so it is in the backup. The sort order is kept in localStorage.
+- "Have it" in the catalog comes from the names of the saved finds (`itemType`), also when the app was unsure.
+- Share draws one picture on the phone: photo, name, class, date, size. Place only with the switch on; GPS, price and notes never.

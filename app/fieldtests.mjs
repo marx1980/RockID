@@ -47,6 +47,14 @@ export function conflicts(data, taxon, answers) {
   return answered(data, answers).filter(t => { const can = expected(data, t, taxon); return can && !can.includes(answers[t.id]); });
 }
 
+/** The tests that tell two types apart: no answer fits both. `can` holds the answers of each. Looking comes before tools. */
+export function apart(data, a, b) {
+  const group = data.taxa[a] && data.taxa[a].group, same = group && data.taxa[b] && data.taxa[b].group === group;
+  return testsFor(data, same ? [group] : []).map(t => ({ ...t, can: [expected(data, t, a), expected(data, t, b)] }))
+    .filter(t => t.can[0] && t.can[1] && !t.can[0].some(x => t.can[1].includes(x)))
+    .sort((x, y) => y.id.startsWith("look:") - x.id.startsWith("look:"));
+}
+
 const entropy = ps => -ps.reduce((s, p) => s + (p > 0 ? p * Math.log2(p) : 0), 0);
 
 // The open test that is expected to settle the most, or null when none would settle much.

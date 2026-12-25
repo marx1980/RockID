@@ -52,6 +52,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #res.on{display:block}
 #hero{position:relative;height:34vh;background:#000}
 #hero img{width:100%;height:100%;object-fit:cover}
+.tools{display:flex;gap:8px}
+#fav[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
 .heroTop{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 10px) 16px 0;display:flex;justify-content:space-between}
 #sheet{position:relative;margin-top:-22px;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(var(--sb) + 110px);min-height:60vh}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -60,9 +62,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip.ok{color:var(--ok);border-color:rgba(56,193,114,.5)}
 .chip.bad{color:var(--bad);border-color:rgba(229,83,75,.5)}
 h1{font-size:30px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.01em}
-.conf{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:14px}
-.bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc)}
+.name{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 6px}
+.name h1{margin:0;min-width:0;overflow-wrap:anywhere}
+.v{font-size:16px;font-weight:600;white-space:nowrap}
+.v.ok{color:var(--ok)!important}.v.warn{color:var(--warn)!important}.v.bad{color:var(--bad)!important}.v.none{color:var(--dim)!important}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:26px 0 10px;font-weight:600}
 .alts{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .alts::-webkit-scrollbar{display:none}
@@ -74,6 +77,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 .alt.sel{border-color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .h2row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.h2row span{font-size:15px;letter-spacing:0;text-transform:none;color:var(--text)}
+.h2row button{margin:-12px 0;padding:0;min-height:40px;font-size:15px;font-weight:600;letter-spacing:0;color:var(--acc)}
 .tests{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .test{grid-column:span 2}.test.half{grid-column:span 1}
 .q{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;font-weight:600}.q span{color:var(--acc);font-weight:400}
@@ -115,33 +119,61 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)
 #cmp.mine figcaption,#cmp.mine #cmpBy,#cmp:not(.mine) #delShot{display:none}
 #cmpTop{position:absolute;left:16px;right:16px;display:flex;justify-content:space-between;top:calc(var(--st) + 10px);z-index:1}
 #cmpBy{padding:12px 16px calc(var(--sb) + 12px);font-size:13px;color:var(--dim);text-align:center;text-decoration:none}
+/* two candidates side by side */
+#pair{position:fixed;inset:0;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;z-index:8;padding:0 16px calc(var(--sb) + 24px)}
+#pair.on{display:block}
+#pairTop{position:sticky;top:0;z-index:1;margin:0 -16px;padding:calc(var(--st) + 10px) 16px 10px;display:flex;gap:8px;align-items:center;background:var(--bg)}
+#pairTop .round{background:var(--card);flex:none}
+#pairTop>b{padding-left:4px;font-size:17px}
+#pairTop .seg{flex:1;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#pairTop .seg button{height:48px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.two .ph{display:block;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:0}
+.two .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.two b{display:block;margin-top:8px;font-size:18px;line-height:22px}
+.two .v{display:block;min-height:20px;font-size:14px;line-height:20px}
+.apart{row-gap:8px}
+.apart .q{grid-column:span 2;margin:0}.apart .q:not(:first-child){margin-top:10px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;font-size:15px}
+.vs dt{color:var(--dim);font-size:13px;line-height:20px;text-align:center}
+.vs dd{overflow-wrap:anywhere}.vs dd:nth-child(3n){text-align:right}.vs dd div+div{margin-top:4px}
+/* picture card of a find */
+#give{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:9}
+#give.on{display:flex}
+#give .panel{width:100%;max-height:calc(100% - var(--st) - 24px);display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px calc(var(--sb) + 16px)}
+#giveImg{display:block;min-height:0;flex:0 1 auto;max-width:100%;max-height:60vh;margin:0 auto;object-fit:contain;border-radius:14px}
+#givePlace[hidden]{display:none}
+#giveRow{display:flex;gap:10px}#giveRow button{flex:1;height:54px;border-radius:16px;font-weight:600}#giveRow .secondary{background:var(--bg)}#giveRow button:disabled{opacity:.5}
 /* collection */
 #col{background:var(--bg)}
-#colTop{padding:calc(var(--st) + 10px) 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-#colTop .round{background:var(--card)}
+#colSort{height:48px;padding:0 30px 0 14px;border-radius:14px;border:1px solid var(--line);color:inherit;font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e96a3' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/16px}
 #grid{flex:1;overflow-y:auto;padding:12px 12px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}
 @media(min-width:700px){#grid{grid-template-columns:repeat(4,1fr)}}
 .item{display:flex;flex-direction:column;padding:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left}
 .item[hidden]{display:none}
 .item .ph{width:100%;position:relative;padding-top:100%}
 .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .mark,.item .mark{position:absolute;right:6px;top:6px;width:24px;height:24px;padding:5px;border-radius:50%;background:rgba(0,0,0,.6);color:var(--acc)}
+.mark svg{display:block;width:14px;height:14px}
 .item div.t{padding:10px 12px}.item b{display:block}.item span{display:block;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 #empty,#colNone{display:none;flex:1;align-items:center;justify-content:center;color:var(--dim)}
 /* catalog */
 #cat{background:var(--bg)}
-#catTop{padding:calc(var(--st) + 10px) 12px 10px;display:grid;grid-template-columns:48px 1fr;gap:10px 8px;border-bottom:1px solid var(--line)}
-#catTop .round{background:var(--card)}
-#colQ{flex:1}
+#catTop,#colTop{padding:calc(var(--st) + 10px) 12px 10px;display:grid;grid-template-columns:48px 1fr auto;gap:10px 8px;border-bottom:1px solid var(--line)}
+#catTop .round,#colTop .round{background:var(--card)}
 #catQ,#colQ{min-width:0;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;padding:0 14px;font:inherit;-webkit-appearance:none;appearance:none}
 #catQ::placeholder,#colQ::placeholder{color:var(--dim)}
-#catKind{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#catKind button{height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap}
-#catKind button span{color:var(--dim)}
-#catKind button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#catKind,#colKind{grid-column:span 3}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button,#catHave{height:40px;padding:0 4px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#catHave{height:48px;padding:0 12px;border-radius:14px}
+.seg button span,#catHave span{color:var(--dim)}
+.seg button[aria-pressed=true],#catHave[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 #catGrid{flex:1;overflow-y:auto;padding:10px 10px calc(var(--sb) + 20px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:max-content;gap:8px;align-content:start}
 @media(min-width:700px){#catGrid{grid-template-columns:repeat(6,1fr)}}
 .tile{padding:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column}
-.tile .ph{display:block;width:100%;aspect-ratio:1;background:var(--line)}
+.tile .ph{display:block;position:relative;width:100%;aspect-ratio:1;background:var(--line)}
 .tile img{display:block;width:100%;height:100%;object-fit:cover}
 .tile .t{flex:1;width:100%;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:5px 2px;font-size:13px;line-height:17px}
 .alts .tile{flex:0 0 112px}
@@ -219,7 +251,7 @@ input[type=file]{display:none}
   <div id="hero"><img id="heroImg" alt="">
     <div class="heroTop">
       <button class="round" id="closeRes" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <button class="round" id="delItem" aria-label="Delete" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      <div class="tools"><button class="round" id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg></button><button class="round" id="fav" aria-label="Favorite"></button><button class="round" id="delItem" aria-label="Delete" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
     </div>
   </div>
   <div id="sheet"></div>
@@ -233,8 +265,16 @@ input[type=file]{display:none}
   <a id="cmpBy" target="_blank" rel="noopener"></a>
 </div>
 
+<div id="pair"><div id="pairTop"><button class="round" id="closePair" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="pairBody"></div></div>
+
+<div id="give"><div class="panel"><img id="giveImg" alt="">
+  <div class="row" id="givePlace"><span>Show place</span><button class="switch" id="placeSw" role="switch" aria-checked="false" aria-label="Show place"></button></div>
+  <div id="giveRow"><button class="secondary" id="closeGive">Cancel</button><button class="primary" id="giveGo">Share</button></div></div></div>
+
 <section class="screen" id="col">
-  <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><input id="colQ" type="search" placeholder="Search collection" aria-label="Search collection" enterkeyhint="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><span id="colCount" style="color:var(--dim)"></span></div>
+  <div id="colTop"><button class="round" id="closeCol" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button><input id="colQ" type="search" placeholder="Search" aria-label="Search collection" enterkeyhint="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false">
+    <select id="colSort" aria-label="Sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="name">Name</option><option value="place">Place</option></select>
+    <div id="colKind" class="seg"></div></div>
   <div id="colBack" hidden><span></span><button class="secondary" id="backLater">Later</button><button class="primary" id="backNow">Back up</button></div>
   <div id="grid"></div><div id="empty">Empty</div><div id="colNone">Nothing found</div>
 </section>
@@ -242,7 +282,7 @@ input[type=file]{display:none}
 <section class="screen" id="cat">
   <div id="catTop"><button class="round" id="closeCat" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5 8 12l7 7"/></svg></button>
     <input id="catQ" type="search" placeholder="Search" aria-label="Search" enterkeyhint="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false">
-    <div id="catKind"></div></div>
+    <button id="catHave" aria-pressed="false"></button><div id="catKind" class="seg"></div></div>
   <div id="catGrid"></div><div id="catNone">Nothing found</div>
 </section>
 
@@ -270,8 +310,8 @@ input[type=file]{display:none}
 "use strict";
 const $=id=>document.getElementById(id);
 const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const K={col:"rockid.collection.v1",demo:"rockid.demo.v1",back:"rockid.backup.v1",later:"rockid.backup-later.v1"};
-const S={data:null,stream:null,track:null,torch:false,current:null,fromCol:null,items:[],demo:store.get(K.demo,false)};
+const K={col:"rockid.collection.v1",demo:"rockid.demo.v1",back:"rockid.backup.v1",later:"rockid.backup-later.v1",sort:"rockid.sort.v1"};
+const S={data:null,stream:null,track:null,torch:false,current:null,fromCol:null,fromList:false,items:[],recent:[],view:"",demo:store.get(K.demo,false)};
 const ISSUE={too_small:"Too small",blurry:"Blurry",too_dark:"Too dark",too_bright:"Too bright",clipped_exposure:"Glare"};
 
 function toast(m,action,fn){const t=$("toast");t.textContent=m;t.style.display="block";
@@ -368,7 +408,7 @@ let scanning=0;  // going back while a photo is looked at drops it
 async function analyzeNow(canvas){
   const my=++scanning;
   const url=canvas.toDataURL("image/jpeg",.9);
-  $("scanImg").src=url;$("scanPct").textContent="";show("scan");
+  $("scanImg").src=url;$("scanPct").textContent="";show("scan");$("toast").style.display="none";
   const t0=performance.now();
   const q=quality(canvas);
   const r=q.issues.length?{status:"retake",candidates:[]}:await identify(canvas);
@@ -380,26 +420,43 @@ async function analyzeNow(canvas){
   big.width=Math.round(canvas.width*sb);big.height=Math.round(canvas.height*sb);big.getContext("2d").drawImage(canvas,0,0,big.width,big.height);
   S.current={id:Date.now().toString(36),at:new Date().toISOString(),photo:thumb.toDataURL("image/jpeg",.72),hero:url,big:big.toDataURL("image/jpeg",.88),
     status:r.status,form:r.form||"natural",candidates:r.candidates,prior:r.ranked,tests:{},issues:q.issues,sel:0};
-  S.fromCol=null;renderResult();
+  S.fromCol=null;S.fromList=false;renderResult();keepRecent(S.current);
 }
 
 /* ---------- result ---------- */
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 // A model can name a type that data.json does not describe yet.
 function taxon(id){return S.data.taxa[id]||{name:(id.split(".").pop().replace(/-/g," ")).replace(/^./,c=>c.toUpperCase()),category:id.startsWith("rock.")?"Rock":"Mineral",group:"",class:"",features:[]}}
-function pct(c){return c.p>0?Math.round(c.p*100)+"%":""}
+// How sure the app is of match i, as [word, colour]. "Likely" was right for about 4 of 5 library photos; with one or two tests, 0.6 gives about the same (services/model/field_test_sim).
+function verdict(R,i){
+  if(unnamed(R))return R.status==="unknown"?["No match","none"]:null;
+  const c=R.candidates[i],tested=answers(R).length>0,first=photoRanking(R).reduce((a,b)=>b.p>a.p?b:a);
+  const sure=i===0&&!mismatch(R,c.taxon).length&&((R.status==="identified"||R.status==="demo")&&first.taxon===c.taxon||tested&&c.p>=.6);
+  return sure?["Likely","ok"]:["Unsure","warn"];
+}
+function mismatch(R,id){return S.F&&S.data.tests&&answers(R).length?S.F.conflicts(S.data,id,R.tests):[]}
+function verdictText(v){return el("span","v "+v[1],v[0])}
+function rankWord(i){return i?["2nd","3rd"][i-1]?["2nd","3rd"][i-1]+" match":i+1+"th match":"Best match"}
+function title(sh,name,v){const b=el("div","name");b.append(el("h1",null,name));if(v)b.append(verdictText(v));sh.appendChild(b)}
 function unnamed(R){return !R.candidates.length||(R.status==="unknown"&&!R.answer&&!R.picked)}
 function truthName(R){return R.truth==="other"?R.other:taxon(R.truth).name}
 function itemName(R){return R.truth?truthName(R):R.status==="retake"||unnamed(R)?"Not identified":taxon(R.candidates[R.sel].taxon).name}
+const STAR='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="m12 3.5 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.2 6-.9z"/></svg>',
+  CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="m4 13 5 5L20 6"/></svg>';
 const EXPAND='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
-function openCompare(R,id){const p=S.photos[id];
-  $("cmpMine").src=R.hero||R.photo;$("cmpRef").src="photos/"+p.file;$("cmpName").textContent=taxon(id).name;
+function openCompare(R,id){const p=typePhoto(id);
+  $("cmpMine").src=R.hero||R.photo;$("cmpRef").src=p.src;$("cmpName").textContent=taxon(id).name;
   $("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").className="on"}
 $("closeCmp").onclick=()=>$("cmp").classList.remove("on");
 function altButton(R,a,i,sel){const b=el("button","alt"+(sel?" sel":"")),p=S.photos&&S.photos[a.taxon];
   if(p){const ph=el("span","ph"),im=el("img");im.alt="";im.src="photos/"+p.file;im.onerror=()=>ph.remove();if(sel)ph.innerHTML=EXPAND;ph.prepend(im);b.appendChild(ph)}
-  b.append(el("b",null,taxon(a.taxon).name),el("span",null,pct(a)||"Checked"));
-  b.onclick=()=>{if(sel){if(b.querySelector(".ph"))openCompare(R,a.taxon);return}R.sel=i;R.picked=true;renderResult();if(S.fromCol)persistCurrent()};return b}
+  b.append(el("b",null,taxon(a.taxon).name),...(unnamed(R)?[]:[el("span",null,rankWord(i))]));
+  b.onclick=()=>{if(sel){if(b.querySelector(".ph"))openCompare(R,a.taxon);return}R.sel=i;R.picked=true;renderResult();persistCurrent()};return b}
+function strip(sh,R,name,sel){  // the matches of the photo, with a way to compare two of them
+  const h=el("h2","h2row",name),alts=el("div","alts");
+  if(R.candidates.length>1){const b=el("button",null,"Compare");b.onclick=()=>openPair(R);h.appendChild(b)}
+  R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===sel)));sh.append(h,alts);
+}
 /* ---------- field tests ---------- */
 function groupOf(id){return taxon(id).group}
 function answers(R){return Object.keys(R.tests||{})}
@@ -430,14 +487,14 @@ function testCard(R,c){
     if(t.id===next)q.appendChild(el("span",null,"Try next"));
     for(const a of t.a){const on=(R.tests||{})[t.id]===a.id,b=el("button",on?"sel":"",a.label);b.setAttribute("aria-pressed",on);
       b.onclick=()=>{const y=()=>document.querySelector(".tests").getBoundingClientRect().top,was=y();
-        setAnswer(R,t.id,a.id);renderResult(true);$("res").scrollTop+=y()-was;if(S.fromCol)persistCurrent()};ans.appendChild(b)}
+        setAnswer(R,t.id,a.id);renderResult(true);$("res").scrollTop+=y()-was;persistCurrent()};ans.appendChild(b)}
     box.append(q,ans);card.appendChild(box);
   }
   return card;
 }
 function testSection(sh,R,c){
   const h=el("h2","h2row","Tests"),top=R.candidates[0];
-  if(answers(R).length)h.appendChild(el("span",null,taxon(top.taxon).name+" "+pct(top)));
+  if(answers(R).length){const now=el("span",null,taxon(top.taxon).name+" ");now.appendChild(verdictText(verdict(R,0)));h.appendChild(now)}
   sh.append(h,testCard(R,c));
 }
 function chipList(sh,title,list){if(!list||!list.length)return;const c=el("div","chips");for(const x of list)c.appendChild(el("span","chip",x));sh.append(el("h2",null,title),c)}
@@ -450,7 +507,8 @@ function facts(sh,t){
 function renderResult(stay){
   const R=S.current;oldCheck(R);
   $("heroImg").src=R.hero||R.photo;
-  $("delItem").style.display=S.fromCol?"grid":"none";
+  $("delItem").style.display=S.fromList?"grid":"none";$("share").style.display=R.status!=="retake"||R.truth?"grid":"none";
+  $("fav").style.display=S.fromCol?"grid":"none";$("fav").setAttribute("aria-pressed",!!R.fav);
   $("save").style.display=S.fromCol||!(R.candidates.length||R.truth)?"none":"";
   const sh=$("sheet");sh.innerHTML="";
   const chips=el("div","chips");sh.appendChild(chips);
@@ -459,53 +517,114 @@ function renderResult(stay){
   if(R.status!=="retake"&&(R.form==="tumbled"||R.form==="polished"))chips.appendChild(el("span","chip acc",R.form==="tumbled"?"Tumbled":"Polished"));
   if(R.truth){
     if(own){chips.appendChild(el("span","chip",own.category));if(own.class)chips.appendChild(el("span","chip",own.class))}
-    sh.appendChild(el("h1",null,truthName(R)));
+    title(sh,truthName(R));
     if(R.candidates.length){
-      sh.appendChild(el("h2",null,"From the photo"));
-      const alts=el("div","alts");R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));sh.appendChild(alts);
+      strip(sh,R,"From the photo",R.sel);
       if(S.F&&S.data.tests)testSection(sh,R,R.candidates[R.sel]);
     }
     if(own)facts(sh,own);
   }else if(R.status==="retake"){
     for(const i of R.issues)chips.appendChild(el("span","chip bad",ISSUE[i]||i));
-    sh.appendChild(el("h1",null,"Retake"));
+    title(sh,"Retake");
   }else if(unnamed(R)){
-    chips.appendChild(el("span","chip",R.status==="error"?(navigator.onLine?"Model failed":"Offline"):R.status==="unknown"?"Unknown":"No model"));
-    sh.appendChild(el("h1",null,"Not identified"));
-    if(R.candidates.length){
-      sh.appendChild(el("h2",null,"Closest"));
-      const alts=el("div","alts");
-      R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,false)));
-      sh.appendChild(alts);
-    }
+    if(R.status!=="unknown")chips.appendChild(el("span","chip",R.status==="error"?(navigator.onLine?"Model failed":"Offline"):"No model"));
+    title(sh,"Not identified",verdict(R,0));
+    if(R.candidates.length)strip(sh,R,"Closest",-1);
   }else{
-    const c=R.candidates[R.sel],t=taxon(c.taxon),tested=answers(R).length>0,off=tested&&S.F?S.F.conflicts(S.data,c.taxon,R.tests):[];
+    const c=R.candidates[R.sel],t=taxon(c.taxon),off=mismatch(R,c.taxon);
     if(R.status==="demo")chips.appendChild(el("span","chip acc","Demo"));
     if(off.length)chips.appendChild(el("span","chip bad","Mismatch: "+off.map(x=>x.q).join(", ")));
-    else if(tested&&c.p>=.8)chips.appendChild(el("span","chip ok","Checked"));
-    else if(tested?c.p<.5:R.status==="uncertain"||R.status==="unknown")chips.appendChild(el("span","chip acc","Uncertain"));
+    else if(answers(R).length&&c.p>=.8)chips.appendChild(el("span","chip ok","Checked"));
     chips.appendChild(el("span","chip",t.category));
     if(t.class)chips.appendChild(el("span","chip",t.class));
-    sh.appendChild(el("h1",null,t.name));
-    if(pct(c)){
-      const conf=el("div","conf"),bar=el("div","bar"),fill=el("i");fill.style.width=pct(c);bar.appendChild(fill);
-      conf.append(el("span",null,R.sel===0?"Best match":"Alternative"),bar,el("span",null,pct(c)));sh.appendChild(conf);
-    }
-
-    if(R.candidates.length>1||(S.photos&&S.photos[c.taxon])){
-      sh.appendChild(el("h2",null,R.candidates.length>1?"Might also be":"Looks like"));
-      const alts=el("div","alts");
-      R.candidates.forEach((a,i)=>alts.appendChild(altButton(R,a,i,i===R.sel)));
-      sh.appendChild(alts);
-    }
+    title(sh,t.name,verdict(R,R.sel));
+    if(R.candidates.length>1||(S.photos&&S.photos[c.taxon]))strip(sh,R,R.candidates.length>1?"Might also be":"Looks like",R.sel);
     if(S.F&&S.data.tests)testSection(sh,R,c);
     facts(sh,t);
   }
-  if(S.fromCol)(sh.querySelector(".conf")||sh.querySelector("h1")).after(...findCard(R));
+  if(S.fromCol)sh.querySelector(".name").after(...findCard(R));
   show("res");if(!stay)$("res").scrollTop=0;
   for(const n of sh.querySelectorAll("textarea"))fitText(n);
 }
-$("closeRes").onclick=async()=>{if(S.fromCol){await flushFind();openCollection()}else show("cam")};
+$("closeRes").onclick=async()=>{if(S.fromList){await flushFind();openCollection()}else show("cam")};
+
+/* ---------- two candidates side by side, with the tests that tell them apart ---------- */
+function openPair(R){
+  const ids=R.candidates.map(c=>c.taxon),a=ids[unnamed(R)?0:R.sel];
+  S.pair={R,a,b:ids.find(x=>x!==a),others:ids.filter(x=>x!==a)};renderPair();$("pair").classList.add("on");$("pair").scrollTop=0;
+}
+function renderPair(){
+  const {R,a,b,others}=S.pair,two=[a,b],top=$("pairTop"),seg=el("div","seg");while(top.children.length>1)top.lastChild.remove();
+  if(others.length>1){for(const x of others){const n=el("button",null,taxon(x).name);n.setAttribute("aria-pressed",x===b);n.onclick=()=>{S.pair.b=x;renderPair()};seg.appendChild(n)}top.appendChild(seg)}
+  else top.appendChild(el("b",null,"Compare"));
+  const heads=el("div","two"),out=[heads];
+  for(const id of two){
+    const box=el("div"),ph=el("button","ph"),p=typePhoto(id),i=R.candidates.findIndex(c=>c.taxon===id);ph.setAttribute("aria-label",taxon(id).name);
+    if(p){const im=el("img");im.alt="";im.src=p.src;im.onerror=()=>{im.remove();ph.disabled=true};ph.appendChild(im);ph.onclick=()=>openCompare(R,id)}else ph.disabled=true;
+    const v=unnamed(R)?["","none"]:mismatch(R,id).length?["Mismatch","bad"]:i===0?verdict(R,0):[i>0?rankWord(i):"","none"];
+    box.append(ph,el("b",null,taxon(id).name),verdictText(v));heads.appendChild(box);
+  }
+  const tests=S.F&&S.data.tests?S.F.apart(S.data,a,b):[];
+  if(tests.length){
+    const card=el("div","card two apart");
+    for(const t of tests){
+      const now=(R.tests||{})[t.id],q=el("div","q",t.q),given=t.a.find(x=>x.id===now);card.appendChild(q);
+      if(given&&!t.can.some(c=>c.includes(now)))q.appendChild(el("span",null,given.label));  // the answer given fits neither
+      for(const can of t.can){const ans=el("div","ans");
+        for(const x of t.a.filter(x=>can.includes(x.id))){const n=el("button",x.id===now?"sel":"",x.label);n.setAttribute("aria-pressed",x.id===now);
+          n.onclick=()=>{setAnswer(R,t.id,x.id);renderResult(true);renderPair();persistCurrent()};ans.appendChild(n)}
+        card.appendChild(ans)}
+    }
+    out.push(el("h2",null,"Tell apart"),card);
+  }
+  const A=taxon(a),B=taxon(b),dl=el("dl","vs card"),val=v=>!v||v==="—"?[]:[].concat(v);
+  for(const [name,x,y] of [["Hardness",A.hardness,B.hardness],["Streak",A.streak,B.streak],["Luster",A.luster,B.luster],["Class",A.class,B.class],["Features",A.features,B.features]]){
+    const l=val(x),r=val(y);if(!l.length||!r.length||l.join()===r.join())continue;
+    const cell=v=>{const d=el("dd");for(const line of v)d.appendChild(el("div",null,line));return d};dl.append(cell(l),el("dt",null,name),cell(r))}
+  if(dl.children.length)out.push(el("h2",null,"Differences"),dl);
+  $("pairBody").replaceChildren(...out);
+}
+$("closePair").onclick=()=>$("pair").classList.remove("on");
+
+/* ---------- a find as one picture, to send to someone ---------- */
+const CARD={file:null,url:"",turn:0};
+function textLines(x,text,width,most){  // breaks at spaces; what is left over ends in an ellipsis
+  const out=[];let line="";
+  for(const w of text.split(/\s+/)){const next=line?line+" "+w:w;if(!line||x.measureText(next).width<=width)line=next;else{out.push(line);line=w}}
+  out.push(line);if(out.length>most)out.splice(most-1,out.length,out.slice(most-1).join(" "));
+  return out.map(l=>{if(x.measureText(l).width<=width)return l;const c=[...l];while(c.length&&x.measureText(c.join("")+"…").width>width)c.pop();return c.join("").trimEnd()+"…"});
+}
+async function drawCard(R,withPlace){
+  const im=new Image();im.src=R.hero||R.photo;await im.decode();
+  const W=Math.min(1080,Math.max(720,im.naturalWidth)),u=W/360,pad=18*u,ratio=Math.min(1.25,Math.max(.5,im.naturalHeight/im.naturalWidth)),H=Math.round(W*ratio);
+  const c=document.createElement("canvas"),x=c.getContext("2d"),font=(px,w)=>{x.font=`${w} ${px*u}px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif`};
+  const id=itemType(R),t=id?taxon(id):{},f=R.find||{},v=R.truth||unnamed(R)?null:verdict(R,R.sel);
+  font(16,600);const vw=v?x.measureText(v[0]).width+12*u:0;
+  font(26,700);const name=textLines(x,itemName(R),W-2*pad-vw,2);
+  font(15,400);const rest=[[t.category,t.class],[dayText(R,{dateStyle:"long"}),f.size],[withPlace&&f.place]].map(l=>l.filter(Boolean).join(" · ")).filter(Boolean).flatMap(l=>textLines(x,l,W-2*pad,2));
+  c.width=W;c.height=Math.round(H+pad*2+name.length*31*u+rest.length*22*u);
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  x.fillStyle=css("--card");x.fillRect(0,0,W,c.height);
+  const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=W/s,h=H/s;x.drawImage(im,(im.naturalWidth-w)/2,(im.naturalHeight-h)/2,w,h,0,0,W,H);
+  let y=H+pad+24*u;x.fillStyle=css("--text");font(26,700);
+  if(v){font(16,600);x.fillStyle=css("--"+v[1]);x.textAlign="right";x.fillText(v[0],W-pad,y);x.textAlign="left";font(26,700);x.fillStyle=css("--text")}
+  for(const l of name){x.fillText(l,pad,y);y+=31*u}
+  y-=3*u;font(15,400);x.fillStyle=css("--dim");for(const l of rest){x.fillText(l,pad,y);y+=22*u}
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.9)),slug=itemName(R).normalize("NFD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return new File([blob],"rockid-"+(slug||"find")+".jpg",{type:"image/jpeg"});
+}
+async function showCard(){
+  const my=++CARD.turn,R=S.current;$("giveGo").disabled=true;  // drawn before the tap on Share: the phone opens its share sheet only right after a tap
+  try{
+    const file=await drawCard(R,$("placeSw").getAttribute("aria-checked")==="true");if(my!==CARD.turn)return;
+    URL.revokeObjectURL(CARD.url);CARD.file=file;$("giveImg").src=CARD.url=URL.createObjectURL(file);$("giveGo").disabled=false;$("give").classList.add("on");
+  }catch(e){console.error(e);toast("Failed")}
+}
+function closeGive(){CARD.turn++;$("give").classList.remove("on")}
+$("share").onclick=()=>{$("placeSw").setAttribute("aria-checked",false);$("givePlace").hidden=!(S.current.find&&S.current.find.place);showCard()};
+$("placeSw").onclick=()=>{$("placeSw").setAttribute("aria-checked",$("placeSw").getAttribute("aria-checked")!=="true");showCard()};
+$("giveGo").onclick=async()=>{if(await giveFile(CARD.file))closeGive()};
+$("closeGive").onclick=closeGive;$("give").onclick=e=>{if(e.target.id==="give")closeGive()};
 
 /* ---------- what you know about a find: place, date, size, price, notes, more photos ---------- */
 const CAM_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>',
@@ -584,16 +703,18 @@ function idb(name,kind){return{db:null,
   put(...recs){return this.tx("readwrite",s=>{for(const r of recs)s.put(r)})},del(...ids){return this.tx("readwrite",s=>{for(const id of ids)s.delete(id)})},
   get(id){return this.tx("readonly",s=>s.get(id))},keys(){return this.tx("readonly",s=>s.getAllKeys())},
   all(){return this.tx("readonly",s=>s.getAll())},count(){return this.tx("readonly",s=>s.count())}}}
-const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items"),PHO=idb("rockid-photos","photos");  // PHO: the further photos of the finds, read only when a find is open
+const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items"),PHO=idb("rockid-photos","photos"),REC=idb("rockid-recent","scans");  // PHO: the further photos of the finds, read only when a find is open; REC: the last scans that were not saved
 const byDate=(a,b)=>{const x=foundOn(a),y=foundOn(b);return x===y?(a.at<b.at?1:-1):x<y?1:-1};
 async function loadCollection(){
   const old=store.get(K.col,[]);  // saved by earlier versions in localStorage, which holds only a few MB
   try{if(old.length){await COL.put(...old);localStorage.removeItem(K.col)}S.items=(await COL.all()).sort(byDate);dropUnusedPhotos().catch(e=>console.error(e))}
   catch(e){console.error(e);S.items=old}
+  try{S.recent=(await REC.all()).sort(byScan)}catch(e){console.error(e)}
   updateBadge();
 }
 async function dropUnusedPhotos(){  // deleted photos stay until the next start, so that a delete can be undone
   const used=new Set(S.items.flatMap(x=>x.photos||[])),gone=(await PHO.keys()).filter(k=>!used.has(k));if(gone.length)await PHO.del(...gone)}
+const RECENT=30,byScan=(a,b)=>a.at<b.at?1:-1;
 const colReady=loadCollection();
 function bare(R){const rec={...R};delete rec.hero;delete rec.big;return rec}
 function storageFailed(e){console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":"Storage failed")}
@@ -602,9 +723,22 @@ async function keep(R){  // add or replace one item
   try{await COL.put(rec)}catch(e){storageFailed(e);return false}
   S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();keepStorage();return true;
 }
-$("save").onclick=async()=>{const R=S.current;if(await keep(R)){toast("Saved","Add details",()=>openItem(R.id));if(S.current===R)show("cam")}};
-function persistCurrent(){return keep(S.current)}
+$("save").onclick=async()=>{const R=S.current;if(await keep(R)){dropRecent(R.id);toast("Saved","Add details",()=>openItem(R.id));if(S.current===R){if(S.fromList)openCollection();else show("cam")}}};
+function persistCurrent(){return S.fromCol?keep(S.current):keepRecent(S.current)}
+async function keepRecent(R){  // the scan as it is now; what could not be saved either (a retake, no model) is not kept
+  await colReady;if(S.items.some(x=>x.id===R.id))return true;  // saved in the meantime
+  if(!R.candidates.length&&!R.truth)return dropRecent(R.id);
+  const rec=bare(R),list=[rec,...S.recent.filter(x=>x.id!==R.id)].sort(byScan),gone=list.splice(RECENT);S.recent=list;
+  try{await REC.put(rec);if(gone.length)await REC.del(...gone.map(x=>x.id));return true}catch(e){storageFailed(e);return false}
+}
+async function dropRecent(id){
+  if(!S.recent.some(x=>x.id===id))return true;S.recent=S.recent.filter(x=>x.id!==id);
+  try{await REC.del(id);return true}catch(e){storageFailed(e);return false}
+}
+$("fav").innerHTML=STAR;
+$("fav").onclick=async()=>{const R=S.current,was=R.fav;R.fav=!was;$("fav").setAttribute("aria-pressed",R.fav);if(!await keep(R)){R.fav=was;$("fav").setAttribute("aria-pressed",!!was)}};
 $("delItem").onclick=async()=>{
+  if(!S.fromCol){const R=S.current;if(await dropRecent(R.id)){openCollection();toast("Deleted","Undo",async()=>{if(await keepRecent(R)&&$("col").classList.contains("on"))openCollection()})}return}
   const rec=S.current;clearTimeout(findTimer);findDirty=null;
   try{await COL.del(rec.id)}catch(e){console.error(e);toast("Storage failed");return}
   S.items=S.items.filter(x=>x.id!==rec.id);updateBadge();openCollection();
@@ -629,7 +763,7 @@ function openPick(){
 }
 async function removeLabel(){
   const R=S.current;try{await LAB.del(R.id)}catch(e){toast("Storage failed");return}
-  delete R.truth;delete R.other;$("pick").classList.remove("on");renderResult();if(!S.fromCol||await persistCurrent())toast("Label removed");
+  delete R.truth;delete R.other;$("pick").classList.remove("on");renderResult();if(await persistCurrent())toast("Label removed");
 }
 async function saveLabel(truth,other){
   const R=S.current;
@@ -638,7 +772,7 @@ async function saveLabel(truth,other){
     predicted:{status:R.status,top:[...(R.prior||R.candidates||[])].filter(c=>c.p>0).sort((a,b)=>b.p-a.p).slice(0,3).map(c=>({taxon:c.taxon,p:Math.round(c.p*1000)/1000}))},
     photo:R.big||R.hero||R.photo})}catch(e){toast("Storage failed");return}
   R.truth=truth||"other";R.other=other||"";$("pick").classList.remove("on");
-  renderResult();if(!S.fromCol||await persistCurrent())toast("Labelled");
+  renderResult();if(await persistCurrent())toast("Labelled");
 }
 $("label").onclick=openPick;
 $("pick").onclick=e=>{if(e.target.id==="pick")$("pick").classList.remove("on")};
@@ -658,33 +792,42 @@ async function refreshLabCount(){try{$("labCount").textContent=await LAB.count()
 
 /* ---------- collection ---------- */
 function updateBadge(){const n=S.items.length,b=$("badge");b.textContent=n;b.style.display=n?"grid":"none"}
-function openItem(id){const it=S.items.find(x=>x.id===id);if(!it)return;S.current={...it,candidates:[...it.candidates]};S.fromCol=true;renderResult()}
+function openItem(id){const own=S.items.find(x=>x.id===id),it=own||S.recent.find(x=>x.id===id);if(!it)return;S.current={...it,candidates:[...it.candidates]};S.fromCol=!!own;S.fromList=true;renderResult()}
 function itemType(it){const c=it.candidates[it.sel],id=it.truth?it.truth:it.status==="retake"||unnamed(it)||!c?null:c.taxon;return id==="other"?null:id}  // null: no type of the taxonomy
 function findTexts(it){  // everything a find can be searched by
   const id=itemType(it),t=id?taxon(id):{},f=it.find||{};
   return[itemName(it),...(t.also||[]),t.category,t.class,f.place,f.size,f.price,f.notes,dayText(it,{dateStyle:"long"})].filter(Boolean);
 }
+const VIEWS=[["","All"],["fav","Favorites"],["recent","Recent"]];
+function viewItems(v){return v==="recent"?S.recent:v?S.items.filter(x=>x.fav):S.items}
+function sorted(items,how){  // by day is how the lists are kept
+  const by=f=>(a,b)=>{const x=f(a),y=f(b);return !x-!y||x.localeCompare(y)};  // without a place: last
+  return how==="old"?[...items].reverse():how==="name"?[...items].sort(by(itemName)):how==="place"?[...items].sort(by(x=>x.find&&x.find.place||"")):items;
+}
+function mark(name,icon){const m=el("span","mark");m.innerHTML=icon;m.setAttribute("role","img");m.setAttribute("aria-label",name);return m}
 function openCollection(){
   if(!S.data){toast("Loading");return}
-  const items=S.listed=S.items,g=$("grid");g.innerHTML="";
-  $("empty").style.display=items.length?"none":"flex";$("colQ").style.visibility=items.length?"":"hidden";
-  for(const it of items){
-    const b=el("button","item"),ph=el("div","ph"),im=el("img");im.src=it.photo;im.alt="";ph.appendChild(im);
+  const g=$("grid"),recent=S.view==="recent";S.listed=sorted(viewItems(S.view),$("colSort").value);g.innerHTML="";
+  $("colQ").style.visibility=$("colSort").style.visibility=S.items.length+S.recent.length?"":"hidden";
+  for(const it of S.listed){
+    const b=el("button","item"),ph=el("div","ph"),im=el("img");im.src=it.photo;im.alt="";ph.appendChild(im);if(it.fav)ph.appendChild(mark("Favorite",STAR.replace('fill="none"','fill="currentColor"').replace("#fff","currentColor")));
     const t=el("div","t");
-    t.append(el("b",null,itemName(it)),el("span",null,dayText(it)));if(it.find&&it.find.place)t.appendChild(el("span",null,it.find.place));
+    t.append(el("b",null,itemName(it)),el("span",null,recent?new Date(it.at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):dayText(it)));if(it.find&&it.find.place)t.appendChild(el("span",null,it.find.place));
     b.append(ph,t);b.onclick=()=>{S.colAt=g.scrollTop;openItem(it.id)};g.appendChild(b);
   }
-  if(items.length)keepStorage();showBackupDue();
+  if(S.items.length)keepStorage();showBackupDue();
   filterCollection();show("col");g.scrollTop=S.colAt||0;loadSearch().then(filterCollection,e=>console.error(e));
 }
 function filterCollection(){
-  const q=$("colQ").value,items=S.listed,tiles=$("grid").children;let n=0;$("colQ").disabled=!CAT.matches;
-  items.forEach((it,i)=>{const on=!CAT.matches||CAT.matches(findTexts(it),q);if(on)n++;tiles[i].hidden=!on});
-  $("colCount").textContent=!items.length?"":n<items.length?n+" / "+items.length:n;
-  $("grid").style.display=n?"grid":"none";$("colNone").style.display=items.length&&!n?"flex":"none";
+  const q=$("colQ").value,fits=it=>!CAT.matches||CAT.matches(findTexts(it),q),tiles=$("grid").children;$("colQ").disabled=!CAT.matches;
+  let n=0;S.listed.forEach((it,i)=>{const on=fits(it);if(on)n++;tiles[i].hidden=!on});
+  $("colKind").replaceChildren(...VIEWS.map(([v,name])=>{const b=el("button",null,name+" ");b.appendChild(el("span",null,viewItems(v).filter(fits).length));b.setAttribute("aria-pressed",v===S.view);b.onclick=()=>{S.view=v;S.colAt=0;openCollection()};return b}));
+  $("grid").style.display=n?"grid":"none";$("empty").style.display=S.listed.length?"none":"flex";$("colNone").style.display=S.listed.length&&!n?"flex":"none";
 }
-$("openCol").onclick=()=>{$("colQ").value="";S.colAt=0;openCollection()};$("closeCol").onclick=()=>show("cam");
+$("openCol").onclick=()=>{$("colQ").value="";S.colAt=0;S.view="";openCollection()};$("closeCol").onclick=()=>show("cam");
 $("colQ").oninput=()=>{filterCollection();$("grid").scrollTop=0};$("colQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+$("colSort").value=store.get(K.sort,"new");if(!$("colSort").value)$("colSort").value="new";
+$("colSort").onchange=()=>{store.set(K.sort,$("colSort").value);S.colAt=0;openCollection()};
 
 /* ---------- backup, restore and spreadsheet of the collection ---------- */
 const loadBackup=()=>import("./backup.mjs");
@@ -745,21 +888,24 @@ $("toSheet").onclick=backJob(async m=>{
 });
 
 /* ---------- catalog: every type of the taxonomy, also those the model does not name ---------- */
-const CAT={photos:null,kind:""};
+const CAT={photos:null,kind:"",have:false};
+function owned(){return new Set(S.items.map(itemType).filter(Boolean))}  // types with a find in the collection
 async function loadSearch(){if(!CAT.search){const m=await import("./catalog.mjs");CAT.search=m.search;CAT.matches=m.matches}}
 // Types the model names have their photo in photos/, the others in catalog/. Small ones for all are in catalog/small/.
 function typePhoto(id){const live=S.photos&&S.photos[id],own=CAT.photos&&CAT.photos[id];return live?{...live,src:"photos/"+live.file}:own&&{...own,src:"catalog/"+own.file}}
-function tile(id,via){
+function tile(id,via,have){
   const b=el("button","tile"),ph=el("span","ph"),p=CAT.photos&&CAT.photos[id],t=el("span","t",taxon(id).name.replace(/^(Meta|Pseudo)(?=\w{8})/,"$1\u00ad"));  // the longest names may only break after the prefix
   if(p){const im=el("img");im.alt="";im.loading="lazy";im.src="catalog/small/"+p.file;im.onerror=()=>im.remove();ph.appendChild(im)}
+  if(have.has(id))ph.appendChild(mark("Have it",CHECK));
   if(via)t.appendChild(el("span",null,via));
   b.append(ph,t);b.onclick=()=>openType(id);return b;
 }
 function renderCatalog(){
-  const found=CAT.search(S.data.taxa,$("catQ").value),of=k=>found.filter(f=>!k||taxon(f.id).category===k),list=of(CAT.kind);
+  const have=owned(),found=CAT.search(S.data.taxa,$("catQ").value),of=(k,own=CAT.have)=>found.filter(f=>(!k||taxon(f.id).category===k)&&(!own||have.has(f.id))),list=of(CAT.kind);
+  $("catHave").replaceChildren("Have it ",el("span",null,of(CAT.kind,true).length));$("catHave").setAttribute("aria-pressed",CAT.have);
   $("catKind").replaceChildren(...[["","All"],["Mineral","Minerals"],["Rock","Rocks"]].map(([k,name])=>{
     const b=el("button",null,name+" ");b.appendChild(el("span",null,of(k).length));b.setAttribute("aria-pressed",k===CAT.kind);b.onclick=()=>{CAT.kind=k;renderCatalog()};return b}));
-  $("catGrid").replaceChildren(...list.map(f=>tile(f.id,f.via)));$("catGrid").scrollTop=0;
+  $("catGrid").replaceChildren(...list.map(f=>tile(f.id,f.via,have)));$("catGrid").scrollTop=0;
   $("catGrid").style.display=list.length?"":"none";$("catNone").style.display=list.length?"none":"flex";
 }
 async function openCatalog(){
@@ -778,12 +924,14 @@ function openType(id){
   im.onclick=$("typeBig").onclick=()=>{$("cmpRef").src=p.src;$("cmpName").textContent=t.name;$("cmpBy").textContent=p.by+" · "+p.license;$("cmpBy").href=p.url;$("cmp").className="on one"};
   sh.replaceChildren(chips,el("h1",null,t.name));
   chips.appendChild(el("span","chip",t.category));if(S.photos&&S.photos[id])chips.appendChild(el("span","chip ok","Photo ID"));
+  const have=owned();if(have.has(id))chips.appendChild(el("span","chip acc","Have it"));
   chipList(sh,"Other names",t.also);facts(sh,t);
   const near=Object.keys(S.data.taxa).filter(x=>x!==id&&t.group&&S.data.taxa[x].group===t.group);
-  if(near.length){const row=el("div","alts");for(const x of near)row.appendChild(tile(x));sh.append(el("h2",null,"Similar"),row)}
+  if(near.length){const row=el("div","alts");for(const x of near)row.appendChild(tile(x,"",have));sh.append(el("h2",null,"Similar"),row)}
   $("type").classList.add("on");$("type").scrollTop=0;
 }
 $("typeBig").innerHTML=EXPAND;
+$("catHave").onclick=()=>{CAT.have=!CAT.have;renderCatalog()};
 $("openCat").onclick=openCatalog;$("closeCat").onclick=()=>show("cam");$("closeType").onclick=()=>$("type").classList.remove("on");
 $("catQ").oninput=renderCatalog;$("catQ").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
 
@@ -814,9 +962,9 @@ async function startOffline(){
 
 /* ---------- the phone's back button: every screen above the camera is one step in the browser's history ---------- */
 const HIST={at:0,busy:false},isOn=id=>$(id).classList.contains("on");
-const LAYERS=[["settings",()=>$("settings").classList.remove("on")],["pick",()=>$("closePick").click()],["cmp",()=>$("closeCmp").click()],["type",()=>$("closeType").click()],
+const LAYERS=[["settings",()=>$("settings").classList.remove("on")],["pick",()=>$("closePick").click()],["cmp",()=>$("closeCmp").click()],["give",closeGive],["pair",()=>$("closePair").click()],["type",()=>$("closeType").click()],
   ["res",()=>$("closeRes").onclick()],["scan",()=>{scanning++;show("cam")}],["col",()=>$("closeCol").click()],["cat",()=>$("closeCat").click()]];  // topmost first
-function depth(){return LAYERS.filter(([id])=>isOn(id)).length+(isOn("res")&&S.fromCol?1:0)}
+function depth(){return LAYERS.filter(([id])=>isOn(id)).length+(isOn("res")&&S.fromList?1:0)}
 function syncHistory(){
   if(HIST.busy)return;const d=depth();
   while(HIST.at<d)history.pushState({d:++HIST.at},"");
