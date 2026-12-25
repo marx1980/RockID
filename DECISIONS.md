@@ -174,3 +174,12 @@ Petrified wood, limonite, labradorite and chrysocolla join the live app although
 - One stored set of files per version, checked by hash, instead of asking the network first: with a weak signal the latter can mix files of two versions. Cost: a new version shows one start later, unless Update is tapped.
 - The file list is made when the site is published, not committed, so it cannot go stale when build-model changes the app's files.
 - The model is stored by transformers.js itself in the browser's cache; the app only checks that it is there.
+
+## 2026-12-25 Uploaded photo collections and four more types (Marko)
+Marko chose to add the good photos of the uploaded Kaggle collections and to release obsidian, pumice, coal and scoria. Live types keep their museum-photo score (68.7% to 68.8% in the first three) and gain on web photos (71.7% to 76.0%); magnetite and limonite lose 15 and 11 points on museum photos, which was part of the choice.
+- At most 100 photos per type, drawn at random: taking every good photo did no better and would make the first download larger still.
+- Vectors only. The pictures were collected from the web without credits, so they are neither stored nor shown, and the typical photo of a type is picked before they are added.
+- The four types are not held to the set D rules, because D has no photos of them. They were tested on web photos of a collection that was left out of the library (74 to 78% in the first three) and stay outside mvp21, as in the release of 2026-12-23.
+- Thresholds are still calibrated on all photos of the library. The uploaded ones look easier there (64% right first against 52%) because photos of one collection resemble each other; calibrating on the others alone gives the same thresholds.
+- The field-test simulation leaves the uploaded photos out as questions: their photographer is unknown.
+- Pumice and scoria get the look check "In water": pumice floats, scoria sinks.

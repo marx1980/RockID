@@ -101,7 +101,7 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - USGS Multimedia Gallery (public domain): `usgs` harvest source (services/ingestion/sources/usgs.py). 59 candidates, 46 flagged as generic renderings that look machine-generated; only 13 look like real photos and about 6 are rocks (granite, marble, sandstone, gneiss). Not reviewed or merged: too small to justify a round. Rejected for the same purpose: Pixabay (its terms bar ML training), Vecteezy and Freepik (attribution-only licences, stock cutouts and vectors), Flickr Commons (mostly historical drawings).
 - MineralImage5k (Fersman Museum photos, Hugging Face copy Nech-C/mineralimage5K-98, labelled MIT on the packaging only): private use. `private-source` workflow downloads it on the runner and commits only vectors and labels (data_manifests/private/, no images or URLs). 98 mineral classes, no biotite, no rocks. As reference (1,186 photos, 11 of our taxa, capped at 120 each) v9 gets worse: A top-1 0.471 to 0.429, B 0.437 to 0.407 (results/compare/dinov2-small-v9-mi5k); k-feldspar and gypsum improve, muscovite, chert, gneiss and limestone fall. Not used as reference.
 - As OOD: 78 other-mineral species, 468 photos split by species into calibration and test (234 each). v9 with shipped thresholds wrongly names 8.5% of calibration and 11% of test photos (26 of 234).
-- Kaggle 7-class mineral set (biotite, bornite, chrysocolla, malachite, muscovite, pyrite, quartz): not fetched; needs a Kaggle token or a zip from Marko.
+- Kaggle 7-class mineral set (biotite, bornite, chrysocolla, malachite, muscovite, pyrite, quartz): reviewed with Marko's other uploads and partly live since 2026-12-25 (see the uploaded photos below).
 
 ## Japanese Geological Survey specimen database (round 10e)
 - Records read from Cultural Japan IIIF manifests (`services/ingestion/gsj_inventory.py`, workflow gsj-inventory): 5,556 items, every manifest states CC BY 4.0; 1,786 rock, 545 mineral, 3,225 fossil/other
@@ -145,9 +145,15 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - Any later merge_round must be given the set D file along with A, B and the OOD sets.
 
 ## Release of four types (2026-12-23)
-- The live app names 25 types: the 21 of mvp21 and petrified wood, limonite, labradorite and chrysocolla.
+- Petrified wood, limonite, labradorite and chrysocolla joined the 21 of mvp21. Four more followed on 2026-12-25 (see the uploaded photos below).
 - To release a type: add it to packages/taxonomy/released.csv, give it a row in field_tests.csv (and a look check in followups.csv if it shares a confusion group), rebuild app/data.json, run build-model.
 - Unknown stones, checked before the release: of 423 photos of things the app does not know (both OOD sets and the 22 other types of set D), the 21-type model and the 25-type model each name 26.
+
+## Uploaded photos and four more types (2026-12-25)
+- The live app names 29 types: the 25 above and obsidian, pumice, coal and scoria. Its library holds 2,960 photos with a picture address and 1,802 uploaded ones as vectors only.
+- `data_manifests/private/uploads_ref.f32/.json`: the 1,802 photos (at most 100 per type, 28 types), reviewed one by one, from four public Kaggle collections. No pictures are stored. build-model appends them after the typical photos are picked, so a match card never shows one.
+- Results in results/uploads/RESULT.md. Unknown-stone sets: three photos (oc0015, oc0022, ot0017) are real pumice and now count as wrong although the answer is right.
+- A test that looks up a library photo by id in reference.csv must skip the uploaded ones (ids starting kg:, hf: or k2:).
 
 ## Rock catalog in the app
 - Catalog button on the camera screen: all 221 types with photo, search (names, other names, class, features, formula) and a Minerals / Rocks filter; `app/catalog.mjs` searches, `packages/taxonomy/aliases.csv` holds the other names. "Photo ID" marks the types the model names.
@@ -167,7 +173,7 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - A new field of a find is in the backup by itself. A new store, or a photo kept outside `photo` and `photos`, has to be added to `pack` and to the restore.
 
 ## Use without signal, back button, reminder, naming (2026-12-24)
-- `app/sw.js` stores the app on the phone at the first visit (about 14 MB; large catalog photos only once seen). `services/app/build_offline.py` fills in its file list with hashes when review-site publishes; in the repo the list is empty and sw.js does nothing. A new file in `app/` is in the list by itself.
+- `app/sw.js` stores the app on the phone at the first visit (about 20 MB; large catalog photos only once seen). `services/app/build_offline.py` fills in its file list with hashes when review-site publishes; in the repo the list is empty and sw.js does nothing. A new file in `app/` is in the list by itself.
 - `app/offline.mjs` then fetches the library and the model (about 28 MB), not by itself on mobile data where the phone tells. Settings > Offline use shows "Ready" or a Download button. It checks the library's files by name: update `LIBRARY` there when the transformers.js version changes.
 - A new version is fetched in the background and used at the next start, or with "Update" on the camera screen.
 - Back button: every screen above the camera is one history step, kept in line with the screens by `syncHistory`. A new screen or overlay needs a line in `LAYERS`.
