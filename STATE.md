@@ -152,7 +152,7 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 ## Uploaded photos and four more types (2026-12-25)
 - The live app names 29 types: the 25 above and obsidian, pumice, coal and scoria. Its library holds 2,960 photos with a picture address and 1,802 uploaded ones as vectors only.
 - `data_manifests/private/uploads_ref.f32/.json`: the 1,802 photos (at most 100 per type, 28 types), reviewed one by one, from four public Kaggle collections. No pictures are stored. build-model appends them after the typical photos are picked, so a match card never shows one.
-- Results in results/uploads/RESULT.md. Unknown-stone sets: three photos (oc0015, oc0022, ot0017) are real pumice and now count as wrong although the answer is right.
+- Results in results/uploads/RESULT.md (model v11). The library was put together from vectors computed earlier, because build-model's run was held up downloading the photos. Unknown-stone sets: three photos (oc0015, oc0022, ot0017) are real pumice and now count as wrong although the answer is right.
 - A test that looks up a library photo by id in reference.csv must skip the uploaded ones (ids starting kg:, hf: or k2:).
 
 ## Rock catalog in the app

@@ -25,6 +25,22 @@ Museum photos per type, types that move by 5 points or more:
 - down: magnetite 50 to 35, limonite 67 to 56, petrified wood 69 to 61, sandstone 63 to 57, K-feldspar 64 to 58, azurite 74 to 69, chert 58 to 53
 - up: pyrite 39 to 50, chrysocolla 72 to 80, slate 9 to 16, limestone 71 to 77
 
+## The model that ships (v11)
+
+2,960 library photos and the 1,802 uploaded ones. Same test vectors for both columns.
+
+| | live before (25 types) | v11 (29 types) |
+|---|---|---|
+| set A, right first / in the first three | 47% / 77% | 45% / 76% |
+| set B, right first / in the first three | 42% / 64% | 44% / 67% |
+| verdict "identified" on A and B, share right | 55 photos, 69% | 51 photos, 71% |
+| polished hold-out, in the first three | 98% | 98% |
+| unknown stones wrongly named (OOD sets, set D without live types) | 26 of 423 | 27 of 423, three of them real pumice |
+
+Put together from image vectors that GitHub had already computed: the live library as it was (build-model run 51420156553) and the 119
+library photos of the four new types (compare-model run 51395203937). Calibration and scores come from the commands of build-model.
+Its own run was held up downloading the 2,960 photos again. The vectors of the 25 types are therefore exactly the ones that were live.
+
 What was tried and left out:
 
 - All 5,530 photos instead of 100 per type: no better.
