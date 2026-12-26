@@ -478,7 +478,7 @@ async function analyzeNow(shot,before){
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 // A model can name a type that data.json does not describe yet.
 function taxon(id){return S.data.taxa[id]||{name:(id.split(".").pop().replace(/-/g," ")).replace(/^./,c=>c.toUpperCase()),category:id.startsWith("rock.")?"Rock":"Mineral",group:"",class:"",features:[]}}
-// How sure the app is of match i, as [word, colour]. "Likely" was right for about 4 of 5 library photos; with one or two tests, 0.6 gives about the same (services/model/field_test_sim).
+// How sure the app is of match i, as [word, colour]. "Likely" was right for about 4 of 5 library photos; with one or two tests, 0.6 gives 9 of 10 (results/FIELD_TESTS.md).
 function verdict(R,i){
   if(unnamed(R))return R.status==="unknown"?["No match","none"]:null;
   const c=R.candidates[i],tested=answers(R).length>0,first=photoRanking(R).reduce((a,b)=>b.p>a.p?b:a);

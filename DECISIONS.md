@@ -199,3 +199,11 @@ Marko: the app is nowhere near useful. The camera sent everything around the fra
 - A photo with a flaw gets an answer and the flaw is shown beside it. Refused photos were identified as well as the others.
 - `no_match` 0.5 instead of 0.654. Accepted cost: types the app does not know are called "No match" in 12 to 20% of cases instead of 52 to 55%; the rest get a wrong name marked "Unsure". "Likely" keeps its old limits.
 - A scan keeps its photo in full size (up to 1600 px). Before, the only copy of a camera photo was 560 px wide.
+
+## 2026-12-26 Classifier trained on all library photos (Marko)
+Marko chose "Train on all photos": the classifier of this app may learn from the CC BY and CC BY-SA photos and from the uploaded ones without a known licence. The rule of 2026-11-13 (reference use, not training) stays for anything else. Right first goes from 48 to 57% on museum photos and from 50 to 61% on web photos.
+- Whether these licences allow training is not settled; it matters more if the app is ever sold. The classifier is a layer of its own beside the photo match, so it can be taken out again.
+- Blended with the photo match, not instead of it: together they do better than either alone.
+- "No match" comes from the classifier's class for other types instead of the similarity limit `no_match`, which is gone. Accepted cost: 5 to 6% of photos of known types get "No match", 12% of stones on the ground.
+- Polished stones are called "Likely" less often (87 to 75%), and are right more often then (78 to 85%).
+- The calibration leaves out the photo's whole collection, not only its stone. Before, "Likely" was right less often on new photos than the calibration said.
