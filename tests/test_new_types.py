@@ -37,6 +37,8 @@ def test_museum_photos_on_commons_count_as_the_museums():
     assert collection_key("Mai Seppel", COMMONS, url) == collection_key("Tiit Hunt", COMMONS, url) == collection_key(museum, museum, "https://e/1")
     assert collection_key("Ivar Leidus", COMMONS, "https://c/File:Epidote.jpg") == "museum:Europeana: Department of Geology, TalTech"
     assert collection_key("Someone Else", COMMONS, "https://c/File:Epidote.jpg") == "person:else someone"
+    minerals, teaching = "Smithsonian NMNH Mineral Sciences", "Smithsonian NMNH Education and Outreach"
+    assert collection_key(teaching, teaching, "http://n2t.net/x") == collection_key(minerals, minerals, "http://n2t.net/y")
 
 
 def test_title_naming_a_second_type_is_spotted():

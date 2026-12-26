@@ -32,6 +32,8 @@ _NOISE = {"user", "own", "work", "photo", "by"}
 _SHARED_COLLECTIONS = {"Estonian Museum of Natural History": "Europeana: The Estonian Museum of Natural History", "GeoDIL": "GeoDIL"}
 # Photographers whose Commons photos a museum also publishes as its own
 _ALSO_PUBLISHED_BY = {"ivar leidus": "Europeana: Department of Geology, TalTech"}
+# Departments of one museum that share its photographers and its way of taking pictures
+_SAME_MUSEUM = {"Smithsonian NMNH Education and Outreach": "Smithsonian NMNH Mineral Sciences"}
 
 
 def photographer_key(author: str, source: str) -> str:
@@ -57,7 +59,7 @@ def museum_key(author: str, source: str, url: str) -> str:
     for words, museum in _SHARED_COLLECTIONS.items():
         if words in name:
             return museum
-    return "" if photographer_key(author, source) else source
+    return "" if photographer_key(author, source) else _SAME_MUSEUM.get(source, source)
 
 
 def collection_key(author: str, source: str, url: str = "") -> str:
