@@ -1,0 +1,466 @@
+{
+ "geo-min.albite-1": {
+  "1": "commons:163489205",
+  "2": "commons:163489213",
+  "3": "commons:163489215"
+ },
+ "geo-min.andradite-1": {
+  "1": "commons:163476421"
+ },
+ "geo-min.apatite-1": {
+  "1": "commons:163477722",
+  "2": "commons:163480982"
+ },
+ "geo-min.aragonite-1": {
+  "1": "commons:163478673",
+  "2": "commons:163478678",
+  "3": "commons:163478688",
+  "4": "commons:163478691",
+  "5": "commons:163478694",
+  "6": "commons:163478697",
+  "7": "commons:163478701",
+  "8": "commons:163478710",
+  "9": "commons:163481090",
+  "10": "commons:163478721",
+  "11": "commons:163478712"
+ },
+ "geo-min.azurite-1": {
+  "1": "commons:163478821"
+ },
+ "geo-min.barite-1": {
+  "1": "commons:163477653",
+  "2": "commons:163477735",
+  "3": "commons:163477754",
+  "4": "commons:163477786",
+  "5": "commons:163477859",
+  "6": "commons:163477797",
+  "7": "commons:163474287"
+ },
+ "geo-min.beryl-1": {
+  "1": "commons:163480827",
+  "2": "commons:163485489",
+  "3": "commons:163486637",
+  "4": "commons:163488663",
+  "5": "commons:163488671",
+  "6": "commons:163487394",
+  "7": "commons:163487397"
+ },
+ "geo-min.calcite-1": {
+  "1": "commons:163478740",
+  "2": "commons:163478533",
+  "3": "commons:163478539",
+  "4": "commons:163478560",
+  "5": "commons:163478567",
+  "6": "commons:163478594",
+  "7": "commons:163478602",
+  "8": "commons:163478605",
+  "9": "commons:163478633",
+  "10": "commons:163478644",
+  "11": "commons:163478645",
+  "12": "commons:163479686",
+  "13": "commons:163481010",
+  "14": "commons:163478708",
+  "15": "commons:163478551",
+  "16": "commons:163478638",
+  "17": "commons:163478531",
+  "18": "commons:163478558",
+  "19": "commons:163478659",
+  "20": "commons:163478588",
+  "21": "commons:163478614",
+  "22": "commons:163477155",
+  "23": "commons:163478555",
+  "24": "commons:163478657",
+  "25": "commons:163478544",
+  "26": "commons:163478598",
+  "27": "commons:163480005",
+  "28": "commons:163478640",
+  "29": "commons:163478592",
+  "30": "commons:163478604"
+ },
+ "geo-min.copper-1": {
+  "1": "commons:163479446",
+  "2": "commons:163478837",
+  "3": "commons:163479367",
+  "4": "commons:163479413",
+  "5": "commons:163479423",
+  "6": "commons:163479434",
+  "7": "commons:163479492",
+  "8": "commons:163479530",
+  "9": "commons:163479539",
+  "10": "commons:163479563",
+  "11": "commons:163479379",
+  "12": "commons:163479391"
+ },
+ "geo-min.corundum-1": {
+  "1": "commons:163483564"
+ },
+ "geo-min.cuprite-1": {
+  "1": "commons:163478820"
+ },
+ "geo-min.dolomite-1": {
+  "1": "commons:163476915",
+  "2": "commons:163476938",
+  "3": "commons:163476929"
+ },
+ "geo-min.elbaite-1": {
+  "1": "commons:163485454",
+  "2": "commons:163485456"
+ },
+ "geo-min.epidote-1": {
+  "1": "commons:163485697",
+  "2": "commons:163485703",
+  "3": "commons:163485708",
+  "4": "commons:163486517"
+ },
+ "geo-min.fluorite-1": {
+  "1": "commons:163475336",
+  "2": "commons:163475344",
+  "3": "commons:163488682",
+  "4": "commons:163481057",
+  "5": "commons:163475366"
+ },
+ "geo-min.goethite-1": {
+  "1": "commons:163482849"
+ },
+ "geo-min.gold-1": {
+  "1": "commons:163477165"
+ },
+ "geo-min.gypsum-1": {
+  "1": "commons:163476958",
+  "2": "commons:163478354",
+  "3": "commons:163478185",
+  "4": "commons:163478206",
+  "5": "commons:163478317",
+  "6": "commons:163478327",
+  "7": "commons:163478335",
+  "8": "commons:163478348",
+  "9": "commons:163478375",
+  "10": "commons:163478390",
+  "11": "commons:163478167",
+  "12": "commons:163478293",
+  "13": "commons:163485195",
+  "14": "commons:163490152",
+  "15": "commons:163481065",
+  "16": "commons:163478196",
+  "17": "commons:163478219"
+ },
+ "geo-min.hematite-1": {
+  "1": "commons:163482842",
+  "2": "commons:163482766",
+  "3": "commons:163482771",
+  "4": "commons:163482787",
+  "5": "commons:163482790",
+  "6": "commons:163482794",
+  "7": "commons:163482803",
+  "8": "commons:163482809",
+  "9": "commons:163482819",
+  "10": "commons:163482826",
+  "11": "commons:163482832",
+  "12": "commons:163482840",
+  "13": "commons:163482859",
+  "14": "commons:163482788",
+  "15": "commons:163482846",
+  "16": "commons:163482870",
+  "17": "commons:163482879",
+  "18": "commons:163482886",
+  "19": "commons:163482896",
+  "20": "commons:163482902",
+  "21": "commons:163482908"
+ },
+ "geo-min.k-feldspar-1": {
+  "1": "commons:163476761",
+  "2": "commons:163489225",
+  "3": "commons:163486538",
+  "4": "commons:163481069",
+  "5": "commons:163489197",
+  "6": "commons:163489222",
+  "7": "commons:163489253"
+ },
+ "geo-min.kyanite-1": {
+  "1": "commons:163476588"
+ },
+ "geo-min.lapis-lazuli-1": {
+  "1": "commons:163489247"
+ },
+ "geo-min.limonite-1": {
+  "1": "commons:163482862",
+  "2": "commons:163482865"
+ },
+ "geo-min.malachite-1": {
+  "1": "commons:163478828",
+  "2": "commons:163478831",
+  "3": "commons:163478834"
+ },
+ "geo-min.prehnite-1": {
+  "1": "commons:163486692"
+ },
+ "geo-min.pyrite-1": {
+  "1": "commons:163481130",
+  "2": "commons:163481143",
+  "3": "commons:163481168",
+  "4": "commons:163481159"
+ },
+ "geo-min.quartz-1": {
+  "1": "commons:163485125",
+  "2": "commons:163487373",
+  "3": "commons:163488655",
+  "4": "commons:163488679",
+  "5": "commons:163476311",
+  "6": "commons:163485264",
+  "7": "commons:163474159",
+  "8": "commons:163487357",
+  "9": "commons:163476605",
+  "10": "commons:163478892",
+  "11": "commons:163479914",
+  "12": "commons:163480894",
+  "13": "commons:163486666",
+  "14": "commons:163486929",
+  "15": "commons:163479893",
+  "16": "commons:163478887",
+  "17": "commons:163476614",
+  "18": "commons:163479478",
+  "19": "commons:163487374",
+  "20": "commons:163487369",
+  "21": "commons:163487358",
+  "22": "commons:163478649",
+  "23": "commons:163487362"
+ },
+ "geo-min.silver-1": {
+  "1": "commons:163480074"
+ },
+ "geo-min.sphalerite-1": {
+  "1": "commons:163481646",
+  "2": "commons:163481557",
+  "3": "commons:163481593"
+ },
+ "geo-min.tourmaline-1": {
+  "1": "commons:163485440",
+  "2": "commons:163481064",
+  "3": "commons:163486926"
+ },
+ "geo-ore.rhodochrosite-1": {
+  "1": "commons:163482103",
+  "2": "commons:163478871",
+  "3": "commons:163479650"
+ },
+ "geo-rock.andesite-1": {
+  "1": "commons:163474636",
+  "2": "commons:163488150",
+  "3": "commons:163488159"
+ },
+ "geo-rock.anorthosite-1": {
+  "1": "commons:163475052"
+ },
+ "geo-rock.aplite-1": {
+  "1": "commons:163476542",
+  "2": "commons:163484991",
+  "3": "commons:163485027"
+ },
+ "geo-rock.arkose-1": {
+  "1": "commons:163475778"
+ },
+ "geo-rock.banded-iron-formation-1": {
+  "1": "commons:163482844",
+  "2": "commons:163476675",
+  "3": "commons:163482845"
+ },
+ "geo-rock.basalt-1": {
+  "1": "commons:163486855",
+  "2": "commons:163487188",
+  "3": "commons:163487189",
+  "4": "commons:163476595",
+  "5": "commons:163484971",
+  "6": "commons:163486849",
+  "7": "commons:163487174"
+ },
+ "geo-rock.carbonatite-1": {
+  "1": "commons:163487592",
+  "2": "commons:163487597"
+ },
+ "geo-rock.chalk-1": {
+  "1": "commons:163478569",
+  "2": "commons:163476223",
+  "3": "commons:163478586"
+ },
+ "geo-rock.conglomerate-1": {
+  "1": "commons:163482793",
+  "2": "commons:163476856"
+ },
+ "geo-rock.coquina-1": {
+  "1": "commons:163476908"
+ },
+ "geo-rock.diatomite-1": {
+  "1": "commons:163476182"
+ },
+ "geo-rock.diorite-1": {
+  "1": "commons:163474412",
+  "2": "commons:163488117",
+  "3": "commons:163488127"
+ },
+ "geo-rock.flint-1": {
+  "1": "commons:163478610"
+ },
+ "geo-rock.gabbro-1": {
+  "1": "commons:163487044",
+  "2": "commons:163474642",
+  "3": "commons:163488161",
+  "4": "commons:163488168"
+ },
+ "geo-rock.gneiss-1": {
+  "1": "commons:163476738",
+  "2": "commons:163476746",
+  "3": "commons:163485478"
+ },
+ "geo-rock.granite-1": {
+  "1": "commons:163483991",
+  "2": "commons:163484040",
+  "3": "commons:163476554",
+  "4": "commons:163480957",
+  "5": "commons:163480959",
+  "6": "commons:163474296",
+  "7": "commons:163483984",
+  "8": "commons:163483987",
+  "9": "commons:163476545",
+  "10": "commons:163480972",
+  "11": "commons:163480976",
+  "12": "commons:163485272",
+  "13": "commons:163489102"
+ },
+ "geo-rock.granodiorite-1": {
+  "1": "commons:163487407",
+  "2": "commons:163487413"
+ },
+ "geo-rock.greywacke-1": {
+  "1": "commons:163475787"
+ },
+ "geo-rock.hornfels-1": {
+  "1": "commons:163476986"
+ },
+ "geo-rock.jade-rock-1": {
+  "1": "commons:163484504"
+ },
+ "geo-rock.komatiite-1": {
+  "1": "commons:163489381"
+ },
+ "geo-rock.limestone-1": {
+  "1": "commons:163476187",
+  "2": "commons:163476195",
+  "3": "commons:163476902",
+  "4": "commons:163478601"
+ },
+ "geo-rock.marble-1": {
+  "1": "commons:163477005"
+ },
+ "geo-rock.monzonite-1": {
+  "1": "commons:163474578",
+  "2": "commons:163476572",
+  "3": "commons:163488066",
+  "4": "commons:163488077"
+ },
+ "geo-rock.obsidian-1": {
+  "1": "commons:163474760",
+  "2": "commons:163477615"
+ },
+ "geo-rock.oil-shale-1": {
+  "1": "commons:163475804"
+ },
+ "geo-rock.pegmatite-1": {
+  "1": "commons:163489211"
+ },
+ "geo-rock.petrified-wood-1": {
+  "1": "commons:163478144"
+ },
+ "geo-rock.phonolite-1": {
+  "1": "commons:163488052",
+  "2": "commons:163488059"
+ },
+ "geo-rock.phyllite-1": {
+  "1": "commons:163476409"
+ },
+ "geo-rock.porphyry-1": {
+  "1": "commons:163476576",
+  "2": "commons:163474549",
+  "3": "commons:163487352",
+  "4": "commons:163487403"
+ },
+ "geo-rock.quartz-monzonite-1": {
+  "1": "commons:163476575"
+ },
+ "geo-rock.quartzite-1": {
+  "1": "commons:163476365",
+  "2": "commons:163477104"
+ },
+ "geo-rock.rhyolite-1": {
+  "1": "commons:163476557"
+ },
+ "geo-rock.sandstone-1": {
+  "1": "commons:163482996",
+  "2": "commons:163483074",
+  "3": "commons:163485304",
+  "4": "commons:163485129",
+  "5": "commons:163475762",
+  "6": "commons:163485312",
+  "7": "commons:163485298",
+  "8": "commons:163474585",
+  "9": "commons:163477309",
+  "10": "commons:163485190",
+  "11": "commons:163475512",
+  "12": "commons:163475492",
+  "13": "commons:163476905",
+  "14": "commons:163487434",
+  "15": "commons:163484151",
+  "16": "commons:163474699",
+  "17": "commons:163477329"
+ },
+ "geo-rock.schist-1": {
+  "1": "commons:163481054",
+  "2": "commons:163476477",
+  "3": "commons:163476485",
+  "4": "commons:163476382",
+  "5": "commons:163484977",
+  "6": "commons:163476373",
+  "7": "commons:163475991"
+ },
+ "geo-rock.serpentinite-1": {
+  "1": "commons:163484882",
+  "2": "commons:163487418",
+  "3": "commons:163489246"
+ },
+ "geo-rock.shale-1": {
+  "1": "commons:163476881",
+  "2": "commons:163475797"
+ },
+ "geo-rock.slate-1": {
+  "1": "commons:163476368"
+ },
+ "geo-rock.syenite-1": {
+  "1": "commons:163487456",
+  "2": "commons:163487461",
+  "3": "commons:163474352",
+  "4": "commons:163487493",
+  "5": "commons:163487505",
+  "6": "commons:163487513",
+  "7": "commons:163487516"
+ },
+ "geo-rock.tonalite-1": {
+  "1": "commons:163488104",
+  "2": "commons:163488110"
+ },
+ "geo-rock.trachyte-1": {
+  "1": "commons:163487471",
+  "2": "commons:163488176"
+ },
+ "geo-rock.travertine-1": {
+  "1": "commons:163478637",
+  "2": "commons:163478655",
+  "3": "commons:163482980"
+ },
+ "geo-rock.tufa-1": {
+  "1": "commons:163476231",
+  "2": "commons:163478756",
+  "3": "commons:163478761"
+ },
+ "geo-rock.tuff-1": {
+  "1": "commons:163474505"
+ }
+}
