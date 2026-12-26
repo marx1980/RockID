@@ -3,7 +3,7 @@
  "dtype": "q8",
  "dim": 768,
  "decision": {
-  "ood_similarity": 0.6622792422771454,
+  "ood_similarity": 0.6542991101741791,
   "accept_probability": 0.4,
   "min_margin": 0.0,
   "min_specimens": 1
@@ -12,9 +12,19 @@
  "target_selective_accuracy": 0.8,
  "met_target": true,
  "reference_photos": 4762,
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "form": {
   "min_form_p": 0.6,
   "min_pool": 30
+ },
+ "vote": {
+  "neighbours": 200,
+  "stones": 8
+ },
+ "colour": {
+  "width": 0.25,
+  "prior": 20,
+  "weight": 0.5,
+  "floor": 0.003
  }
 }

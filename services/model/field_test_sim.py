@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from services.identifier.colour import ColourIndex, add_colour, load_extra
 from services.identifier.knn import FORM_DEFAULTS, Neighbor, ReferenceItem, aggregate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,9 +29,11 @@ def rankings() -> dict:
     author = np.array([by.get(i.asset_id, i.asset_id) for i in items])
     specimen, form = np.array([i.specimen_id for i in items]), np.array([i.form for i in items])
     sims = vec @ vec.T
+    config = json.loads((ROOT / "app/model/config.json").read_text())
+    ask, colours = config["vote"], ColourIndex.of(meta, load_extra(ROOT / "app/model/reference"), config["colour"])
 
-    def near(row):
-        return [Neighbor(items[j], float(row[j])) for j in np.argsort(-row)[:50] if np.isfinite(row[j])]
+    def near(row, n):
+        return [Neighbor(items[j], float(row[j])) for j in np.argsort(-row)[:n] if np.isfinite(row[j])]
 
     cases = []
     for q, item in enumerate(items):
@@ -38,12 +41,15 @@ def rankings() -> dict:
             continue
         other = (author != author[q]) & (specimen != specimen[q])
         row = np.where(other, sims[q], -np.inf)
-        found = near(row)
-        vote = aggregate(found, key=lambda i: i.form)[0]
+        found = near(row, ask["neighbours"])
+        vote = aggregate(found[:50], key=lambda i: i.form)[0]
         same = form == vote.taxon_id
         if vote.probability >= FORM_DEFAULTS["min_form_p"] and (same & other).sum() >= FORM_DEFAULTS["min_pool"]:
-            found = near(np.where(same, row, -np.inf))
-        cases.append({"t": item.taxon_id, "c": [[c.taxon_id, c.probability] for c in aggregate(found)]})
+            found = near(np.where(same, row, -np.inf), ask["neighbours"])
+        cands = aggregate(found, max_specimens_per_taxon=ask["stones"])
+        if "c" in meta["items"][q]:
+            cands = add_colour(cands, colours.fit(meta["items"][q]["c"], without=item.specimen_id), config["colour"])
+        cases.append({"t": item.taxon_id, "c": [[c.taxon_id, c.probability] for c in cands]})
     return {"taxa": sorted({i.taxon_id for i in items}), "cases": cases}
 
 

@@ -111,17 +111,23 @@ def aggregate(
 FORM_DEFAULTS = {"min_form_p": 0.6, "min_pool": 30}
 
 
-def identify(index: ReferenceIndex, query: np.ndarray, k: int = 50, form_cfg: dict | None = None):
+def identify(index: ReferenceIndex, query: np.ndarray, k: int = 50, form_cfg: dict | None = None, vote: dict | None = None):
     """Rank taxa for one photo. First vote on the form (natural, tumbled, polished) from all
     references; when that vote is clear and the form has enough reference photos, rank taxa among
-    references of that form only. Returns (taxon scores, form, form probability, restricted)."""
+    references of that form only. `vote` asks more photos about the type than about the form ({"neighbours", "stones"}).
+    Returns (taxon scores, form, form probability, restricted)."""
     cfg = {**FORM_DEFAULTS, **(form_cfg or {})}
     neighbors = index.search(query, k)
     votes = aggregate(neighbors, key=lambda item: item.form)
     form, form_p = (votes[0].taxon_id, votes[0].probability) if votes else ("natural", 0.0)
     if votes and form_p >= cfg["min_form_p"] and index.count(form) >= cfg["min_pool"]:
-        return aggregate(index.search(query, k, form=form)), form, form_p, True
-    return aggregate(neighbors), form, form_p, False
+        pool = form
+    else:
+        pool = None
+    if pool is None and not vote:
+        return aggregate(neighbors), form, form_p, False
+    near = index.search(query, vote["neighbours"] if vote else k, form=pool)
+    return aggregate(near, max_specimens_per_taxon=vote["stones"] if vote else 3), form, form_p, pool is not None
 
 
 def decide(

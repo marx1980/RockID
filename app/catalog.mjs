@@ -1,4 +1,4 @@
-// Search of the catalog: every word typed must fit a type. Names come before other names, then class, features and formula.
+// Search of the catalog: every word typed must fit a type. Names come before other names, then class, features (with colours, shine and weight) and formula.
 const SPELLING = { gray: "grey", colorless: "colourless", color: "colour", sulphide: "sulfide", sulphate: "sulfate", luster: "lustre" };
 const words = s => s.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/đ/g, "d").split(/[^\p{L}\p{Nd}]+/u).filter(Boolean).map(w => SPELLING[w] || w);
 const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -10,7 +10,7 @@ function rank(t, w) {
   if (starts(t.name)) return 1;
   if ((t.also || []).some(starts)) return 2;
   if (starts(t.class || "") || starts(t.category)) return 3;
-  if (t.features.some(starts)) return 4;
+  if ([...t.features, ...(t.colours || []), ...(t.shine || []), ...(t.weight && t.weight.length === 1 ? t.weight : [])].some(starts)) return 4;
   if (plain(t.makeup || "").startsWith(plain(w)) || starts(t.makeup || "")) return 5;
   return Infinity;
 }

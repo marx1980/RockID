@@ -24,12 +24,58 @@ on:
         description: "embed just this CSV (case_id, media_url; no labels) to emb/<tag> and score nothing"
         default: ""
 
+      small:
+        description: "true: only save 128 px copies of the library and test photos (for colour work) and score nothing"
+        default: "false"
+
 permissions:
   contents: write
 
 jobs:
+  small-copies:
+    if: inputs.small == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: vault
+          path: vault
+      - run: pip install pillow
+      - run: >-
+          python tools/colour/small_copies.py small ${{ matrix.shard }} 8
+          data_manifests/reference/reference.csv:asset_id vault/challenge.csv:case_id vault/challenge_b.csv:case_id vault/challenge_d.csv:case_id
+          vault/form_holdout.csv:case_id vault/ood_calibration.csv:case_id vault/ood_test.csv:case_id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-${{ matrix.shard }}
+          path: small
+
+  small-copies-branch:
+    needs: small-copies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: emb/small
+          merge-multiple: true
+      - run: |
+          tar cf emb/small.tar -C emb small
+          split -b 40M emb/small.tar emb/small.tar.
+          git config user.name "rockid-model"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "compare/${{ inputs.tag }}-${{ github.run_id }}"
+          git add -f emb/small.tar.*
+          git commit -m "Small copies of library and test photos (run ${{ github.run_id }})"
+          git push origin "compare/${{ inputs.tag }}-${{ github.run_id }}"
+
   embed-set:
-    if: inputs.only != ''
+    if: inputs.only != '' && inputs.small != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -58,7 +104,7 @@ jobs:
           git push origin "compare/$TAG-${{ github.run_id }}"
 
   compare:
-    if: inputs.only == ''
+    if: inputs.only == '' && inputs.small != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:

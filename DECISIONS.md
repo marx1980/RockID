@@ -183,3 +183,11 @@ Marko chose to add the good photos of the uploaded Kaggle collections and to rel
 - Thresholds are still calibrated on all photos of the library. The uploaded ones look easier there (64% right first against 52%) because photos of one collection resemble each other; calibrating on the others alone gives the same thresholds.
 - The field-test simulation leaves the uploaded photos out as questions: their photographer is unknown.
 - Pumice and scoria get the look check "In water": pumice floats, scoria sinks.
+
+## 2026-12-26 Facts and colours of each rock in the identification
+Marko asked for the ID to draw on the whole photo collection and on reference works. Colours are measured apart from the image vector, which follows shape and texture more than colour, and matched with the colours of reviewed photos and with the colours written in features.csv. Museum photos of other collections go from 70% to 75% in the first three, web photos from 72% to 78%.
+- Sources: Wikipedia facts (no text) and a US government rock guide. Rejected: Mindat, whose terms do not clearly allow reuse.
+- Matching only, no trained weights, so the licence rule for CC BY and CC BY-SA photos (reference use, not training) still holds. Uploaded photos add only their colour shares.
+- The written colours count like 20 photos, so they lead where photos are few and fade where there are many.
+- Rejected after tests: written shine and texture as a second vote on the photo (no gain; they are questions on the Tests card instead), and the photos of types that are not live.
+- Accepted cost: K-feldspar, hematite and labradorite lose 4 to 9 points on museum photos.

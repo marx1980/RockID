@@ -1,10 +1,10 @@
 // Embed images listed in a CSV with DINOv2-small (same model and code path as the phone app).
 //   node tools/embed/embed.mjs <csv> <id column> <out prefix>
-// Writes <out>.f32 (row-major float32) and <out>.json (ids in order + metadata). Reads only
+// Writes <out>.f32 (row-major float32) and <out>.json (ids in order, measured colours + metadata). Reads only
 // id, media_url, and (if present) specimen_id / taxon_id: never a ground-truth column.
 import fs from "node:fs";
 import { AutoModel, AutoProcessor, RawImage, SiglipVisionModel, env } from "@huggingface/transformers";
-import { MODEL_ID as APP_MODEL, DTYPE as APP_DTYPE, embed as dinoEmbed } from "../../app/model/core.mjs";
+import { MODEL_ID as APP_MODEL, DTYPE as APP_DTYPE, embed as dinoEmbed, percent, stoneColours } from "../../app/model/core.mjs";
 
 // Overrides for model comparison runs; the app's model is the default.
 //   EMBED_MODEL, EMBED_DTYPE: another Hugging Face ONNX model (DINOv2 or SigLIP family)
@@ -97,9 +97,9 @@ const items = [], failed = [], chunks = [];
 let dim = 0;
 for (const [i, r] of rows.entries()) {
   try {
-    const v = await embed(model, processor, await fetchImage(r.media_url));
+    const image = await fetchImage(r.media_url), c = percent(stoneColours(image)), v = await embed(model, processor, image);
     dim = v.length; chunks.push(v);
-    const it = { id: r[idCol] };
+    const it = { id: r[idCol], c };
     if (r.specimen_id) it.s = r.specimen_id;
     if (r.taxon_id) it.t = r.taxon_id;
     if (r.form && r.form !== "natural") it.f = r.form;

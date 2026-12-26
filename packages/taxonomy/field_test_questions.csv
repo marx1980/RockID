@@ -3,3 +3,5 @@ scratch,Scratched by,nail=Fingernail|coin=Coin|knife=Knife|none=Nothing
 streak,Streak,white=White|black=Black|red=Red|yellow=Yellow|green=Green|blue=Blue
 acid,Vinegar,fizz=Fizzes|no=No fizz
 magnet,Magnet,sticks=Sticks|no=No pull
+shine,Shine,metallic=Metal|glassy=Glass|pearly=Pearl|waxy=Wax|dull=Dull
+weight,Weight for its size,light=Light|normal=Normal|heavy=Heavy
