@@ -26,6 +26,9 @@ GRID = {
 }
 TARGET_SELECTIVE_ACCURACY = 0.8
 VOTE = {"neighbours": 200, "stones": 8}  # chosen with the colour settings, see results/features/RESULT.md
+# Library photos have plain backdrops. A stone on the ground reaches less similarity, so below the calibrated floor
+# (ood_similarity) it is still named, as uncertain, down to this value. See results/framing/RESULT.md.
+NO_MATCH = 0.5
 
 
 def load(prefix: str | Path) -> tuple[np.ndarray, dict]:
@@ -103,7 +106,7 @@ def calibrate(prefix, config_out, report_out=None) -> dict:
         sweep.append({**cfg, "coverage": r["coverage"], "selective_accuracy": r["selective_accuracy"], "top1": r["top1"]})
     ok = [s for s in sweep if s["selective_accuracy"] >= TARGET_SELECTIVE_ACCURACY]
     chosen = max(ok or sweep, key=lambda s: (s["coverage"], s["selective_accuracy"]) if ok else (s["selective_accuracy"], s["coverage"]))
-    cfg = {k: chosen[k] for k in ("ood_similarity", "accept_probability", "min_margin", "min_specimens")}
+    cfg = {k: chosen[k] for k in ("ood_similarity", "accept_probability", "min_margin", "min_specimens")} | {"no_match": min(NO_MATCH, chosen["ood_similarity"])}
     base = {"ood_similarity": ood, "accept_probability": 0.0, "min_margin": 0.0, "min_specimens": 1}
     loso_open = report(_decide_rows(cands, truths, base))
     config = {

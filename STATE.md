@@ -195,3 +195,10 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - The match asks 200 neighbours and 8 stones per type about the type, still 50 about the form (`vote` in config.json).
 - Tests card: also Shine and Weight for its size.
 - Model v12 = the vectors of v11 with colours. compare-model without a colours.json still scores the image vector alone.
+
+## The stone in the photo (2026-12-26, results/framing/RESULT.md)
+- The camera sends only what stands in the frame. Uploads go in whole. Crop on the result screen opens the photo again to move and zoom; the scan keeps its label and tests.
+- `look` in `app/model/core.mjs` finds the stone in the patches of the image model (`stoneMask`), looks again from closer by when it is small, and averages only its patches. The library's vectors still come from `embed` on the whole photo.
+- No photo is refused any more, except one of a single colour (covered lens). "Too small", "Blurry", "Too dark", "Too bright" and "Glare" are shown beside the answer.
+- `no_match` (0.5) in config.json is the similarity below which no type is named; from there up to `ood_similarity` the answer is "Unsure". build-model writes both.
+- `full` on a scan or find is the id of its photo in full size (up to 1600 px) in `rockid-photos`; `photo` stays the 560 px one for the lists. The backup has both. Finds saved before have only the small one.

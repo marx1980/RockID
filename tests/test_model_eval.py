@@ -60,7 +60,7 @@ def test_js_and_python_decisions_match(tmp_path):
     queries = rng.normal(size=(20, vec.shape[1]))
     queries /= np.linalg.norm(queries, axis=1, keepdims=True)
     queries[:10] = vec[rng.integers(0, len(vec), 10)] + rng.normal(scale=0.05, size=(10, vec.shape[1]))
-    cfg = {"ood_similarity": 0.3, "accept_probability": 0.5, "min_margin": 0.1, "min_specimens": 2}
+    cfg = {"ood_similarity": 0.5, "no_match": 0.325, "accept_probability": 0.5, "min_margin": 0.1, "min_specimens": 2}
     expected = []
     ref_items = [ReferenceItem(it["id"], it["s"], it["t"]) for it in items]
     for q in queries:
@@ -84,6 +84,7 @@ console.log(JSON.stringify(out));
     (tmp_path / "run.mjs").write_text(script)
     got = json.loads(subprocess.run(["node", str(tmp_path / "run.mjs"), str(tmp_path / "f.json")],
                                     capture_output=True, text=True, check=True).stdout)
+    assert {e["status"] for e in expected} == {"identified", "uncertain", "unknown"}
     for e, g in zip(expected, got):
         assert e["status"] == g["status"] and e["ranked"] == g["ranked"]
         assert np.allclose(e["p"], g["p"], atol=2e-4)

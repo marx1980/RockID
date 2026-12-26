@@ -23,12 +23,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #cam{background:#000}
 #video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #camTop{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 10px) 16px 0;display:flex;justify-content:space-between;z-index:2}
-#frame{position:absolute;left:50%;top:44%;width:min(74vw,360px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
-#frame i{position:absolute;width:36px;height:36px;border:3px solid #fff;opacity:.9}
-#frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
-#frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
-#frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
-#frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.frame{position:absolute;left:50%;top:44%;width:min(74vw,360px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.frame i{position:absolute;width:36px;height:36px;border:3px solid #fff;opacity:.9}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
 #camBottom{position:absolute;left:0;right:0;bottom:0;padding:24px 12px calc(var(--sb) + 22px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:2}
 #shutter{width:78px;height:78px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
 #shutter span{width:62px;height:62px;border-radius:50%;background:#fff;transition:transform .1s}
@@ -41,6 +41,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #noCam .big{width:min(80vw,320px);height:58px;border-radius:16px;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
 .primary{background:var(--acc);color:#111}
 .secondary{background:var(--card);border:1px solid var(--line)}
+/* choosing the part of a photo to look at: the photo moves under the camera's frame */
+#crop{position:fixed;inset:0;background:#000;display:none;overflow:hidden;touch-action:none;z-index:9}
+#crop.on{display:block}
+#cropPic canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#crop .frame{border-radius:14px;box-shadow:0 0 0 200vmax rgba(0,0,0,.55)}
+#cropRow{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(var(--sb) + 12px);display:flex;gap:10px;z-index:2}
+#cropRow button{flex:1;height:54px;border-radius:16px;font-weight:600;font-size:16px}
 /* analyzing */
 #scan{background:#000;align-items:center;justify-content:center}
 #scanImg{max-width:100%;max-height:100%;object-fit:contain}
@@ -61,6 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip.acc{color:var(--acc);border-color:rgba(217,164,65,.5)}
 .chip.ok{color:var(--ok);border-color:rgba(56,193,114,.5)}
 .chip.bad{color:var(--bad);border-color:rgba(229,83,75,.5)}
+.chip.warn{color:var(--warn);border-color:rgba(224,168,46,.5)}
 h1{font-size:30px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.01em}
 .name{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 0 6px}
 .name h1{margin:0;min-width:0;overflow-wrap:anywhere}
@@ -223,7 +231,7 @@ input[type=file]{display:none}
 
 <section class="screen on" id="cam">
   <video id="video" playsinline muted autoplay></video>
-  <div id="frame"><i></i><i></i><i></i><i></i></div>
+  <div id="frame" class="frame"><i></i><i></i><i></i><i></i></div>
   <div id="camTop">
     <button class="round" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="round" id="torch" aria-label="Flash" style="visibility:hidden"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></button>
@@ -251,12 +259,14 @@ input[type=file]{display:none}
   <div id="hero"><img id="heroImg" alt="">
     <div class="heroTop">
       <button class="round" id="closeRes" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="tools"><button class="round" id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg></button><button class="round" id="fav" aria-label="Favorite"></button><button class="round" id="delItem" aria-label="Delete" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
+      <div class="tools"><button class="round" id="recrop" aria-label="Crop"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 2v15h15M2 7h15v15"/></svg></button><button class="round" id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg></button><button class="round" id="fav" aria-label="Favorite"></button><button class="round" id="delItem" aria-label="Delete" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
     </div>
   </div>
   <div id="sheet"></div>
-  <div id="actions"><button class="secondary" id="retake">Retake</button><button class="secondary" id="label">Label</button><button class="primary" id="save">Save</button></div>
+  <div id="actions"><button class="secondary" id="retake">Retake</button><button class="primary" id="again">Try again</button><button class="secondary" id="label">Label</button><button class="primary" id="save">Save</button></div>
 </section>
+
+<div id="crop"><div id="cropPic"></div><div class="frame"><i></i><i></i><i></i><i></i></div><div id="cropRow"><button class="secondary" id="closeCrop">Cancel</button><button class="primary" id="cropGo">Identify</button></div></div>
 
 <div id="cmp">
   <div id="cmpTop"><button class="round" id="closeCmp" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="round" id="delShot" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
@@ -343,10 +353,10 @@ function noCam(){$("torch").style.visibility="hidden";$("noCam").style.display="
 $("torch").onclick=async()=>{if(!S.track)return;S.torch=!S.torch;try{await S.track.applyConstraints({advanced:[{torch:S.torch}]})}catch(e){S.torch=false}};
 $("shutter").onclick=()=>{
   const v=$("video");if(!v.videoWidth)return;
-  const c=document.createElement("canvas");const scale=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));
-  c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);
-  c.getContext("2d").drawImage(v,0,0,c.width,c.height);
-  analyze(c);
+  const c=document.createElement("canvas"),W=c.width=v.videoWidth,H=c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+  // what stands inside the frame on the screen, in pixels of the picture, which fills the screen and is cut off at its sides
+  const a=v.getBoundingClientRect(),f=$("frame").getBoundingClientRect(),z=Math.max(a.width/W,a.height/H),size=Math.min(W,H,f.width/z);
+  analyze({photo:c,box:within(c,W/2+(f.left+f.width/2-a.left-a.width/2)/z,H/2+(f.top+f.height/2-a.top-a.height/2)/z,size)});
 };
 $("gallery").onclick=$("uploadPhoto").onclick=()=>$("fileAny").click();
 $("takePhoto").onclick=()=>$("fileCam").click();
@@ -358,9 +368,46 @@ function readImage(f,max){return new Promise((ok,no)=>{
   img.onerror=()=>{URL.revokeObjectURL(url);no(new Error("Unreadable image"))};
   img.src=url;
 })}
-function loadFile(f){readImage(f,1600).then(analyze,()=>toast("Unreadable image"))}
+function loadFile(f){readImage(f,2400).then(c=>analyze({photo:c,box:null}),()=>toast("Unreadable image"))}  // no box: the whole photo
 
-/* ---------- quality (mirrors services/identifier/quality.py) ---------- */
+/* ---------- the part of the photo to look at ---------- */
+// A square of a photo around a point, moved so far that it does not leave the photo.
+function within(c,x,y,size){const at=(v,all)=>Math.min(all-size,Math.max(0,v-size/2));return{x:at(x,c.width),y:at(y,c.height),size}}
+function cut({photo:p,box:b}){  // as a canvas of its own, 1600 px at most
+  const w=b?b.size:p.width,h=b?b.size:p.height,s=Math.min(1,1600/Math.max(w,h)),c=document.createElement("canvas");
+  c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(p,b?b.x:0,b?b.y:0,w,h,0,0,c.width,c.height);return c;
+}
+const CROP={shot:null,x:0,y:0,z:1,on:new Map()};  // x, y: the point of the photo in the middle of the frame; z: screen pixels per photo pixel
+function openCrop(shot){
+  const p=shot.photo,b=shot.box||within(p,p.width/2,p.height/2,Math.min(p.width,p.height));
+  $("cropPic").replaceChildren(p);$("crop").classList.add("on");CROP.on.clear();
+  Object.assign(CROP,{shot,x:b.x+b.size/2,y:b.y+b.size/2,z:$("crop").querySelector(".frame").getBoundingClientRect().width/b.size});moveCrop();
+}
+function moveCrop(){
+  const p=CROP.shot.photo,f=$("crop").querySelector(".frame").getBoundingClientRect(),short=Math.min(p.width,p.height);
+  CROP.z=Math.min(Math.max(CROP.z,f.width/short),Math.max(f.width/short,f.width/150));
+  const b=CROP.box=within(p,CROP.x,CROP.y,f.width/CROP.z);CROP.x=b.x+b.size/2;CROP.y=b.y+b.size/2;
+  p.style.transform=`translate(${f.left-b.x*CROP.z}px,${f.top-b.y*CROP.z}px) scale(${CROP.z})`;
+}
+function zoomCrop(by,x,y){  // around a point of the screen, which stays where it is
+  const f=$("crop").querySelector(".frame").getBoundingClientRect(),dx=x-f.left-f.width/2,dy=y-f.top-f.height/2,was=CROP.z;
+  CROP.z*=by;moveCrop();CROP.x+=dx/was-dx/CROP.z;CROP.y+=dy/was-dy/CROP.z;moveCrop();
+}
+const mid=()=>{const [a,b]=[...CROP.on.values()];return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:{x:a.x,y:a.y,d:0}};
+$("crop").onpointerdown=e=>{if(e.target.closest("button")||CROP.on.size>1)return;$("crop").setPointerCapture(e.pointerId);CROP.on.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+$("crop").onpointermove=e=>{
+  if(!CROP.on.has(e.pointerId))return;const a=mid();CROP.on.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=mid();
+  CROP.x-=(b.x-a.x)/CROP.z;CROP.y-=(b.y-a.y)/CROP.z;if(a.d&&b.d)zoomCrop(b.d/a.d,b.x,b.y);else moveCrop();
+};
+$("crop").onpointerup=$("crop").onpointercancel=e=>CROP.on.delete(e.pointerId);
+$("crop").addEventListener("wheel",e=>{e.preventDefault();zoomCrop(Math.exp(-e.deltaY/400),e.clientX,e.clientY)},{passive:false});
+addEventListener("resize",()=>{if($("crop").classList.contains("on"))moveCrop()});
+$("closeCrop").onclick=()=>$("crop").classList.remove("on");
+$("cropGo").onclick=()=>{$("crop").classList.remove("on");analyze({photo:CROP.shot.photo,box:CROP.box},S.current)};
+$("recrop").onclick=()=>openCrop(S.shot);
+$("again").onclick=()=>analyze(S.shot);
+
+/* ---------- quality (measures as in services/identifier/quality.py): shown with the result, no reason to refuse a photo ---------- */
 function quality(src){
   const w=src.width,h=src.height,s=Math.min(1,512/Math.max(w,h)),c=document.createElement("canvas");
   c.width=Math.max(3,Math.round(w*s));c.height=Math.max(3,Math.round(h*s));
@@ -377,7 +424,7 @@ function quality(src){
   if(sharp<20)issues.push("blurry");
   if(mean<35)issues.push("too_dark");else if(mean>225)issues.push("too_bright");
   if(clipped>0.25)issues.push("clipped_exposure");
-  return{issues,sharpness:sharp,mean}
+  return{issues,sharpness:sharp,mean,empty:sharp<1}  // one colour all over: the lens is covered, or nothing is in the picture
 }
 
 /* ---------- identification ---------- */
@@ -400,27 +447,31 @@ async function identify(canvas){
   const p0=.55+((h>>4)%30)/100,rest=1-p0,ps=[p0,rest*.6,rest*.28,rest*.12];
   return{status:"demo",candidates:[top,...alts].slice(0,4).map((t,i)=>({taxon:t,p:ps[i]}))}
 }
-async function analyze(canvas){
+async function analyze(shot,before){  // before: the result this one replaces, when another part of the same photo is looked at
   if(!S.data){toast("Loading");return}
-  try{await analyzeNow(canvas)}catch(e){console.error(e);toast("Failed");scanning++;show("cam")}
+  try{await analyzeNow(shot,before)}catch(e){console.error(e);toast("Failed");scanning++;show("cam")}
 }
 let scanning=0;  // going back while a photo is looked at drops it
-async function analyzeNow(canvas){
-  const my=++scanning;
+async function analyzeNow(shot,before){
+  const my=++scanning,canvas=cut(shot);
   const url=canvas.toDataURL("image/jpeg",.9);
   $("scanImg").src=url;$("scanPct").textContent="";show("scan");$("toast").style.display="none";
   const t0=performance.now();
   const q=quality(canvas);
-  const r=q.issues.length?{status:"retake",candidates:[]}:await identify(canvas);
+  const r=q.empty?{status:"retake",candidates:[]}:await identify(canvas);
   const wait=900-(performance.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait));
   if(my!==scanning)return;
   const thumb=document.createElement("canvas"),s=Math.min(1,560/Math.max(canvas.width,canvas.height));
   thumb.width=Math.round(canvas.width*s);thumb.height=Math.round(canvas.height*s);thumb.getContext("2d").drawImage(canvas,0,0,thumb.width,thumb.height);
   const big=document.createElement("canvas"),sb=Math.min(1,1024/Math.max(canvas.width,canvas.height));
   big.width=Math.round(canvas.width*sb);big.height=Math.round(canvas.height*sb);big.getContext("2d").drawImage(canvas,0,0,big.width,big.height);
-  S.current={id:Date.now().toString(36),at:new Date().toISOString(),photo:thumb.toDataURL("image/jpeg",.72),hero:url,big:big.toDataURL("image/jpeg",.88),
+  const R=S.current={id:Date.now().toString(36),at:new Date().toISOString(),photo:thumb.toDataURL("image/jpeg",.72),hero:url,big:big.toDataURL("image/jpeg",.88),
     status:r.status,form:r.form||"natural",candidates:r.candidates,prior:r.ranked,tests:{},issues:q.issues,sel:0};
-  S.fromCol=null;S.fromList=false;renderResult();keepRecent(S.current);
+  if(before){  // still the same scan: its label and what the tests said about the stone stay
+    R.id=before.id;R.at=before.at;if(before.truth){R.truth=before.truth;R.other=before.other;putLabel(R,R.truth,R.other).catch(storageFailed)}
+    if(S.F&&R.candidates.length&&Object.keys(before.tests||{}).length){R.tests=before.tests;retest(R)}
+  }
+  S.shot=shot;S.fromCol=null;S.fromList=false;renderResult();keepRecent(R);
 }
 
 /* ---------- result ---------- */
@@ -467,9 +518,9 @@ function photoRanking(R){  // the photo's own result, before any test
 }
 function setAnswer(R,test,answer){
   photoRanking(R);const {[test]:old,...rest}=R.tests||{};
-  R.tests=old===answer?rest:{...rest,[test]:answer};
-  R.candidates=S.F.rerank(S.data,R.prior,R.tests).filter((c,i)=>!i||c.p>=.01).slice(0,3);R.sel=0;R.picked=true;
+  R.tests=old===answer?rest:{...rest,[test]:answer};retest(R);
 }
+function retest(R){R.candidates=S.F.rerank(S.data,photoRanking(R),R.tests).filter((c,i)=>!i||c.p>=.01).slice(0,3);R.sel=0;R.picked=true}
 function oldCheck(R){  // the single check question of earlier versions; the name chosen then stays
   if(!R.answer||!S.F||!S.data.tests)return;
   const g=groupOf(R.answer),name=R.candidates[R.sel],own=taxon(R.answer).tests||{};
@@ -510,14 +561,16 @@ function facts(sh,t){
 }
 function renderResult(stay){
   const R=S.current;oldCheck(R);
-  $("heroImg").src=R.hero||R.photo;
+  $("heroImg").src=R.hero||R.photo;if(!R.hero&&R.full)fullPhoto(R).then(p=>{if(S.current===R)$("heroImg").src=p});
   $("delItem").style.display=S.fromList?"grid":"none";$("share").style.display=R.status!=="retake"||R.truth?"grid":"none";
   $("fav").style.display=S.fromCol?"grid":"none";$("fav").setAttribute("aria-pressed",!!R.fav);
   $("save").style.display=S.fromCol||!(R.candidates.length||R.truth)?"none":"";
+  $("recrop").style.display=S.fromList||!S.shot?"none":"grid";$("again").style.display=!S.fromList&&S.shot&&R.status==="error"?"":"none";
   const sh=$("sheet");sh.innerHTML="";
   const chips=el("div","chips");sh.appendChild(chips);
   const own=R.truth&&R.truth!=="other"?taxon(R.truth):null;  // your own name comes before the photo's
   if(R.truth)chips.appendChild(el("span","chip ok","Labelled"));
+  if(R.status!=="retake"&&!S.fromList)for(const i of R.issues)chips.appendChild(el("span","chip warn",ISSUE[i]||i));
   if(R.status!=="retake"&&(R.form==="tumbled"||R.form==="polished"))chips.appendChild(el("span","chip acc",R.form==="tumbled"?"Tumbled":"Polished"));
   if(R.truth){
     if(own){chips.appendChild(el("span","chip",own.category));if(own.class)chips.appendChild(el("span","chip",own.class))}
@@ -599,7 +652,7 @@ function textLines(x,text,width,most){  // breaks at spaces; what is left over e
   return out.map(l=>{if(x.measureText(l).width<=width)return l;const c=[...l];while(c.length&&x.measureText(c.join("")+"…").width>width)c.pop();return c.join("").trimEnd()+"…"});
 }
 async function drawCard(R,withPlace){
-  const im=new Image();im.src=R.hero||R.photo;await im.decode();
+  const im=new Image();im.src=await fullPhoto(R);await im.decode();
   const W=Math.min(1080,Math.max(720,im.naturalWidth)),u=W/360,pad=18*u,ratio=Math.min(1.25,Math.max(.5,im.naturalHeight/im.naturalWidth)),H=Math.round(W*ratio);
   const c=document.createElement("canvas"),x=c.getContext("2d"),font=(px,w)=>{x.font=`${w} ${px*u}px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif`};
   const id=itemType(R),t=id?taxon(id):{},f=R.find||{},v=R.truth||unnamed(R)?null:verdict(R,R.sel);
@@ -707,24 +760,29 @@ function idb(name,kind){return{db:null,
   put(...recs){return this.tx("readwrite",s=>{for(const r of recs)s.put(r)})},del(...ids){return this.tx("readwrite",s=>{for(const id of ids)s.delete(id)})},
   get(id){return this.tx("readonly",s=>s.get(id))},keys(){return this.tx("readonly",s=>s.getAllKeys())},
   all(){return this.tx("readonly",s=>s.getAll())},count(){return this.tx("readonly",s=>s.count())}}}
-const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items"),PHO=idb("rockid-photos","photos"),REC=idb("rockid-recent","scans");  // PHO: the further photos of the finds, read only when a find is open; REC: the last scans that were not saved
+const LAB=idb("rockid","labels"),COL=idb("rockid-collection","items"),PHO=idb("rockid-photos","photos"),REC=idb("rockid-recent","scans");  // PHO: the first photo in full size and the further photos of the finds, read only when a find is open; REC: the last scans that were not saved
 const byDate=(a,b)=>{const x=foundOn(a),y=foundOn(b);return x===y?(a.at<b.at?1:-1):x<y?1:-1};
 async function loadCollection(){
   const old=store.get(K.col,[]);  // saved by earlier versions in localStorage, which holds only a few MB
-  try{if(old.length){await COL.put(...old);localStorage.removeItem(K.col)}S.items=(await COL.all()).sort(byDate);dropUnusedPhotos().catch(e=>console.error(e))}
-  catch(e){console.error(e);S.items=old}
-  try{S.recent=(await REC.all()).sort(byScan)}catch(e){console.error(e)}
+  try{if(old.length){await COL.put(...old);localStorage.removeItem(K.col)}S.items=(await COL.all()).sort(byDate);S.recent=(await REC.all()).sort(byScan);dropUnusedPhotos().catch(e=>console.error(e))}
+  catch(e){console.error(e);if(!S.items.length)S.items=old}
   updateBadge();
 }
 async function dropUnusedPhotos(){  // deleted photos stay until the next start, so that a delete can be undone
-  const used=new Set(S.items.flatMap(x=>x.photos||[])),gone=(await PHO.keys()).filter(k=>!used.has(k));if(gone.length)await PHO.del(...gone)}
+  const used=new Set([...S.items,...S.recent].flatMap(x=>[x.full,...(x.photos||[])])),gone=(await PHO.keys()).filter(k=>!used.has(k));if(gone.length)await PHO.del(...gone)}
 const RECENT=30,byScan=(a,b)=>a.at<b.at?1:-1;
 const colReady=loadCollection();
+async function keepFull(R){if(R.hero&&!R.full){const id=R.id+"/full";await PHO.put({id,photo:R.hero});R.full=id}}
+async function fullPhoto(R){  // a find is listed with a small photo; the one in full size is read when it is opened
+  if(!R.hero&&R.full)try{const p=await PHO.get(R.full);if(p)R.hero=p.photo}catch(e){console.error(e)}
+  return R.hero||R.photo;
+}
 function bare(R){const rec={...R};delete rec.hero;delete rec.big;return rec}
 function storageFailed(e){console.error(e);toast(e&&e.name==="QuotaExceededError"?"Storage full":"Storage failed")}
 async function keep(R){  // add or replace one item
-  await colReady;const rec={...bare(R),changed:new Date().toISOString()};  // a restore keeps the later version
-  try{await COL.put(rec)}catch(e){storageFailed(e);return false}
+  await colReady;let rec;
+  try{await keepFull(R);rec={...bare(R),changed:new Date().toISOString()};await COL.put(rec)}  // a restore keeps the later version
+  catch(e){storageFailed(e);return false}
   S.items=[rec,...S.items.filter(x=>x.id!==rec.id)].sort(byDate);updateBadge();keepStorage();return true;
 }
 $("save").onclick=async()=>{const R=S.current;if(await keep(R)){dropRecent(R.id);toast("Saved","Add details",()=>openItem(R.id));if(S.current===R){if(S.fromList)openCollection();else show("cam")}}};
@@ -732,6 +790,7 @@ function persistCurrent(){return S.fromCol?keep(S.current):keepRecent(S.current)
 async function keepRecent(R){  // the scan as it is now; what could not be saved either (a retake, no model) is not kept
   await colReady;if(S.items.some(x=>x.id===R.id))return true;  // saved in the meantime
   if(!R.candidates.length&&!R.truth)return dropRecent(R.id);
+  await keepFull(R).catch(e=>console.error(e));if(S.items.some(x=>x.id===R.id))return true;
   const rec=bare(R),list=[rec,...S.recent.filter(x=>x.id!==R.id)].sort(byScan),gone=list.splice(RECENT);S.recent=list;
   try{await REC.put(rec);if(gone.length)await REC.del(...gone.map(x=>x.id));return true}catch(e){storageFailed(e);return false}
 }
@@ -769,12 +828,13 @@ async function removeLabel(){
   const R=S.current;try{await LAB.del(R.id)}catch(e){toast("Storage failed");return}
   delete R.truth;delete R.other;$("pick").classList.remove("on");renderResult();if(await persistCurrent())toast("Label removed");
 }
-async function saveLabel(truth,other){
-  const R=S.current;
-  try{await LAB.put({id:R.id,at:R.at,truth:truth||"other",other:other||"",form:R.form||"natural",
+async function putLabel(R,truth,other){const old=R.big||R.hero?null:await LAB.get(R.id);return LAB.put({id:R.id,at:R.at,truth,other,form:R.form||"natural",
     tests:R.tests||{},
     predicted:{status:R.status,top:[...(R.prior||R.candidates||[])].filter(c=>c.p>0).sort((a,b)=>b.p-a.p).slice(0,3).map(c=>({taxon:c.taxon,p:Math.round(c.p*1000)/1000}))},
-    photo:R.big||R.hero||R.photo})}catch(e){toast("Storage failed");return}
+    photo:R.big||R.hero||old&&old.photo||R.photo})}
+async function saveLabel(truth,other){
+  const R=S.current;
+  try{await putLabel(R,truth||"other",other||"")}catch(e){toast("Storage failed");return}
   R.truth=truth||"other";R.other=other||"";$("pick").classList.remove("on");
   renderResult();if(await persistCurrent())toast("Labelled");
 }
@@ -870,10 +930,11 @@ const restoreFile=backJob(async(m,f)=>{  // adds what is missing and never delet
   const items=back.items.filter(x=>!mine.has(x.id)||Date.parse(since(x))>Date.parse(since(mine.get(x.id)))),labels=back.labels.filter(x=>!labelled.has(x.id));
   const had=new Set(await PHO.keys()),added=[],recs=[],all=items.length+labels.length;let n=0;
   try{
-    for(const {photos,...x} of items){
+    const add=async p=>{if(!had.has(p.id)){const photo=await back.photo(p.photo);added.push(p.id);await PHO.put({id:p.id,photo})}return p.id};
+    for(const {photos,full,...x} of items){
       const rec={...x,photo:await back.photo(x.photo),issues:x.issues||[]};
-      if(photos){rec.photos=photos.map(p=>p.id);
-        for(const p of photos)if(!had.has(p.id)){const photo=await back.photo(p.photo);added.push(p.id);await PHO.put({id:p.id,photo})}}
+      if(full)rec.full=await add(full);
+      if(photos){rec.photos=[];for(const p of photos)rec.photos.push(await add(p))}
       recs.push(rec);backStep(++n,all);
     }
     if(recs.length)await COL.put(...recs);  // all finds or none
@@ -966,7 +1027,7 @@ async function startOffline(){
 
 /* ---------- the phone's back button: every screen above the camera is one step in the browser's history ---------- */
 const HIST={at:0,busy:false},isOn=id=>$(id).classList.contains("on");
-const LAYERS=[["settings",()=>$("settings").classList.remove("on")],["pick",()=>$("closePick").click()],["cmp",()=>$("closeCmp").click()],["give",closeGive],["pair",()=>$("closePair").click()],["type",()=>$("closeType").click()],
+const LAYERS=[["crop",()=>$("closeCrop").click()],["settings",()=>$("settings").classList.remove("on")],["pick",()=>$("closePick").click()],["cmp",()=>$("closeCmp").click()],["give",closeGive],["pair",()=>$("closePair").click()],["type",()=>$("closeType").click()],
   ["res",()=>$("closeRes").onclick()],["scan",()=>{scanning++;show("cam")}],["col",()=>$("closeCol").click()],["cat",()=>$("closeCat").click()]];  // topmost first
 function depth(){return LAYERS.filter(([id])=>isOn(id)).length+(isOn("res")&&S.fromList?1:0)}
 function syncHistory(){

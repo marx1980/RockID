@@ -16,5 +16,5 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.mark.parametrize("script, page", [("app_page.cjs", "app"), ("review_page.cjs", "apps/review")])
 def test_page(script, page):
-    r = subprocess.run(["node", str(ROOT / "tests/browser" / script), str(ROOT / page)], capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["node", str(ROOT / "tests/browser" / script), str(ROOT / page)], capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stdout + r.stderr

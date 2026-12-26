@@ -76,6 +76,60 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       const pg = await open(); await query(pg, 0);
       for (const bg of ["#fff", "#000"]) { await photo(pg, bg); assert.notEqual(await text(pg, "#sheet h1"), "Retake"); await pg.click("#retake"); }
     }],
+    ["the camera takes what stands in the frame", async () => {
+      for (const size of [{ width: 390, height: 664 }, { width: 360, height: 560 }, { width: 844, height: 390 }]) {
+        const pg = await open({ size }); await query(pg, 0); await pg.waitForFunction(() => document.getElementById("video").videoWidth > 0);
+        const f = await pg.evaluate(() => { const f = document.getElementById("frame").getBoundingClientRect(), v = document.getElementById("video"), z = Math.max(innerWidth / v.videoWidth, innerHeight / v.videoHeight);
+          return { x: v.videoWidth / 2 + (f.left + f.width / 2 - innerWidth / 2) / z, y: v.videoHeight / 2 + (f.top + f.height / 2 - innerHeight / 2) / z, size: f.width / z, all: v.videoWidth }; });
+        await pg.click("#shutter"); await pg.waitForSelector("#res.on");
+        const got = await pg.evaluate(async () => { const im = new Image(); im.src = S.current.hero; await im.decode(); const b = S.shot.box; return { x: b.x + b.size / 2, y: b.y + b.size / 2, size: b.size, w: im.naturalWidth, h: im.naturalHeight }; });
+        for (const k of ["x", "y", "size"]) assert.ok(Math.abs(got[k] - f[k]) < 2, `${k} ${got[k]} instead of ${f[k]}`);
+        assert.ok(f.size < .9 * f.all); assert.deepEqual([got.w, got.h], [Math.round(got.size), Math.round(got.size)]); assert.deepEqual(pg.errors, []);
+      }
+    }],
+    ["a photo is cropped with a finger or the wheel, and keeps its label and tests", async () => {
+      for (const size of [{ width: 390, height: 664 }, { width: 360, height: 560 }]) {
+        const pg = await open({ size }); await query(pg, 0); await photo(pg); await rank(pg, { "min.quartz": .5, "min.calcite": .3 }); await tap(pg, "Vinegar", "Fizzes");
+        await pg.click("#label"); await pg.click("#pickList button:has-text('Calcite')"); await pg.waitForSelector(".chip.ok:has-text('Labelled')"); const id = await pg.evaluate(() => S.current.id);
+        const box = () => pg.evaluate(() => Object.fromEntries(Object.entries(CROP.box).map(([k, v]) => [k, Math.round(v)]))), covered = () => pg.evaluate(() => { const f = document.querySelector("#crop .frame").getBoundingClientRect(), p = document.querySelector("#cropPic canvas").getBoundingClientRect(); return p.left <= f.left + 1 && p.top <= f.top + 1 && p.right >= f.right - 1 && p.bottom >= f.bottom - 1; });
+        await pg.click("#recrop"); await pg.waitForSelector("#crop.on"); assert.deepEqual(await box(), { x: 150, y: 0, size: 900 }); assert.ok(await covered());
+        const drag = async (dx, dy) => { await pg.mouse.move(size.width / 2, size.height / 2); await pg.mouse.down(); await pg.mouse.move(size.width / 2 + dx, size.height / 2 + dy, { steps: 4 }); await pg.mouse.up(); };
+        await drag(-2000, 0); assert.deepEqual(await box(), { x: 300, y: 0, size: 900 }); await drag(2000, 0); assert.equal((await box()).x, 0); assert.ok(await covered());
+        const zoom = async () => { await pg.mouse.move(size.width / 2, size.height / 2); for (let i = 0; i < 3; i++) await pg.mouse.wheel(0, -100); }; await zoom(); await pg.waitForFunction(() => CROP.box.size < 430); assert.ok(await covered()); await shot(pg, "crop-" + size.width);
+        assert.ok(await pg.$$eval("#cropRow button", b => b.every(x => { const r = x.getBoundingClientRect(); return x.scrollWidth <= x.clientWidth && r.height >= 40 && r.bottom <= innerHeight - 8 && r.left >= 8 && r.right <= innerWidth - 8; })));
+        assert.ok(await pg.evaluate(() => document.querySelector("#crop .frame").getBoundingClientRect().bottom < document.getElementById("cropRow").getBoundingClientRect().top));
+        const b = await box(); await pg.click("#closeCrop"); assert.equal(await pg.isVisible("#crop"), false);
+        await pg.click("#recrop"); assert.equal((await box()).size, 900); await zoom(); await pg.waitForFunction(s => Math.abs(CROP.box.size - s) < 2, b.size); await pg.click("#cropGo");
+        await pg.waitForSelector("#scan.on"); await pg.waitForSelector("#res.on");
+        const now = await pg.evaluate(async () => { const im = new Image(); im.src = S.current.hero; await im.decode(); return { w: im.naturalWidth, h: im.naturalHeight, id: S.current.id, truth: S.current.truth, tests: S.current.tests, recent: S.recent.length, labels: await LAB.count() }; });
+        assert.ok(Math.abs(now.w - b.size) < 2 && now.w === now.h, now.w + " " + b.size); assert.deepEqual([now.id, now.truth, now.tests, now.recent, now.labels], [id, "min.calcite", { acid: "fizz" }, 1, 1]); assert.deepEqual(pg.errors, []);
+      }
+    }],
+    ["two fingers zoom the crop around the point between them", async () => {
+      const pg = await open(); await query(pg, 0); await photo(pg); await pg.click("#recrop");
+      const at = () => pg.evaluate(() => { const f = document.querySelector("#crop .frame").getBoundingClientRect(); return [(150 - f.left) / CROP.z + CROP.box.x, (300 - f.top) / CROP.z + CROP.box.y, CROP.box.size]; }), was = await at();
+      await pg.evaluate(() => { const c = document.getElementById("crop"); c.setPointerCapture = () => {}; const go = (type, id, x) => c.dispatchEvent(new PointerEvent(type, { pointerId: id, clientX: x, clientY: 300, bubbles: true }));
+        go("pointerdown", 1, 130); go("pointerdown", 2, 170); for (const d of [30, 40, 50]) { go("pointermove", 1, 150 - d); go("pointermove", 2, 150 + d); } go("pointerup", 1, 100); go("pointerup", 2, 200); });
+      const now = await at(); assert.ok(Math.abs(now[2] - was[2] / 2.5) < 2, now[2] + " " + was[2]); assert.ok(Math.abs(now[0] - was[0]) < 3 && Math.abs(now[1] - was[1]) < 3, now + " " + was); assert.deepEqual(pg.errors, []);
+    }],
+    ["a small or dim photo gets an answer, and says what is wrong with it", async () => {
+      const pg = await open(); await query(pg, 0);
+      for (const [w, light, chip] of [[180, 1, "Too small"], [600, .15, "Too dark"]]) {
+        const b64 = await pg.evaluate(([w, l]) => { const c = document.createElement("canvas"); c.width = c.height = w; const x = c.getContext("2d"); for (let i = 0; i < 4000; i++) { const g = l * (60 + Math.random() * 130); x.fillStyle = `rgb(${g},${g},${g})`; x.fillRect(Math.random() * w - 5, Math.random() * w - 5, 12, 12); } return c.toDataURL("image/png").split(",")[1]; }, [w, light]);
+        await pg.setInputFiles("#fileAny", { name: "a.png", mimeType: "image/png", buffer: Buffer.from(b64, "base64") }); await pg.waitForSelector("#res.on");
+        assert.ok(!["Retake", "Not identified"].includes(await text(pg, "#sheet h1"))); assert.ok(await pg.isVisible(`.chip.warn:has-text('${chip}')`)); await shot(pg, "issue-" + w); await pg.click("#closeRes"); await pg.waitForSelector("#cam.on");
+      }
+    }],
+    ["a find keeps its photo in full size, also when it is saved later or named again", async () => {
+      const pg = await open(), wide = () => pg.waitForFunction(() => document.getElementById("heroImg").naturalWidth === 1200); await query(pg, 0); await photo(pg); await pg.click("#save"); await pg.waitForSelector("#cam.on"); await photo(pg); await pg.click("#closeRes");
+      await reopen(pg); assert.equal(await pg.evaluate(async () => (await PHO.keys()).length), 2);
+      await view(pg, "Recent"); await pg.click(".item"); await wide(); await pg.click("#save"); await pg.waitForSelector("#col.on"); await view(pg, "All"); assert.equal((await titles(pg)).length, 2);
+      assert.ok(await pg.$$eval(".item img", l => l.every(x => x.naturalWidth === 560)));
+      await pg.click(".item >> nth=1"); await wide(); await pg.click("#label"); await pg.click("#pickList button:has-text('Calcite')"); await pg.waitForSelector("#toast:has-text('Labelled')"); await reopen(pg);
+      await pg.click(".item:has-text('Calcite')"); await pg.click("#label"); await pg.click("#pickList button:has-text('Quartz')"); await pg.waitForSelector("#toast:has-text('Labelled')");
+      assert.equal(await pg.evaluate(async () => { const [l] = await LAB.all(), im = new Image(); im.src = l.photo; await im.decode(); return im.naturalWidth; }), 1200);
+      await pg.click("#delItem"); await pg.waitForSelector("#col.on"); await reopen(pg); await pg.waitForFunction(async () => (await PHO.keys()).length === 1); assert.deepEqual(pg.errors, []);
+    }],
     ["camera that opens late is switched off again", async () => {
       const pg = await open({ init: () => {
         const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices); window.__tracks = [];
@@ -194,8 +248,8 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await reopen(pg); await pg.click(".item"); await count(3); assert.equal(await field(pg, "Place").inputValue(), "Zagreb"); const src = () => pg.$$eval(".shots img", i => i.map(x => x.src)), was = await src();
       await pg.click(".shots button:nth-child(4)"); assert.equal(await pg.isVisible("#cmpMine"), false); assert.equal(await pg.isVisible("#cmpBy"), false); await shot(pg, "find-photo-large");
       await pg.click("#delShot"); await count(2); await pg.click("#toast button"); await count(3); assert.deepEqual(await src(), was);
-      await pg.click(".shots button:nth-child(3)"); await pg.click("#delShot"); await count(2); assert.equal(await kept(), 3);
-      await reopen(pg); await pg.waitForFunction(async () => await PHO.count() === 2);
+      await pg.click(".shots button:nth-child(3)"); await pg.click("#delShot"); await count(2); assert.equal(await kept(), 4);  // with the first photo in full size
+      await reopen(pg); await pg.waitForFunction(async () => await PHO.count() === 3);
       await pg.click(".item"); await pg.click(".alt.sel"); assert.equal(await pg.isVisible("#delShot"), false); assert.equal(await pg.isVisible("#cmpBy"), true); await pg.click("#closeCmp");
       await pg.click("#delItem"); await pg.waitForSelector("#empty", { state: "visible" }); await reopen(pg); await pg.waitForFunction(async () => await PHO.count() === 0); assert.deepEqual(pg.errors, []);
     }],
@@ -227,7 +281,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       await pg.setInputFiles("#moreAny", await png(pg, "teal")); await pg.waitForFunction(() => document.querySelectorAll(".shots img[src]").length === 1);
       await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); await pg.evaluate(o => keep(o), legacy(3));
       const all = p => p.evaluate(async () => ({ items: (await COL.all()).sort(byDate), photos: await PHO.all(), labels: await LAB.all() })), was = await all(pg);
-      assert.deepEqual([was.items.length, was.photos.length, was.labels.length], [2, 1, 1]);
+      assert.deepEqual([was.items.length, was.photos.length, was.labels.length], [2, 2, 1]);
       await pg.click("#closeCol"); await pg.click("#openSettings"); assert.equal(await text(pg, "#backAt"), "Never");
       const zip = await saved(pg, "#backUp"); assert.match(zip.name, /^rockid-backup-\d{4}-\d\d-\d\d\.zip$/); await pg.waitForSelector("#toast:has-text('Backed up')"); assert.notEqual(await text(pg, "#backAt"), "Never");
       const fresh = await open(); await fresh.click("#openSettings"); await fresh.setInputFiles("#backFile", zip.path); await fresh.waitForSelector("#toast:has-text('Restored 2')"); assert.deepEqual(await all(fresh), was);
@@ -352,7 +406,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       const start = await pg.evaluate(() => history.length);
       await pg.click("#openCat"); await pg.waitForSelector("#cat.on"); await pg.click("#catGrid .tile"); await pg.click("#typeBig"); assert.equal(await on(), "cmp,type,cat");
       await back("type,cat"); await back("cat"); await back("");
-      await query(pg, 0); await photo(pg); await pg.click("#label"); await back("res"); await rank(pg, { "min.quartz": .5, "min.calcite": .3 }); await pg.click("button:text-is('Compare')"); await pg.click(".two .ph"); await back("pair,res"); await back("res"); await pg.click("#share"); await pg.waitForSelector("#give.on"); await back("res"); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); assert.equal(await on(), "res");
+      await query(pg, 0); await photo(pg); await pg.click("#label"); await back("res"); await pg.click("#recrop"); assert.equal(await on(), "crop,res"); await back("res"); await rank(pg, { "min.quartz": .5, "min.calcite": .3 }); await pg.click("button:text-is('Compare')"); await pg.click(".two .ph"); await back("pair,res"); await back("res"); await pg.click("#share"); await pg.waitForSelector("#give.on"); await back("res"); await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); assert.equal(await on(), "res");
       await field(pg, "Place").fill("Zagreb"); await back("col"); await stored(pg, R => R.find.place === "Zagreb");
       await pg.click(".item"); await settled(); await pg.click("#closeRes"); await pg.waitForSelector("#col.on"); await settled(); assert.equal(await pg.evaluate(() => HIST.at), 1);
       await back(""); await pg.click("#openSettings"); await back("");

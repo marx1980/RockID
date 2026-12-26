@@ -11,7 +11,7 @@ function rank(t, w) {
   if ((t.also || []).some(starts)) return 2;
   if (starts(t.class || "") || starts(t.category)) return 3;
   if ([...t.features, ...(t.colours || []), ...(t.shine || []), ...(t.weight && t.weight.length === 1 ? t.weight : [])].some(starts)) return 4;
-  if (plain(t.makeup || "").startsWith(plain(w)) || starts(t.makeup || "")) return 5;
+  if ((plain(w) && plain(t.makeup || "").startsWith(plain(w))) || starts(t.makeup || "")) return 5;
   return Infinity;
 }
 
