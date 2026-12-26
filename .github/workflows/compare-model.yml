@@ -83,6 +83,7 @@ jobs:
       EMBED_DTYPE: ${{ inputs.dtype }}
       EMBED_MASK: ${{ inputs.mask }}
       ONLY: ${{ inputs.only }}
+      EMBED_LOOK: "1"
       TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v4

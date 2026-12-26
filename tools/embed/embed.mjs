@@ -4,7 +4,7 @@
 // id, media_url, and (if present) specimen_id / taxon_id: never a ground-truth column.
 import fs from "node:fs";
 import { AutoModel, AutoProcessor, RawImage, SiglipVisionModel, env } from "@huggingface/transformers";
-import { MODEL_ID as APP_MODEL, DTYPE as APP_DTYPE, embed as dinoEmbed, percent, stoneColours } from "../../app/model/core.mjs";
+import { MODEL_ID as APP_MODEL, DTYPE as APP_DTYPE, embed as dinoEmbed, look, percent, stoneColours } from "../../app/model/core.mjs";
 
 // Overrides for model comparison runs; the app's model is the default.
 //   EMBED_MODEL, EMBED_DTYPE: another Hugging Face ONNX model (DINOv2 or SigLIP family)
@@ -100,6 +100,7 @@ for (const [i, r] of rows.entries()) {
     const image = await fetchImage(r.media_url), c = percent(stoneColours(image)), v = await embed(model, processor, image);
     dim = v.length; chunks.push(v);
     const it = { id: r[idCol], c };
+    if (process.env.EMBED_LOOK) { const f = await look(model, processor, image); it.look = Buffer.from(f.vector.buffer, f.vector.byteOffset, f.vector.byteLength).toString("base64"); it.lookc = f.colours; it.size = [image.width, image.height]; }
     if (r.specimen_id) it.s = r.specimen_id;
     if (r.taxon_id) it.t = r.taxon_id;
     if (r.form && r.form !== "natural") it.f = r.form;
