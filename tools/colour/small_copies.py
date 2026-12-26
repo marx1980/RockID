@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageCms, ImageOps
 
 UA = "RockID-embed/0.1 (https://github.com/marx1980/RockID)"
 
@@ -31,6 +31,17 @@ def fetch(url: str) -> bytes:
     raise OSError("gave up")
 
 
+def srgb(im: Image.Image) -> Image.Image:
+    """Colours as a browser shows them: museums often save in Adobe RGB, which looks greyer when its profile is ignored."""
+    profile, im = im.info.get("icc_profile"), ImageOps.exif_transpose(im)
+    if profile:
+        try:
+            return ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(profile)), ImageCms.createProfile("sRGB"), outputMode="RGB")
+        except ImageCms.PyCMSError:  # a profile for another colour mode or a broken one
+            pass
+    return im.convert("RGB")
+
+
 if __name__ == "__main__":
     out, shard, shards, sources = Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:]
     out.mkdir(parents=True, exist_ok=True)
@@ -42,7 +53,7 @@ if __name__ == "__main__":
     failed = 0
     for i, (key, url) in enumerate(sorted(set(jobs))[shard::shards]):
         try:
-            im = ImageOps.exif_transpose(Image.open(io.BytesIO(fetch(url)))).convert("RGB")
+            im = srgb(Image.open(io.BytesIO(fetch(url))))
             im.thumbnail((128, 128), Image.LANCZOS)
             im.save(out / (hashlib.sha1(key.encode()).hexdigest() + ".jpg"), quality=92)
         except Exception as e:  # one photo less, reported below
