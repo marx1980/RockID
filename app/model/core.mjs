@@ -12,13 +12,18 @@ function l2(v) {
   return v;
 }
 
-// DINOv2 last_hidden_state [1, T, D] -> L2(concat(L2(CLS), L2(mean of patch tokens))), length 2D.
-export function vectorFromHidden(data, dims) {
-  const T = dims[1], D = dims[2];
+// last_hidden_state [1, T, D] -> L2(concat(L2(CLS), L2(mean of patch tokens))), length 2D. With `on` (from stoneMask) only the patches of the stone count.
+export function vectorFromHidden(data, dims, on = null) {
+  const T = dims[1], D = dims[2], first = on ? T - on.length : 1;
   const cls = new Float32Array(D), mean = new Float32Array(D);
   for (let d = 0; d < D; d++) cls[d] = data[d];
-  for (let t = 1; t < T; t++) for (let d = 0; d < D; d++) mean[d] += data[t * D + d];
-  for (let d = 0; d < D; d++) mean[d] /= Math.max(1, T - 1);
+  let n = 0;
+  for (let t = first; t < T; t++) {
+    if (on && !on[t - first]) continue;
+    n++;
+    for (let d = 0; d < D; d++) mean[d] += data[t * D + d];
+  }
+  for (let d = 0; d < D; d++) mean[d] /= Math.max(1, n);
   l2(cls); l2(mean);
   const out = new Float32Array(2 * D);
   out.set(cls, 0); out.set(mean, D);
@@ -29,6 +34,95 @@ export async function embed(model, processor, image) {
   const inputs = await processor(image);
   const { last_hidden_state } = await model(inputs);
   return vectorFromHidden(last_hidden_state.data, last_hidden_state.dims);
+}
+
+// ---------- where the stone is ----------
+// Library photos mostly have a plain backdrop, a find lies on the ground or in a hand. What is around it must not decide the answer.
+
+const VIEW = 224 / 256; // the model sees this share of the short side, from the middle
+export const STONE = { gap: 0.2, small: 0.8, room: 1 };
+
+// The patches that show the stone: one connected piece near the middle that is unlike the patches along the edge.
+// null when nothing stands out clearly, as with a stone that fills the photo.
+export function stoneMask(data, dims, gap = STONE.gap) {
+  const T = dims[1], D = dims[2], G = Math.floor(Math.sqrt(T - 1)), n = G * G, first = T - n;
+  if (G < 8) return null;
+  const p = new Float32Array(n * D), edge = [];
+  for (let i = 0; i < n; i++) {
+    p.set(l2(Float32Array.from(data.subarray((first + i) * D, (first + i + 1) * D))), i * D);
+    const x = i % G, y = (i - x) / G;
+    if (!x || !y || x === G - 1 || y === G - 1) edge.push(i);
+  }
+  // 1 - likeness to the five edge patches that are most like it
+  const s = new Float32Array(n), near = new Float32Array(edge.length);
+  for (let i = 0; i < n; i++) {
+    edge.forEach((e, k) => { let c = 0; for (let d = 0; d < D; d++) c += p[i * D + d] * p[e * D + d]; near[k] = c; });
+    near.sort();
+    s[i] = 1 - near.slice(-5).reduce((a, b) => a + b, 0) / 5;
+  }
+  // the threshold that parts them best (Otsu)
+  const sorted = Float32Array.from(s).sort(), total = sorted.reduce((a, b) => a + b, 0);
+  let cut = null, best = 0, low = 0, found = 0;
+  for (let k = 1; k < n; k++) {
+    low += sorted[k - 1];
+    if (k < 9 || k > n - 8 || sorted[k] === sorted[k - 1]) continue;
+    const d = (total - low) / (n - k) - low / k, v = k * (n - k) * d * d;
+    if (v > best) { best = v; cut = sorted[k - 1]; found = d; }
+  }
+  if (cut === null || found < gap) return null;
+  // the piece with the most weight near the middle
+  const seen = new Uint8Array(n), mid = (G - 1) / 2;
+  let stone = null, most = 0;
+  for (let i = 0; i < n; i++) {
+    if (seen[i] || s[i] <= cut) continue;
+    const piece = [i]; seen[i] = 1;
+    let w = 0;
+    for (let k = 0; k < piece.length; k++) {
+      const x = piece[k] % G, y = (piece[k] - x) / G;
+      w += s[piece[k]] * Math.exp(-((x - mid) ** 2 + (y - mid) ** 2) / (2 * (G / 3) ** 2));
+      for (let b = Math.max(0, y - 1); b <= Math.min(G - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(G - 1, x + 1); a++) {
+        const j = b * G + a;
+        if (!seen[j] && s[j] > cut) { seen[j] = 1; piece.push(j); }
+      }
+    }
+    if (w > most) { most = w; stone = piece; }
+  }
+  // holes in it belong to it: what cannot be reached from the edge
+  const on = new Uint8Array(n).fill(1), out = edge.filter(i => !stone.includes(i)), body = new Set(stone);
+  out.forEach(i => { on[i] = 0; });
+  for (let k = 0; k < out.length; k++) {
+    const x = out[k] % G, y = (out[k] - x) / G;
+    for (const [a, b] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
+      const j = b * G + a;
+      if (a >= 0 && b >= 0 && a < G && b < G && on[j] && !body.has(j)) { on[j] = 0; out.push(j); }
+    }
+  }
+  return on;
+}
+
+// The square around the stone in pixels of the photo, with a little room, and its share of what the model saw.
+export function stoneBox(on, width, height, room = STONE.room) {
+  const G = Math.sqrt(on.length), side = Math.min(width, height) * VIEW, cell = side / G;
+  let x0 = G, y0 = G, x1 = 0, y1 = 0;
+  on.forEach((v, i) => { if (v) { const x = i % G, y = (i - x) / G; x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1); } });
+  const size = Math.min(width, height, Math.max(x1 - x0, y1 - y0) * cell + 2 * room * cell);
+  const place = (from, to, all) => Math.min(all - size, Math.max(0, (all - side) / 2 + (from + to) / 2 * cell - size / 2));
+  return { x: place(x0, x1, width), y: place(y0, y1, height), size, share: Math.max(x1 - x0, y1 - y0) / G };
+}
+
+// One photo of a find: finds the stone, looks again from closer by when it is small, and leaves its surroundings out.
+export async function look(model, processor, image) {
+  const see = async im => { const { last_hidden_state: h } = await model(await processor(im)); return { h, on: stoneMask(h.data, h.dims) }; };
+  let { h, on } = await see(image), box = null;
+  if (on) {
+    const b = stoneBox(on, image.width, image.height);
+    if (b.share < STONE.small && b.size >= 64) {
+      box = b;
+      image = await image.crop([Math.round(b.x), Math.round(b.y), Math.round(b.x + b.size) - 1, Math.round(b.y + b.size) - 1]);
+      ({ h, on } = await see(image));
+    }
+  }
+  return { vector: vectorFromHidden(h.data, h.dims, on), colours: percent(stoneColours(image, on)), box };
 }
 
 export class ReferenceIndex {
@@ -94,10 +188,11 @@ export function identify(index, q, k = 50, formCfg = {}, vote = null) {
 }
 
 export function decide(cands, cfg = {}) {
-  const { ood_similarity = 0.35, accept_probability = 0.6, min_margin = 0.2, min_specimens = 2 } = cfg;
+  const { ood_similarity = 0.35, no_match = ood_similarity, accept_probability = 0.6, min_margin = 0.2, min_specimens = 2 } = cfg;
   if (!cands.length) return { status: "unknown", candidates: [] };
   const top = cands[0], three = cands.slice(0, 3);
-  if (top.bestSimilarity < ood_similarity) return { status: "unknown", candidates: three };
+  if (top.bestSimilarity < no_match) return { status: "unknown", candidates: three };
+  if (top.bestSimilarity < ood_similarity) return { status: "uncertain", candidates: three };
   const margin = top.p - (cands.length > 1 ? cands[1].p : 0);
   if (top.p < accept_probability || margin < min_margin) return { status: "uncertain", candidates: three };
   if (top.specimens.length < min_specimens) return { status: "uncertain", candidates: three };
@@ -141,7 +236,8 @@ function shrink({ data, width: W, height: H, channels: C }, size = 96) {
 const median = a => { const s = Float32Array.from(a).sort(), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 // Shares of the named colours in the stone: the middle of the photo counts most, and a plain backdrop is left out.
-export function stoneColours(image) {
+// On any other backdrop only the patches of the stone count, if they are known (`on`, from stoneMask).
+export function stoneColours(image, on = null) {
   const { px, w, h } = shrink(image), n = w * h, edge = new Float32Array(n), ring = [];
   for (let i = 0; i < n; i++) {
     edge[i] = 2 * Math.max(Math.abs((i % w) / Math.max(1, w - 1) - 0.5), Math.abs(Math.floor(i / w) / Math.max(1, h - 1) - 0.5));
@@ -155,10 +251,14 @@ export function stoneColours(image) {
     for (let i = 0; i < n; i++) if (edge[i] < 0.9) { inner++; stone += off(i) > 60; }
     plain = stone > 0.06 * inner; // else the stone has the colour of the backdrop
   }
-  const out = new Float32Array(COLOURS.length);
+  const out = new Float32Array(COLOURS.length), G = on ? Math.sqrt(on.length) : 0, side = Math.min(w, h) * VIEW;
+  const inStone = i => {
+    const x = Math.floor(((i % w) + 0.5 - (w - side) / 2) / side * G), y = Math.floor((Math.floor(i / w) + 0.5 - (h - side) / 2) / side * G);
+    return x >= 0 && y >= 0 && x < G && y < G && on[y * G + x];
+  };
   let total = 0;
   for (let i = 0; i < n; i++) {
-    const weight = plain && off(i) <= 60 ? 0 : clip((0.95 - edge[i]) / 0.35);
+    const weight = plain ? (off(i) <= 60 ? 0 : clip((0.95 - edge[i]) / 0.35)) : on ? +!!inStone(i) : clip((0.95 - edge[i]) / 0.35);
     if (!weight) continue;
     addNamed(px[i * 3] / 255, px[i * 3 + 1] / 255, px[i * 3 + 2] / 255, weight, out);
     total += weight;

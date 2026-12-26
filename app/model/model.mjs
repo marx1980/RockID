@@ -1,6 +1,6 @@
 // In-browser identifier: DINOv2-small (transformers.js, ONNX) + specimen-balanced k-NN over the
 // reference vectors built by the build-model workflow. Weights are fetched on first use and cached.
-import { MODEL_ID, DTYPE, embed, ReferenceIndex, identify, decide, stoneColours, percent, ColourIndex, addColour } from "./core.mjs";
+import { MODEL_ID, DTYPE, look, ReferenceIndex, identify, decide, ColourIndex, addColour } from "./core.mjs";
 
 export const TJS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
 const here = p => new URL(p, import.meta.url).href;
@@ -59,9 +59,9 @@ export async function install() {
       onProgress && onProgress(1);
       const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
       const image = await m.lib.RawImage.fromBlob(blob);
-      const v = await embed(m.model, m.processor, image);
-      const r = identify(m.index, v, 50, cfg.form, cfg.vote);
-      r.cands = addColour(r.cands, m.colours.fit(percent(stoneColours(image))), cfg.colour);
+      const stone = await look(m.model, m.processor, image);
+      const r = identify(m.index, stone.vector, 50, cfg.form, cfg.vote);
+      r.cands = addColour(r.cands, m.colours.fit(stone.colours), cfg.colour);
       // Every type the model knows, with 0 for those the search did not return: the field tests re-rank this list.
       const p = new Map(r.cands.map(c => [c.taxon, c.p]));
       const ranked = [...new Set(m.index.items.map(it => it.t))].map(taxon => ({ taxon, p: p.get(taxon) || 0 }));

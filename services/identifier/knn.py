@@ -136,12 +136,16 @@ def decide(
     accept_probability: float = 0.6,
     min_margin: float = 0.2,
     min_specimens: int = 2,
+    no_match: float | None = None,
 ) -> Decision:
+    """`no_match`: below this similarity no type is named. From there up to `ood_similarity` the best type is named, but as uncertain."""
     if not candidates:
         return Decision("unknown", [], "Reference set is empty.")
     top = candidates[0]
-    if top.best_similarity < ood_similarity:
+    if top.best_similarity < (ood_similarity if no_match is None else no_match):
         return Decision("unknown", candidates[:3], "Nothing in the reference set looks similar enough.")
+    if top.best_similarity < ood_similarity:
+        return Decision("uncertain", candidates[:3], "The most similar photo is not very similar.")
     margin = top.probability - (candidates[1].probability if len(candidates) > 1 else 0.0)
     if top.probability < accept_probability or margin < min_margin:
         return Decision("uncertain", candidates[:3], "Several candidates are close.")

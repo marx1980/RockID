@@ -72,7 +72,8 @@ export async function pack({ items, labels, title, extra, step = () => {} }) {
   const zip = new ZipWriter(), out = { app: FORMAT, v: VERSION, at: new Date().toISOString(), items: [], labels: [] }, all = items.length + labels.length;
   const put = (url, name) => { const f = bytes(url); if (!f) return url; const path = `photos/${name}.${f.ext}`; zip.add(path, f.b); return path; };
   for (const [i, it] of items.entries()) {
-    const name = `${slug(title(it))}-${i + 1}`, rec = { ...it, photo: put(it.photo, name + "-1") };
+    const name = `${slug(title(it))}-${i + 1}`, full = it.full && await extra(it.full), rec = { ...it, photo: put(it.photo, full ? "small/" + name : name + "-1") };
+    delete rec.full; if (full) rec.full = { id: it.full, photo: put(full.photo, name + "-1") };
     if (it.photos) {
       rec.photos = [];
       for (const id of it.photos) { const p = await extra(id); if (p) rec.photos.push({ id, photo: put(p.photo, `${name}-${rec.photos.length + 2}`) }); }
@@ -87,6 +88,7 @@ export async function pack({ items, labels, title, extra, step = () => {} }) {
 const text = s => typeof s === "string" && s !== "";
 const isFind = r => r && text(r.id) && !isNaN(Date.parse(r.at)) && text(r.photo) && Array.isArray(r.candidates) && r.candidates.every(c => c && text(c.taxon))
   && (!r.candidates.length || !!r.candidates[r.sel]) && (!r.photos || (Array.isArray(r.photos) && r.photos.every(p => p && text(p.id) && text(p.photo))))
+  && (!r.full || (text(r.full.id) && text(r.full.photo)))
   && (!r.find || !r.find.gps || (Array.isArray(r.find.gps) && r.find.gps.length === 2 && r.find.gps.every(Number.isFinite)));
 
 /** What a backup file holds. Photos are still paths in it; `photo(path)` reads one. */

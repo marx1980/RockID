@@ -191,3 +191,11 @@ Marko asked for the ID to draw on the whole photo collection and on reference wo
 - The written colours count like 20 photos, so they lead where photos are few and fade where there are many.
 - Rejected after tests: written shine and texture as a second vote on the photo (no gain; they are questions on the Tests card instead), and the photos of types that are not live.
 - Accepted cost: K-feldspar, hematite and labradorite lose 4 to 9 points on museum photos.
+
+## 2026-12-26 Only the stone decides
+Marko: the app is nowhere near useful. The camera sent everything around the frame, the quality check refused 41% of good photos, and stones on the ground fell under the "No match" limit. Measurements in results/framing/RESULT.md.
+- The stone is found with the patches of the image model that is there anyway, so nothing more is downloaded. Cost: a second look at small stones, which about doubles the time of a scan.
+- The library's vectors are not masked: museum photos score the same either way, and a new library would mean embedding all photos again.
+- A photo with a flaw gets an answer and the flaw is shown beside it. Refused photos were identified as well as the others.
+- `no_match` 0.5 instead of 0.654. Accepted cost: types the app does not know are called "No match" in 12 to 20% of cases instead of 52 to 55%; the rest get a wrong name marked "Unsure". "Likely" keeps its old limits.
+- A scan keeps its photo in full size (up to 1600 px). Before, the only copy of a camera photo was 560 px wide.

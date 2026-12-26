@@ -72,6 +72,7 @@ const {{ taxa }} = JSON.parse(fs.readFileSync("{ROOT / 'app/data.json'}", "utf8"
 const names = q => search(taxa, q).map(f => taxa[f.id].name);
 assert.equal(names("").length, Object.keys(taxa).length);
 assert.deepEqual(search(taxa, "Tiger’s eye"), [{{ id: "min.quartz", via: "Tiger's eye" }}]);
+assert.deepEqual(search(taxa, "кварц"), []);
 assert.deepEqual(search(taxa, "QUARTZ")[0], {{ id: "min.quartz" }});
 assert.deepEqual(names("bastnasite"), ["Bastnäsite"]);
 assert.deepEqual(names("SiO2"), ["Carnelian", "Quartz"]);
