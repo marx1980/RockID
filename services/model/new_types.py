@@ -4,7 +4,7 @@
   python -m services.model.new_types confirm <reference prefix> <reference.csv> select.json out.json \
       <set name>=<embeddings prefix>:<truth.csv> ...
 
-select   Every library photo is identified by the app's own ranking after all photos by its photographer (or museum)
+select   Every library photo is ranked by its image vector (without colours) after all photos by its photographer (or museum)
          are taken out, so each answer rests on other people's stones. The weakest new type below the bar is dropped
          and the rest is scored again until every type left passes. If the live types then lose more than allowed, the type
          whose removal gives them back the most is dropped until they don't.
@@ -42,7 +42,7 @@ class Library:
         return self.vec @ self.vec.T
 
     def rank(self, sims, mask, k=50) -> list:
-        """identify() from the app, over the photos in `mask`: vote on the form, then rank types within it."""
+        """identify() without the colour step, over the photos in `mask`: vote on the form, then rank types within it."""
         def top(m):
             idx = np.flatnonzero(m)
             best = idx[np.argpartition(-sims[idx], min(k, len(idx)) - 1)[:k]] if len(idx) else idx

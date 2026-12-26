@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from services.evaluator.metrics import CaseResult, report
+from services.identifier.colour import COLOUR_DEFAULTS, ColourIndex, add_colour, load_extra
 from services.identifier.knn import FORM_DEFAULTS, Neighbor, ReferenceIndex, ReferenceItem, aggregate, decide, identify
 
 GRID = {
@@ -24,6 +25,7 @@ GRID = {
     "min_specimens": [1, 2],
 }
 TARGET_SELECTIVE_ACCURACY = 0.8
+VOTE = {"neighbours": 200, "stones": 8}  # chosen with the colour settings, see results/features/RESULT.md
 
 
 def load(prefix: str | Path) -> tuple[np.ndarray, dict]:
@@ -46,24 +48,40 @@ def _decide_rows(cands_list, truths, cfg) -> list[CaseResult]:
     return rows
 
 
-def loso_candidates(vec: np.ndarray, meta: dict):
+def colour_index(prefix, meta, cfg=None) -> ColourIndex | None:
+    extra = load_extra(prefix)
+    return ColourIndex.of(meta, extra, cfg) if extra else None
+
+
+def ranked(index, colours: ColourIndex | None, item: dict, vector, config: dict):
+    """The app's whole ranking for one photo: image vector, then the colours of the stone."""
+    cands, form, form_p, restricted = identify(index, vector, 50, config.get("form"), config.get("vote"))
+    if colours and "c" in item:
+        cands = add_colour(cands, colours.fit(item["c"]), config.get("colour"))
+    return cands, form, form_p, restricted
+
+
+def loso_candidates(vec: np.ndarray, meta: dict, colours: ColourIndex | None = None, vote: dict | None = None):
     """For each reference photo, vote on its form and rank taxa using only *other* specimens,
     exactly as the app does (form vote, then references of that form when the vote is clear)."""
     items = _items(meta)
     sims = vec @ vec.T
     forms = np.array([it.form for it in items])
+    k, stones = (vote["neighbours"], vote["stones"]) if vote else (50, 3)
     out, truths, best_correct, pred_forms = [], [], [], []
     for i, it in enumerate(items):
         keep = np.array([o.specimen_id != it.specimen_id for o in items])
         s_i = np.where(keep, sims[i], -np.inf)
-        top = lambda mask: [j for j in np.argsort(-np.where(mask, s_i, -np.inf))[:50] if np.isfinite(s_i[j]) and mask[j]]
-        neighbors = [Neighbor(items[j], float(s_i[j])) for j in top(np.ones(len(items), bool))]
-        votes = aggregate(neighbors, key=lambda x: x.form)
+        top = lambda mask, n: [j for j in np.argsort(-np.where(mask, s_i, -np.inf))[:n] if np.isfinite(s_i[j]) and mask[j]]
+        neighbors = [Neighbor(items[j], float(s_i[j])) for j in top(np.ones(len(items), bool), k)]
+        votes = aggregate(neighbors[:50], key=lambda x: x.form)
         form, form_p = (votes[0].taxon_id, votes[0].probability) if votes else ("natural", 0.0)
         pool = forms == form
         if votes and form_p >= FORM_DEFAULTS["min_form_p"] and int((pool & keep).sum()) >= FORM_DEFAULTS["min_pool"]:
-            neighbors = [Neighbor(items[j], float(s_i[j])) for j in top(pool)]
-        cands = aggregate(neighbors)
+            neighbors = [Neighbor(items[j], float(s_i[j])) for j in top(pool, k)]
+        cands = aggregate(neighbors, max_specimens_per_taxon=stones)
+        if colours and "c" in meta["items"][i]:
+            cands = add_colour(cands, colours.fit(meta["items"][i]["c"], without=it.specimen_id), colours.cfg)
         out.append(cands)
         truths.append(it.taxon_id)
         pred_forms.append(form)
@@ -74,7 +92,8 @@ def loso_candidates(vec: np.ndarray, meta: dict):
 
 def calibrate(prefix, config_out, report_out=None) -> dict:
     vec, meta = load(prefix)
-    cands, truths, best_correct, pred_forms = loso_candidates(vec, meta)
+    colours = colour_index(prefix, meta)
+    cands, truths, best_correct, pred_forms = loso_candidates(vec, meta, colours, VOTE if colours else None)
     # Out-of-distribution floor: below what 95% of correct matches reach.
     ood = float(np.percentile(best_correct, 5)) if best_correct else 0.35
     sweep, chosen = [], None
@@ -91,7 +110,7 @@ def calibrate(prefix, config_out, report_out=None) -> dict:
         "model": meta["model"], "dtype": meta["dtype"], "dim": meta["dim"], "decision": cfg,
         "calibrated_on": "reference leave-one-specimen-out", "target_selective_accuracy": TARGET_SELECTIVE_ACCURACY,
         "met_target": bool(ok), "reference_photos": len(meta["items"]), "date": date.today().isoformat(),
-        "form": dict(FORM_DEFAULTS),
+        "form": dict(FORM_DEFAULTS), **({"vote": VOTE, "colour": dict(COLOUR_DEFAULTS)} if colours else {}),
     }
     Path(config_out).write_text(json.dumps(config, indent=1))
     if report_out:
@@ -113,12 +132,12 @@ def score(ref_prefix, ch_prefix, challenge_csv, config_path, json_out, md_out) -
     rvec, rmeta = load(ref_prefix)
     cvec, cmeta = load(ch_prefix)
     config = json.loads(Path(config_path).read_text())
-    cfg, form_cfg = config["decision"], config.get("form")
-    index = ReferenceIndex(_items(rmeta), rvec)
+    cfg = config["decision"]
+    index, colours = ReferenceIndex(_items(rmeta), rvec), colour_index(ref_prefix, rmeta, config.get("colour"))
     # Predictions are computed and frozen before any label is read.
     preds = {}
     for it, v in zip(cmeta["items"], cvec):
-        cands, form, form_p, restricted = identify(index, v, 50, form_cfg)
+        cands, form, form_p, restricted = ranked(index, colours, it, v, config)
         d = decide(cands, **cfg)
         preds[it["id"]] = {"status": d.status, "ranked": [c.taxon_id for c in d.candidates],
                            "p": [round(c.probability, 4) for c in d.candidates],
@@ -148,7 +167,7 @@ def rescore(predictions_json, challenge_csv, json_out, md_out, cfg=None, rmeta=N
     model = f"{rmeta['model']} ({rmeta['dtype']})" if rmeta else "see app/model/config.json"
     refs = len(rmeta["items"]) if rmeta else "?"
     lines = [
-        f"# Baseline: {model}, specimen-balanced k-NN", "",
+        f"# Baseline: {model}, specimen-balanced k-NN{' + colours' if cfg and rmeta and any('c' in i for i in rmeta['items']) else ''}", "",
         f"Date {date.today().isoformat()} · reference photos {refs} · challenge cases {len(rows)} (not embedded: {not_embedded})", "",
         "Challenge photos come from photographers, specimens and source pages absent from the reference set.", "",
         "## Shortlist (ignores the app's confidence verdict)", "",
@@ -172,13 +191,13 @@ def score_forms(ref_prefix, set_prefix, set_csv, config_path, json_out, md_out) 
     rvec, rmeta = load(ref_prefix)
     svec, smeta = load(set_prefix)
     config = json.loads(Path(config_path).read_text())
-    index = ReferenceIndex(_items(rmeta), rvec)
+    index, colours = ReferenceIndex(_items(rmeta), rvec), colour_index(ref_prefix, rmeta, config.get("colour"))
     with Path(set_csv).open(newline="", encoding="utf-8") as fh:
         truth = {r["case_id"]: r for r in csv.DictReader(fh)}
     by: dict[str, list] = {}
     for it, v in zip(smeta["items"], svec):
         t = truth[it["id"]]
-        cands, form, _p, restricted = identify(index, v, 50, config.get("form"))
+        cands, form, _p, restricted = ranked(index, colours, it, v, config)
         by.setdefault(t["form"], []).append((t["ground_truth_id"], [c.taxon_id for c in cands[:3]], form, restricted))
     out = {}
     for f, rows in sorted(by.items()):
@@ -204,12 +223,12 @@ def ood_sweep(ref_prefix, ood_prefix, ood_csv, config_path, json_out, md_out) ->
     rvec, rmeta = load(ref_prefix)
     ovec, ometa = load(ood_prefix)
     config = json.loads(Path(config_path).read_text())
-    index = ReferenceIndex(_items(rmeta), rvec)
+    index, colours = ReferenceIndex(_items(rmeta), rvec), colour_index(ref_prefix, rmeta, config.get("colour"))
     with Path(ood_csv).open(newline="", encoding="utf-8") as fh:
         groups = {r["case_id"]: r.get("ood_group", "") for r in csv.DictReader(fh)}
-    ood = [identify(index, v, 50, config.get("form"))[0] for v in ovec]
+    ood = [ranked(index, colours, it, v, config)[0] for it, v in zip(ometa["items"], ovec)]
     ood_groups = [groups.get(it["id"], "") for it in ometa["items"]]
-    loso, truths, _best, _forms = loso_candidates(rvec, rmeta)
+    loso, truths, _best, _forms = loso_candidates(rvec, rmeta, colours, config.get("vote"))
     rows = []
     shipped = config["decision"]
     grid = [shipped] + [{"ood_similarity": f, "accept_probability": ap, "min_margin": mm, "min_specimens": ms}

@@ -81,14 +81,16 @@ export const FORM_DEFAULTS = { min_form_p: 0.6, min_pool: 30 };
 
 // Vote on the form (natural, tumbled, polished) from all references; when the vote is clear and the
 // form has enough photos, rank taxa among references of that form only. Mirrors knn.identify.
-export function identify(index, q, k = 50, formCfg = {}) {
+// `vote` asks more photos about the type than about the form ({ neighbours, stones }).
+export function identify(index, q, k = 50, formCfg = {}, vote = null) {
   const cfg = { ...FORM_DEFAULTS, ...formCfg };
   const neighbors = index.search(q, k);
   const votes = aggregate(neighbors, 0.05, 3, item => item.f || "natural");
   const form = votes.length ? votes[0].taxon : "natural", formP = votes.length ? votes[0].p : 0;
-  if (votes.length && formP >= cfg.min_form_p && index.count(form) >= cfg.min_pool)
-    return { cands: aggregate(index.search(q, k, form)), form, formP, restricted: true };
-  return { cands: aggregate(neighbors), form, formP, restricted: false };
+  const restricted = !!votes.length && formP >= cfg.min_form_p && index.count(form) >= cfg.min_pool;
+  if (!restricted && !vote) return { cands: aggregate(neighbors), form, formP, restricted };
+  const near = index.search(q, vote ? vote.neighbours : k, restricted ? form : null);
+  return { cands: aggregate(near, 0.05, vote ? vote.stones : 3), form, formP, restricted };
 }
 
 export function decide(cands, cfg = {}) {
@@ -162,4 +164,47 @@ export function stoneColours(image) {
     total += weight;
   }
   return total ? out.map(x => x / total) : out;
+}
+
+// The measured shares in whole percent, as reference.json keeps them.
+export const percent = shares => Array.from(shares, x => Math.round(100 * x));
+
+const COLOUR_DEFAULTS = { width: 0.25, prior: 20, weight: 0.5, floor: 0.003 };
+
+// How well each type fits the colours of a photo (1 = as well as the average type). Mirrors services/identifier/colour.py.
+//   items: { t, c } per library photo; extra: colours.json, with further photos' colours and the written colours per type.
+export class ColourIndex {
+  constructor(items, extra, cfg = {}) {
+    this.cfg = { ...COLOUR_DEFAULTS, ...cfg };
+    this.types = Object.keys(extra.written).sort();
+    const at = new Map(this.types.map((t, i) => [t, i])), n = COLOURS.length;
+    const all = [...items.filter(i => i.c), ...Object.entries(extra.photos).flatMap(([t, cs]) => cs.map(c => ({ t, c })))].filter(i => at.has(i.t));
+    this.label = all.map(i => at.get(i.t));
+    this.root = Float64Array.from(all.flatMap(i => i.c.map(x => Math.sqrt(x / 100))));
+    const w = this.types.map(t => { const s = extra.written[t].reduce((a, b) => a + b, 0); return extra.written[t].map(x => x / s); });
+    const mean = Array.from({ length: n }, (_, j) => w.reduce((s, r) => s + r[j], 0) / w.length);
+    this.log = w.map(r => r.map((x, j) => Math.log(x / mean[j])));
+  }
+  fit(colours) {
+    const n = COLOURS.length, T = this.types.length, q = colours.map(x => x / 100), rq = q.map(Math.sqrt);
+    const near = new Float64Array(T), photos = new Float64Array(T);
+    let sum = 0;
+    this.label.forEach((t, i) => {
+      let d = 0;
+      for (let j = 0; j < n; j++) d += (this.root[i * n + j] - rq[j]) ** 2;
+      const k = Math.exp(-d / (2 * this.cfg.width ** 2));
+      near[t] += k; photos[t]++; sum += k;
+    });
+    const written = this.log.map(r => Math.exp(r.reduce((s, x, j) => s + x * q[j], 0))), avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+    const mw = avg(written), mk = sum / this.label.length, m = this.cfg.prior;
+    const fit = written.map((w, t) => (near[t] + m * mk * w / mw) / (photos[t] + m)), mf = avg(fit);
+    return new Map(this.types.map((t, i) => [t, fit[i] / mf]));
+  }
+}
+
+// Re-weigh the types found by the image vector with the fit of their colours.
+export function addColour(cands, fit, cfg = {}) {
+  const { weight, floor } = { ...COLOUR_DEFAULTS, ...cfg };
+  const raw = cands.map(c => (c.p + floor) * (fit.get(c.taxon) ?? 1) ** weight), total = raw.reduce((a, b) => a + b, 0);
+  return cands.map((c, i) => ({ ...c, p: raw[i] / total })).sort((a, b) => b.p - a.p);
 }
