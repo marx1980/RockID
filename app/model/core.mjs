@@ -101,3 +101,65 @@ export function decide(cands, cfg = {}) {
   if (top.specimens.length < min_specimens) return { status: "uncertain", candidates: three };
   return { status: "identified", candidates: three };
 }
+
+// ---------- colour ----------
+// The image vector follows shape and texture more than colour, so the stone's colours are measured apart.
+
+export const COLOURS = ["white", "grey", "black", "brown", "red", "pink", "orange", "yellow", "green", "blue", "purple"];
+const clip = x => Math.min(1, Math.max(0, x));
+
+// One pixel (0-1) as shares of the named colours, added to `out` with weight w.
+function addNamed(r, g, b, w, out) {
+  const max = Math.max(r, g, b), d = max - Math.min(r, g, b), s = max > 0 ? d / max : 0;
+  let h = 0;
+  if (d > 1e-6) h = 60 * (max === r ? (((g - b) / d) % 6 + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  const neutral = Math.max(clip((0.24 - s) / 0.12), clip((0.17 - max) / 0.07)), black = clip((0.32 - max) / 0.14), white = clip((max - 0.68) / 0.14);
+  out[2] += w * neutral * black;
+  out[0] += w * neutral * (1 - black) * white;
+  out[1] += w * neutral * (1 - black) * (1 - white);
+  const dark = max < 0.62, pale = s < 0.45 && !dark;
+  const hue = h < 14 || h >= 345 ? (pale ? 5 : 4) : h < 42 ? (dark || s < 0.5 ? 3 : 6) : h < 68 ? (dark ? 3 : 7) : h < 170 ? 8 : h < 255 ? 9 : h < 310 ? 10 : 5;
+  out[hue] += w * (1 - neutral);
+}
+
+// The photo at 96 px, each pixel the average of the ones it covers.
+function shrink({ data, width: W, height: H, channels: C }, size = 96) {
+  const f = Math.max(1, Math.max(W, H) / size), w = Math.max(1, Math.round(W / f)), h = Math.max(1, Math.round(H / f)), px = new Float32Array(w * h * 3);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const x0 = Math.floor(x * W / w), x1 = Math.max(x0 + 1, Math.floor((x + 1) * W / w)), y0 = Math.floor(y * H / h), y1 = Math.max(y0 + 1, Math.floor((y + 1) * H / h));
+    for (let c = 0; c < 3; c++) {
+      let s = 0;
+      for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) s += data[(j * W + i) * C + (C < 3 ? 0 : c)];
+      px[(y * w + x) * 3 + c] = s / ((x1 - x0) * (y1 - y0));
+    }
+  }
+  return { px, w, h };
+}
+
+const median = a => { const s = Float32Array.from(a).sort(), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+// Shares of the named colours in the stone: the middle of the photo counts most, and a plain backdrop is left out.
+export function stoneColours(image) {
+  const { px, w, h } = shrink(image), n = w * h, edge = new Float32Array(n), ring = [];
+  for (let i = 0; i < n; i++) {
+    edge[i] = 2 * Math.max(Math.abs((i % w) / Math.max(1, w - 1) - 0.5), Math.abs(Math.floor(i / w) / Math.max(1, h - 1) - 0.5));
+    if (edge[i] > 0.93) ring.push(i);
+  }
+  const back = [0, 1, 2].map(c => median(ring.map(i => px[i * 3 + c])));
+  const off = i => Math.abs(px[i * 3] - back[0]) + Math.abs(px[i * 3 + 1] - back[1]) + Math.abs(px[i * 3 + 2] - back[2]);
+  let plain = ring.filter(i => off(i) < 45).length > 0.6 * ring.length;
+  if (plain) {
+    let inner = 0, stone = 0;
+    for (let i = 0; i < n; i++) if (edge[i] < 0.9) { inner++; stone += off(i) > 60; }
+    plain = stone > 0.06 * inner; // else the stone has the colour of the backdrop
+  }
+  const out = new Float32Array(COLOURS.length);
+  let total = 0;
+  for (let i = 0; i < n; i++) {
+    const weight = plain && off(i) <= 60 ? 0 : clip((0.95 - edge[i]) / 0.35);
+    if (!weight) continue;
+    addNamed(px[i * 3] / 255, px[i * 3 + 1] / 255, px[i * 3 + 2] / 255, weight, out);
+    total += weight;
+  }
+  return total ? out.map(x => x / total) : out;
+}

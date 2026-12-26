@@ -1,0 +1,222 @@
+taxon_id,colours,sometimes,shine,look,see_through,weight,density,sources
+min.quartz,white,grey|pink|orange|yellow|purple|brown|black|green,glassy|waxy,crystals|massive|fine,yes,normal,,https://en.wikipedia.org/wiki/Quartz
+min.calcite,white,yellow|orange|brown|grey|pink,glassy|pearly,crystals|massive|rounded|grains,yes,normal,2.71,https://en.wikipedia.org/wiki/Calcite
+min.pyrite,yellow,brown,metallic,crystals|massive|grains|rounded,no,heavy,4.95–5.1,https://en.wikipedia.org/wiki/Pyrite
+min.fluorite,purple|green|white,blue|yellow|pink|brown,glassy,crystals|massive|layers,yes,normal|heavy,3.18–3.56,https://en.wikipedia.org/wiki/Fluorite
+min.gypsum,white,grey|yellow|brown|orange|pink,glassy|pearly|silky,crystals|needles|sheets|massive,yes,normal,2.31–2.33,https://en.wikipedia.org/wiki/Gypsum
+min.hematite,grey|red|black,brown,metallic|dull,rounded|massive|earthy|sheets|crystals,no,heavy,5.26,https://en.wikipedia.org/wiki/Hematite
+min.magnetite,black|grey,,metallic,crystals|grains|massive,no,heavy,5.17–5.18,https://en.wikipedia.org/wiki/Magnetite
+min.malachite,green,,silky|dull|glassy,rounded|layers|massive|needles,no,normal|heavy,3.6–4,https://en.wikipedia.org/wiki/Malachite
+min.azurite,blue,green,glassy|dull,crystals|massive|rounded|earthy,partly,heavy,3.773,https://en.wikipedia.org/wiki/Azurite
+min.muscovite,white|grey,yellow|green|brown,pearly|glassy,sheets,yes,normal,2.76–3,https://en.wikipedia.org/wiki/Muscovite
+min.biotite,black|brown,green,glassy|pearly,sheets,partly,normal,2.7–3.3,https://en.wikipedia.org/wiki/Biotite
+min.k-feldspar,pink|white|orange,yellow|green|grey,glassy|pearly,crystals|massive,partly,normal,,https://en.wikipedia.org/wiki/Orthoclase https://en.wikipedia.org/wiki/Microcline https://en.wikipedia.org/wiki/Potassium_feldspar https://en.wikipedia.org/wiki/Sanidine
+rock.granite,pink|white|grey,red|black,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Granite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.basalt,black|grey,brown,dull,fine|holes,no,normal,,https://en.wikipedia.org/wiki/Basalt https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.limestone,grey|white|yellow,brown|black|orange,dull,fine|fragments|layers|rounded,no,normal,,https://en.wikipedia.org/wiki/Limestone https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.sandstone,yellow|brown|red|orange|grey,white|pink,dull,grains|layers,no,normal,,https://en.wikipedia.org/wiki/Sandstone https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.chert,grey|brown|white,black|red|green,waxy|dull,fine|layers,no,normal,,https://en.wikipedia.org/wiki/Chert https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.marble,white|grey,pink|green|black|yellow,glassy|waxy|dull,grains|layers,partly,normal,,https://en.wikipedia.org/wiki/Marble https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.slate,grey|black,purple|green|blue|red,dull|silky,sheets|fine,no,normal,,https://en.wikipedia.org/wiki/Slate https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.gneiss,grey|white|black,pink,dull,layers|grains,no,normal,,https://en.wikipedia.org/wiki/Gneiss https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.quartzite,white|grey|pink,red|yellow|brown,glassy|waxy,grains|fine,partly,normal,,https://en.wikipedia.org/wiki/Quartzite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+min.topaz,white|yellow,blue|pink|orange|brown,glassy,crystals,yes,normal|heavy,3.49–3.57,https://en.wikipedia.org/wiki/Topaz
+min.cassiterite,black|brown,red|yellow,glassy|metallic|waxy,crystals|massive|rounded|grains,partly,heavy,6.98–7.1,https://en.wikipedia.org/wiki/Cassiterite
+min.beryl,green|blue,yellow|pink|white,glassy,crystals|massive,yes,normal,2.63–2.92,https://en.wikipedia.org/wiki/Beryl
+min.silver,white|grey,black,metallic,needles|massive,no,heavy,,https://en.wikipedia.org/wiki/Silver
+min.gold,yellow,orange,metallic,massive|crystals|needles,no,heavy,,https://en.wikipedia.org/wiki/Gold
+min.corundum,red|blue,grey|pink|brown|purple|yellow,glassy,crystals|grains,partly,heavy,3.95–4.1,https://en.wikipedia.org/wiki/Corundum
+min.diopside,green,white|grey|blue,glassy|dull,crystals|grains|massive,partly,normal,3.278,https://en.wikipedia.org/wiki/Diopside
+min.albite,white,grey|blue,glassy|pearly,crystals|sheets|massive,partly,normal,2.6–2.65,https://en.wikipedia.org/wiki/Albite
+min.arsenopyrite,grey|white,,metallic,crystals|grains|massive,no,heavy,5.9–6.2,https://en.wikipedia.org/wiki/Arsenopyrite
+min.hornblende,black,green|brown,glassy|dull,crystals|grains,no,normal,2.9,https://en.wikipedia.org/wiki/Hornblende
+min.chromite,black,brown,metallic|dull|waxy,grains|massive,no,heavy,4.5–4.8,https://en.wikipedia.org/wiki/Chromite
+min.copper,orange|red|brown,green,metallic,needles|massive|crystals,no,heavy,8.95,https://en.wikipedia.org/wiki/Copper https://en.wikipedia.org/wiki/Native_copper
+min.ilmenite,black|grey,,metallic,massive|grains|crystals,no,heavy,4.7–4.79,https://en.wikipedia.org/wiki/Ilmenite
+min.spinel,red|black,pink|blue|purple|green,glassy,crystals,partly,normal|heavy,,https://en.wikipedia.org/wiki/Spinel
+min.amber,yellow|orange|brown,red,waxy|glassy,massive|rounded,yes,light,,https://en.wikipedia.org/wiki/Amber
+min.tetrahedrite,grey|black,,metallic,crystals|massive|grains,no,heavy,4.97,https://en.wikipedia.org/wiki/Tetrahedrite
+min.spodumene,white|pink|green,purple|yellow|grey,glassy|pearly,crystals|massive,partly,normal,3.03–3.23,https://en.wikipedia.org/wiki/Spodumene
+min.actinolite,green,black|grey,glassy|silky,needles|crystals,partly,normal,,https://en.wikipedia.org/wiki/Actinolite
+min.aegirine,green|black,brown,glassy|waxy,crystals|needles,no,normal|heavy,3.5–3.6,https://en.wikipedia.org/wiki/Aegirine
+min.graphite,black|grey,,metallic|dull,sheets|massive|earthy,no,light|normal,1.9–2.3,https://en.wikipedia.org/wiki/Graphite
+min.sphalerite,brown|black|yellow,red|green,waxy|glassy|metallic,crystals|grains|massive,partly,heavy,3.9–4.2,https://en.wikipedia.org/wiki/Sphalerite
+min.vivianite,blue|green,black,glassy|pearly|dull,crystals|earthy|rounded,yes,normal,2.68,https://en.wikipedia.org/wiki/Vivianite
+min.sulfur,yellow,,waxy|glassy|dull,crystals|massive|earthy,partly,normal,,https://en.wikipedia.org/wiki/Sulfur
+min.tremolite,white|grey,green|pink,glassy|silky,needles|crystals,partly,normal,2.99–3.03,https://en.wikipedia.org/wiki/Tremolite
+min.pyrargyrite,red|black,grey,glassy|metallic,crystals|massive,partly,heavy,5.82,https://en.wikipedia.org/wiki/Pyrargyrite
+min.zircon,brown|red,yellow|grey|green|blue,glassy|waxy,crystals,partly,heavy,4.6–4.7,https://en.wikipedia.org/wiki/Zircon
+min.andalusite,pink|brown,grey|green|red|white,glassy|dull,crystals,partly,normal,,https://en.wikipedia.org/wiki/Andalusite
+min.cuprite,red,black,glassy|metallic|dull,crystals|needles|massive|earthy,partly,heavy,6.14,https://en.wikipedia.org/wiki/Cuprite
+min.wollastonite,white,grey,silky|pearly|glassy,needles|massive,partly,normal,2.86–3.09,https://en.wikipedia.org/wiki/Wollastonite
+min.marcasite,yellow|grey,green,metallic,crystals|rounded|massive,no,heavy,4.875–4.887,https://en.wikipedia.org/wiki/Marcasite
+min.rhodonite,pink|red,black|brown,glassy|pearly,massive|crystals|grains,partly,normal|heavy,3.57–3.76,https://en.wikipedia.org/wiki/Rhodonite
+min.galena,grey,,metallic,crystals|massive|grains,no,heavy,7.2–7.6,https://en.wikipedia.org/wiki/Galena
+min.apatite,green|blue,yellow|brown|purple|white,glassy|waxy,crystals|massive|grains,yes,normal,3.16–3.22,https://en.wikipedia.org/wiki/Apatite
+min.augite,black|green,brown,glassy|dull,crystals|grains,no,normal|heavy,3.19–3.56,https://en.wikipedia.org/wiki/Augite
+min.oligoclase,white|grey,green|pink,glassy,massive|crystals,partly,normal,2.64–2.66,https://en.wikipedia.org/wiki/Oligoclase
+min.limonite,brown|yellow|orange,,dull,earthy|massive|rounded|crystals,no,normal|heavy,2.9–4.3,https://en.wikipedia.org/wiki/Limonite
+min.eudialyte,red|pink,brown,glassy,grains|massive|crystals,partly,normal,2.74–3.1,https://en.wikipedia.org/wiki/Eudialyte
+min.carnelian,orange|red,brown,waxy|glassy,massive|fine|layers|rounded,yes,normal,2.58–2.64,https://en.wikipedia.org/wiki/Carnelian
+min.pollucite,white,grey|pink,glassy|waxy,massive,yes,normal,2.7–3,https://en.wikipedia.org/wiki/Pollucite
+min.nephrite,green,white|brown|black,waxy|dull,massive|fine,partly,normal,,https://en.wikipedia.org/wiki/Nephrite
+min.bismuth,grey,pink|yellow|blue|purple,metallic,crystals|massive,no,heavy,,https://en.wikipedia.org/wiki/Bismuth
+min.bournonite,grey|black,,metallic,crystals|massive,no,heavy,5.7–5.9,https://en.wikipedia.org/wiki/Bournonite
+min.barite,white|yellow,blue|brown|grey|pink,glassy|pearly,crystals|sheets|massive,partly,heavy,4.3–5,https://en.wikipedia.org/wiki/Baryte
+min.chrysoberyl,yellow|green,brown,glassy,crystals,yes,normal|heavy,3.5–3.84,https://en.wikipedia.org/wiki/Chrysoberyl
+min.kyanite,blue,white|grey|green|black,glassy|pearly,crystals|needles,partly,normal|heavy,3.53–3.65,https://en.wikipedia.org/wiki/Kyanite
+min.celestine,blue|white,grey,glassy|pearly,crystals,yes,heavy,,https://en.wikipedia.org/wiki/Celestine_(mineral)
+min.labradorite,grey|blue,green|yellow|black|orange,glassy|pearly,massive|crystals,partly,normal,2.68–2.72,https://en.wikipedia.org/wiki/Labradorite
+min.pectolite,white,blue|grey,silky|glassy,needles|rounded,partly,normal,2.84–2.9,https://en.wikipedia.org/wiki/Pectolite
+min.hedenbergite,green|black,brown,glassy|dull,crystals|needles|massive,no,normal|heavy,,https://en.wikipedia.org/wiki/Hedenbergite
+min.arsenic,grey,black,metallic|dull,rounded|massive,no,heavy,,https://en.wikipedia.org/wiki/Arsenic
+min.cancrinite,yellow,orange|white|blue|grey,glassy|waxy,massive,partly,normal,2.42–2.51,https://en.wikipedia.org/wiki/Cancrinite
+min.proustite,red,grey,glassy,crystals|massive,partly,heavy,5.57–5.625,https://en.wikipedia.org/wiki/Proustite
+min.stibnite,grey,blue|black,metallic,needles|crystals|massive,no,heavy,4.63,https://en.wikipedia.org/wiki/Stibnite
+min.lapis-lazuli,blue,white|yellow,dull|waxy,massive|fine,no,normal,,https://en.wikipedia.org/wiki/Lapis_lazuli
+min.andradite,green|brown|black,yellow|red,glassy|waxy,crystals|grains,partly,heavy,3.859,https://en.wikipedia.org/wiki/Andradite
+min.chalcopyrite,yellow,purple|blue|green|red,metallic,massive|crystals|rounded,no,heavy,4.1–4.3,https://en.wikipedia.org/wiki/Chalcopyrite
+min.cobaltite,white|grey,pink,metallic,crystals|grains|massive,no,heavy,,https://en.wikipedia.org/wiki/Cobaltite
+min.aragonite,white,brown|orange|yellow|red|blue,glassy|waxy,needles|crystals|rounded,partly,normal,2.94,https://en.wikipedia.org/wiki/Aragonite
+min.natrolite,white,pink,glassy|silky,needles,yes,normal,2.25,https://en.wikipedia.org/wiki/Natrolite
+min.pyrrhotite,brown|yellow,grey,metallic,massive|crystals,no,heavy,4.58–4.65,https://en.wikipedia.org/wiki/Pyrrhotite
+min.grossular,green|orange,brown|yellow|white|pink,glassy|waxy,crystals|massive,partly,normal|heavy,,https://en.wikipedia.org/wiki/Grossular
+min.rutile,red|brown|black,yellow,glassy|metallic,needles|crystals,no,heavy,4.23,https://en.wikipedia.org/wiki/Rutile
+min.tourmaline,black|green|pink,brown|blue|red,glassy|waxy,crystals|needles,partly,normal,,https://en.wikipedia.org/wiki/Tourmaline
+min.molybdenite,grey,,metallic,sheets|massive,no,heavy,4.73,https://en.wikipedia.org/wiki/Molybdenite
+min.almandine,red|brown,purple|black,glassy|waxy,crystals|grains,partly,heavy,,https://en.wikipedia.org/wiki/Almandine
+min.cinnabar,red,brown|grey,glassy|dull,massive|crystals|earthy,partly,heavy,,https://en.wikipedia.org/wiki/Cinnabar
+min.epidote,green,yellow|black,glassy|waxy,crystals|needles|massive,partly,normal,3.38–3.49,https://en.wikipedia.org/wiki/Epidote
+min.vesuvianite,green|brown,yellow|purple,glassy|waxy,crystals|massive,partly,normal,3.32–3.43,https://en.wikipedia.org/wiki/Vesuvianite
+min.dolomite,white|pink,grey|brown|yellow,glassy|pearly,crystals|massive|grains,partly,normal,2.84–2.86,https://en.wikipedia.org/wiki/Dolomite_(mineral)
+min.scheelite,white|orange|yellow,brown|grey,glassy,crystals|massive,partly,heavy,5.9–6.1,https://en.wikipedia.org/wiki/Scheelite
+min.goethite,brown|black|yellow,orange|red,metallic|dull|silky,rounded|needles|earthy|massive,no,normal|heavy,3.3–4.3,https://en.wikipedia.org/wiki/Goethite
+min.elbaite,green|pink,red|blue|yellow,glassy,crystals,yes,normal,2.9–3.2,https://en.wikipedia.org/wiki/Elbaite
+min.titanite,green|yellow|brown,black,glassy|waxy,crystals|massive,partly,normal|heavy,3.48–3.6,https://en.wikipedia.org/wiki/Titanite
+min.siderite,brown|yellow,grey|green,glassy|pearly|silky,crystals|rounded|massive,partly,heavy,3.96,https://en.wikipedia.org/wiki/Siderite
+min.analcime,white,pink|grey|green,glassy,crystals,partly,normal,2.24–2.29,https://en.wikipedia.org/wiki/Analcime
+min.prehnite,green,white|yellow|grey,glassy|pearly,rounded|massive,yes,normal,2.8–2.95,https://en.wikipedia.org/wiki/Prehnite
+min.bornite,purple|brown|blue,orange|red,metallic,massive|grains|crystals,no,heavy,5.06–5.08,https://en.wikipedia.org/wiki/Bornite
+min.chrysocolla,blue|green,brown|black,glassy|dull|waxy,rounded|massive|earthy,partly,light|normal,1.9–2.4,https://en.wikipedia.org/wiki/Chrysocolla
+rock.granodiorite,grey|white|black,,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Granodiorite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.diorite,black|white|grey,,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Diorite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.syenite,pink|grey|red,white|green,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Syenite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.monzonite,grey|pink,white|black,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Monzonite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.tonalite,grey|white|black,,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Tonalite
+rock.quartz-diorite,grey|white|black,,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Quartz_diorite
+rock.quartz-monzonite,grey|pink|white,,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Quartz_monzonite
+rock.gabbro,black|grey,green,dull|glassy,grains,no,normal,,https://en.wikipedia.org/wiki/Gabbro https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.anorthosite,white|grey,blue|black,glassy|dull,grains,no,normal,,https://en.wikipedia.org/wiki/Anorthosite
+rock.norite,black|grey,brown,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Norite
+rock.diabase,black|grey,green,dull,fine|grains,no,normal,,https://en.wikipedia.org/wiki/Diabase https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.peridotite,green|black,yellow|brown,dull|glassy,grains,no,normal|heavy,,https://en.wikipedia.org/wiki/Peridotite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.dunite,green|yellow,brown,glassy|dull,grains,no,normal|heavy,,https://en.wikipedia.org/wiki/Dunite
+rock.pyroxenite,black|green,brown,glassy|dull,grains|crystals,no,normal|heavy,,https://en.wikipedia.org/wiki/Pyroxenite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.komatiite,green|grey,black,dull,needles|fine,no,normal,,https://en.wikipedia.org/wiki/Komatiite
+rock.carbonatite,white|grey|brown,yellow|black,dull|glassy,grains,no,normal,,https://en.wikipedia.org/wiki/Carbonatite
+rock.pegmatite,white|pink|grey,black,glassy|pearly,crystals|grains,no,normal,,https://en.wikipedia.org/wiki/Pegmatite
+rock.aplite,white|pink,grey,dull,fine|grains,no,normal,,https://en.wikipedia.org/wiki/Aplite
+rock.porphyry,red|purple|grey,green|black|brown,dull,spots|fine,no,normal,,https://en.wikipedia.org/wiki/Porphyry_(geology)
+rock.rhyolite,pink|grey|white,red|brown|yellow,dull|glassy,fine|layers|spots,no,normal,,https://en.wikipedia.org/wiki/Rhyolite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.dacite,grey,brown|yellow|white,dull,fine|spots,no,normal,,https://en.wikipedia.org/wiki/Dacite
+rock.andesite,grey,black|brown|green|red,dull,fine|spots,no,normal,,https://en.wikipedia.org/wiki/Andesite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.trachyte,grey|white,yellow|pink|green,dull,fine|spots,no,normal,,https://en.wikipedia.org/wiki/Trachyte https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.phonolite,grey|green,brown,dull|waxy,fine|spots,no,normal,,https://en.wikipedia.org/wiki/Phonolite
+rock.tephrite,black|grey,,dull,fine|spots|holes,no,normal,,https://en.wikipedia.org/wiki/Tephrite
+rock.obsidian,black,brown|green|red|grey,glassy,glass|layers,partly,normal,,https://en.wikipedia.org/wiki/Obsidian https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.pumice,white|grey|yellow,brown|pink,dull,holes,no,light,,https://en.wikipedia.org/wiki/Pumice https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.scoria,red|black|brown,grey|purple,dull,holes,no,light|normal,,https://en.wikipedia.org/wiki/Scoria
+rock.tuff,yellow|grey|brown|white,pink|green|red,dull,fragments|fine|holes,no,light|normal,,https://en.wikipedia.org/wiki/Tuff
+rock.ignimbrite,grey|pink|white|brown,black,dull,fragments|layers,no,normal,,https://en.wikipedia.org/wiki/Ignimbrite
+rock.volcanic-breccia,grey|brown|red,black,dull,fragments,no,normal,,https://en.wikipedia.org/wiki/Breccia
+rock.pitchstone,black|green|brown,red|grey,waxy|glassy,glass|spots,no,normal,,https://en.wikipedia.org/wiki/Pitchstone
+rock.conglomerate,brown|grey|red,yellow|white,dull,fragments,no,normal,,https://en.wikipedia.org/wiki/Conglomerate_(geology) https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.breccia,grey|brown|red|white,yellow,dull,fragments,no,normal,,https://en.wikipedia.org/wiki/Breccia
+rock.arkose,pink|red,grey|orange|brown,dull,grains,no,normal,,https://en.wikipedia.org/wiki/Arkose
+rock.greywacke,grey,brown|black|green,dull,grains|layers,no,normal,,https://en.wikipedia.org/wiki/Greywacke
+rock.siltstone,grey|brown,yellow|red|green,dull,fine|layers,no,normal,,https://en.wikipedia.org/wiki/Siltstone
+rock.mudstone,grey|brown,red|black|green,dull,fine,no,normal,,https://en.wikipedia.org/wiki/Mudstone
+rock.shale,grey|black|brown,red|green,dull,sheets|layers|fine,no,normal,,https://en.wikipedia.org/wiki/Shale https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.claystone,grey|white,red|brown|yellow,dull,fine|earthy,no,normal,,https://en.wikipedia.org/wiki/Mudrock https://en.wikipedia.org/wiki/Mudstone
+rock.oil-shale,brown|black|grey,,dull|waxy,layers|sheets|fine,no,light|normal,,https://en.wikipedia.org/wiki/Oil_shale
+rock.coal,black,brown,dull|glassy,massive|layers,no,light,,https://en.wikipedia.org/wiki/Coal
+rock.lignite,brown|black,,dull,earthy|layers|wood,no,light,,https://en.wikipedia.org/wiki/Lignite
+rock.anthracite,black,,metallic|glassy,massive,no,light,,https://en.wikipedia.org/wiki/Anthracite
+rock.chalk,white,grey|yellow,dull,earthy|fine,no,light|normal,,https://en.wikipedia.org/wiki/Chalk
+rock.dolostone,grey|yellow|white,brown|pink,dull|pearly,fine|grains,no,normal,,https://en.wikipedia.org/wiki/Dolomite_(rock) https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.travertine,yellow|white|brown,orange|red,dull|silky,layers|holes,no,normal,,https://en.wikipedia.org/wiki/Travertine
+rock.tufa,grey|yellow|white,brown,dull,holes,no,light|normal,,https://en.wikipedia.org/wiki/Tufa
+rock.oolite,white|yellow|grey,brown|red,dull,grains|rounded,no,normal,,https://en.wikipedia.org/wiki/Oolite
+rock.coquina,yellow|white|brown,orange,dull,fragments|holes,no,light|normal,,https://en.wikipedia.org/wiki/Coquina
+rock.flint,grey|black|brown,white,waxy|glassy,fine|rounded,partly,normal,,https://en.wikipedia.org/wiki/Flint
+rock.jasper,red|brown|yellow,green,waxy|dull,fine|layers,no,normal,,https://en.wikipedia.org/wiki/Jasper
+rock.diatomite,white|grey,yellow,dull,earthy|fine,no,light,,https://en.wikipedia.org/wiki/Diatomaceous_earth
+rock.banded-iron-formation,red|grey|black,brown,metallic|dull,layers,no,heavy,,https://en.wikipedia.org/wiki/Banded_iron_formation
+rock.ironstone,brown|red|orange,yellow|black,dull,massive|rounded|layers,no,normal|heavy,,https://en.wikipedia.org/wiki/Ironstone
+rock.laterite,red|orange|brown,yellow,dull,earthy|holes|rounded,no,normal,,https://en.wikipedia.org/wiki/Laterite
+rock.bauxite,red|brown|white,orange|yellow,dull,rounded|earthy,no,normal,,https://en.wikipedia.org/wiki/Bauxite
+rock.gypsum-rock,white,grey|brown|orange|pink,dull|waxy|pearly,fine|massive,partly,normal,,https://en.wikipedia.org/wiki/Alabaster https://en.wikipedia.org/wiki/Gypsum
+rock.rock-salt,white,pink|orange|grey|blue,glassy,crystals|massive|grains,yes,normal,,https://en.wikipedia.org/wiki/Halite
+rock.anhydrite-rock,white|grey,blue|purple,pearly|glassy|dull,massive|fine,partly,normal,,https://en.wikipedia.org/wiki/Anhydrite
+rock.phosphorite,brown|black|grey,,dull,rounded|fine|grains,no,normal,,https://en.wikipedia.org/wiki/Phosphorite
+rock.caliche,white,pink|brown|yellow,dull,earthy|fragments,no,normal,,https://en.wikipedia.org/wiki/Caliche
+rock.phyllite,grey|green|black,brown,silky|pearly,sheets|fine,no,normal,,https://en.wikipedia.org/wiki/Phyllite
+rock.schist,grey|white,green|brown|black|yellow,pearly|silky,sheets|layers,no,normal,,https://en.wikipedia.org/wiki/Schist https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.migmatite,grey|white|black,pink,dull,layers|grains,no,normal,,https://en.wikipedia.org/wiki/Migmatite
+rock.amphibolite,black|green,white|grey,glassy|dull,grains|layers,no,normal,,https://en.wikipedia.org/wiki/Amphibolite
+rock.greenschist,green,grey,silky|dull,sheets|layers,no,normal,,https://en.wikipedia.org/wiki/Greenschist
+rock.blueschist,blue|grey,green|purple,silky|dull,sheets|layers,no,normal,,https://en.wikipedia.org/wiki/Blueschist
+rock.eclogite,green|red,black,glassy|dull,grains|crystals,no,normal|heavy,,https://en.wikipedia.org/wiki/Eclogite
+rock.granulite,grey|white,pink|brown|black,dull,grains|layers,no,normal,,https://en.wikipedia.org/wiki/Granulite
+rock.hornfels,black|grey|brown,green|white,dull,fine,no,normal,,https://en.wikipedia.org/wiki/Hornfels
+rock.skarn,brown|green|red,black|yellow,glassy|dull,grains|crystals,no,normal|heavy,,https://en.wikipedia.org/wiki/Skarn
+rock.serpentinite,green,black|yellow|white,waxy|silky,massive|sheets,no,normal,,https://en.wikipedia.org/wiki/Serpentinite https://www.fhwa.dot.gov/pavement/pccp/fhwahi91205.pdf
+rock.soapstone,grey|green,brown|white,waxy|pearly|dull,massive|fine,no,normal,,https://en.wikipedia.org/wiki/Soapstone
+rock.talc-carbonate,grey|green|white,brown,waxy|dull,massive|sheets,no,normal,,https://en.wikipedia.org/wiki/Talc_carbonate
+rock.jade-rock,green|white,purple,waxy|glassy,fine|massive,partly,normal|heavy,,https://en.wikipedia.org/wiki/Jadeitite https://en.wikipedia.org/wiki/Jadeite
+rock.mylonite,grey|black,white|pink|green,dull,layers|fine,no,normal,,https://en.wikipedia.org/wiki/Mylonite
+rock.cataclasite,grey|brown,green,dull,fragments|fine,no,normal,,https://en.wikipedia.org/wiki/Cataclasite
+rock.pseudotachylite,black|grey,,dull|glassy,fine|glass,no,normal,,https://en.wikipedia.org/wiki/Pseudotachylyte
+rock.metaconglomerate,grey|white,pink|brown|green,dull,fragments|layers,no,normal,,https://en.wikipedia.org/wiki/Metaconglomerate
+rock.novaculite,white|grey,black|pink,waxy|dull,fine,partly,normal,,https://en.wikipedia.org/wiki/Novaculite
+rock.tektite,black|green,brown,glassy,glass|rounded|holes,partly,normal,,https://en.wikipedia.org/wiki/Tektite
+rock.impactite,grey|black,brown|white,dull|glassy,fragments|glass|holes,no,normal,,https://en.wikipedia.org/wiki/Impactite
+rock.fulgurite,grey|white|brown,black|green,dull|glassy,holes|grains|glass,no,light|normal,,https://en.wikipedia.org/wiki/Fulgurite
+rock.meteorite-iron,grey|black|brown,,metallic,massive,no,heavy,,https://en.wikipedia.org/wiki/Iron_meteorite
+rock.meteorite-stone,black|brown|grey,,dull,rounded|grains,no,normal|heavy,,https://en.wikipedia.org/wiki/Meteorite https://en.wikipedia.org/wiki/Chondrite
+rock.petrified-wood,brown|red|grey,yellow|orange|white|black,waxy|dull,wood|layers,no,normal,,https://en.wikipedia.org/wiki/Petrified_wood
+ore.pentlandite,yellow|brown,,metallic,massive|grains,no,heavy,4.6–5,https://en.wikipedia.org/wiki/Pentlandite
+ore.garnierite,green,white,dull|waxy,earthy|massive|rounded,no,normal,,https://en.wikipedia.org/wiki/Garnierite
+ore.chalcocite,grey|black,blue,metallic|dull,massive|crystals,no,heavy,5.5–5.8,https://en.wikipedia.org/wiki/Chalcocite
+ore.covellite,blue|purple,black,metallic|dull,sheets|massive,no,heavy,4.6–4.8,https://en.wikipedia.org/wiki/Covellite
+ore.enargite,grey|black,,metallic|dull,crystals|massive,no,heavy,4.4–4.5,https://en.wikipedia.org/wiki/Enargite
+ore.tenorite,black|grey,,metallic|dull,earthy|massive,no,heavy,6.5,https://en.wikipedia.org/wiki/Tenorite
+ore.cerussite,white|grey,blue|green,glassy|waxy,crystals|massive|needles,yes,heavy,6.53–6.57,https://en.wikipedia.org/wiki/Cerussite
+ore.anglesite,white|grey,yellow|green,glassy|dull,crystals|massive|layers,yes,heavy,6.3,https://en.wikipedia.org/wiki/Anglesite
+ore.pyromorphite,green|yellow,brown|orange,waxy,crystals|rounded,partly,heavy,7.04–7.14,https://en.wikipedia.org/wiki/Pyromorphite
+ore.smithsonite,green|blue|white,pink|yellow|brown|purple,glassy|pearly,rounded|massive|crystals,partly,heavy,4.4–4.5,https://en.wikipedia.org/wiki/Smithsonite
+ore.hemimorphite,white|blue,grey|green,glassy|silky,crystals|rounded,yes,normal|heavy,3.516–3.525,https://en.wikipedia.org/wiki/Hemimorphite
+ore.zincite,orange|red,yellow,glassy|waxy,grains|massive,partly,heavy,5.64–5.68,https://en.wikipedia.org/wiki/Zincite
+ore.wolframite,black|grey,brown,metallic|waxy,crystals|massive,no,heavy,7–7.5,https://en.wikipedia.org/wiki/Wolframite
+ore.realgar,red|orange,,waxy,massive|crystals|grains,partly,normal|heavy,3.56,https://en.wikipedia.org/wiki/Realgar
+ore.orpiment,yellow,orange|brown,waxy|pearly,sheets|needles|massive|rounded,partly,normal,3.49,https://en.wikipedia.org/wiki/Orpiment
+ore.electrum,yellow,white,metallic,massive|needles,no,heavy,,https://en.wikipedia.org/wiki/Electrum
+ore.argentite,black|grey,,metallic,crystals|massive|needles,no,heavy,7.2–7.22,https://en.wikipedia.org/wiki/Argentite https://en.wikipedia.org/wiki/Acanthite
+ore.pitchblende,black,brown|green,metallic|waxy|dull,rounded|massive,no,heavy,10.63–10.95,https://en.wikipedia.org/wiki/Uraninite
+ore.autunite,yellow|green,,glassy|pearly,sheets|crystals,partly,normal,3.1–3.2,https://en.wikipedia.org/wiki/Autunite
+ore.carnotite,yellow,green,dull,earthy|grains,no,heavy,4.7,https://en.wikipedia.org/wiki/Carnotite
+ore.vanadinite,red|orange|brown,yellow,waxy|glassy,crystals,partly,heavy,6.8–7.1,https://en.wikipedia.org/wiki/Vanadinite
+ore.pyrolusite,black|grey,blue,metallic|dull,massive|needles|earthy,no,heavy,4.4–5.06,https://en.wikipedia.org/wiki/Pyrolusite
+ore.psilomelane,black|grey,,metallic|dull,rounded|massive|layers,no,heavy,3.7–4.7,https://en.wikipedia.org/wiki/Psilomelane https://en.wikipedia.org/wiki/Roman%C3%A8chite
+ore.rhodochrosite,pink|red,white|brown,glassy|pearly,crystals|layers|rounded|massive,partly,heavy,3.7,https://en.wikipedia.org/wiki/Rhodochrosite
+ore.columbite-tantalite,black|brown,,metallic,crystals|massive,no,heavy,,https://en.wikipedia.org/wiki/Columbite https://en.wikipedia.org/wiki/Tantalite https://en.wikipedia.org/wiki/Coltan
+ore.monazite,brown|orange,yellow|red,waxy|glassy,crystals|grains,partly,heavy,4.6–5.7,https://en.wikipedia.org/wiki/Monazite
+ore.bastnasite,yellow|brown,red,glassy|waxy|pearly,crystals|massive,partly,heavy,4.95–5,https://en.wikipedia.org/wiki/Bastn%C3%A4site
+ore.lepidolite,purple|pink,grey|white,pearly|glassy,sheets|massive,partly,normal,2.8–2.9,https://en.wikipedia.org/wiki/Lepidolite
+ore.petalite,white|grey,pink|yellow,glassy|pearly,massive|crystals,partly,normal,2.4,https://en.wikipedia.org/wiki/Petalite
+ore.gibbsite,white,grey|green|pink,glassy|pearly|dull,earthy|massive|rounded,partly,normal,2.35,https://en.wikipedia.org/wiki/Gibbsite
+ore.sylvite,white,orange|red|grey,glassy,crystals|massive|grains,yes,light|normal,1.993,https://en.wikipedia.org/wiki/Sylvite
+ore.carnallite,white|red,yellow|orange,waxy,massive|grains,partly,light,1.6,https://en.wikipedia.org/wiki/Carnallite
+ore.borax,white,,glassy|dull,crystals|earthy|massive,partly,light,,https://en.wikipedia.org/wiki/Borax
+ore.trona,white|grey,yellow|brown,glassy,needles|massive,partly,normal,2.11–2.17,https://en.wikipedia.org/wiki/Trona
+ore.diamond,white|yellow,brown|grey,glassy,crystals,yes,normal|heavy,3.52,https://en.wikipedia.org/wiki/Diamond

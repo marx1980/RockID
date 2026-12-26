@@ -498,9 +498,13 @@ function testSection(sh,R,c){
   sh.append(h,testCard(R,c));
 }
 function chipList(sh,title,list){if(!list||!list.length)return;const c=el("div","chips");for(const x of list)c.appendChild(el("span","chip",x));sh.append(el("h2",null,title),c)}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function colourText(t){return t.colours?cap(t.colours.join(", ")+(t.sometimes.length?"; sometimes "+t.sometimes.join(", "):"")):""}
+function shineText(t){return t.luster&&t.luster!=="—"?t.luster:t.shine?cap(t.shine.join(" to ")):""}
+function weightText(t){return t.density?t.density+" g/cm³":t.weight?cap(t.weight.join(" to ")):""}
 function facts(sh,t){
   const dl=el("dl","props card");
-  for(const [k,v] of [["Composition",t.makeup&&t.makeup.replace(/(?!^)\(/g,"\u200b(")],["Hardness",t.hardness],["Streak",t.streak],["Luster",t.luster],["Class",t.class]]){if(!v||v==="—")continue;dl.append(el("dt",null,k),el("dd",null,v))}
+  for(const [k,v] of [["Colour",colourText(t)],["Composition",t.makeup&&t.makeup.replace(/(?!^)\(/g,"\u200b(")],["Hardness",t.hardness],["Streak",t.streak],["Luster",shineText(t)],[t.density?"Density":"Weight",weightText(t)],["Class",t.class]]){if(!v||v==="—")continue;dl.append(el("dt",null,k),el("dd",null,v))}
   if(dl.children.length)sh.append(el("h2",null,"Properties"),dl);
   chipList(sh,"Features",t.features);
 }
@@ -578,7 +582,7 @@ function renderPair(){
     out.push(el("h2",null,"Tell apart"),card);
   }
   const A=taxon(a),B=taxon(b),dl=el("dl","vs card"),val=v=>!v||v==="—"?[]:[].concat(v);
-  for(const [name,x,y] of [["Hardness",A.hardness,B.hardness],["Streak",A.streak,B.streak],["Luster",A.luster,B.luster],["Class",A.class,B.class],["Features",A.features,B.features]]){
+  for(const [name,x,y] of [["Colour",colourText(A),colourText(B)],["Hardness",A.hardness,B.hardness],["Streak",A.streak,B.streak],["Luster",shineText(A),shineText(B)],["Class",A.class,B.class],["Features",A.features,B.features]]){
     const l=val(x),r=val(y);if(!l.length||!r.length||l.join()===r.join())continue;
     const cell=v=>{const d=el("dd");for(const line of v)d.appendChild(el("div",null,line));return d};dl.append(cell(l),el("dt",null,name),cell(r))}
   if(dl.children.length)out.push(el("h2",null,"Differences"),dl);
