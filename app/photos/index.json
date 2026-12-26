@@ -118,6 +118,13 @@
   "license": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Chert_(Flagstaff_Formation,_Paleocene;_Dry_Canyon_area,_Gunnison_Plateau,_Utah,_USA)_4_(55504555418).jpg"
  },
+ "rock.coal": {
+  "file": "rock.coal-aaed0a53.jpg",
+  "id": "commons:102415120",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Anthracite_coal_(Pennsylvanian;_Hazelton,_Pennsylvania,_USA)_21.jpg"
+ },
  "rock.gneiss": {
   "file": "rock.gneiss-d7d90372.jpg",
   "id": "commons:84543579",
@@ -146,12 +153,26 @@
   "license": "CC BY-SA 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Mramor-skoupy.jpg"
  },
+ "rock.obsidian": {
+  "file": "rock.obsidian-fadde4dd.jpg",
+  "id": "commons:128226892",
+  "by": "Photograph by Mike Peel (www.mikepeel.net).",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:At_Cueva_del_Viento_2023_108.jpg"
+ },
  "rock.petrified-wood": {
   "file": "rock.petrified-wood-5233c521.jpg",
   "id": "commons:11638906",
   "by": "Géry PARENT",
   "license": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Petrified_wood_01.jpg"
+ },
+ "rock.pumice": {
+  "file": "rock.pumice-d8d3f1df.jpg",
+  "id": "commons:95334356",
+  "by": "James St. John",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumice_(Holocene,_~7550-7760_a;_Route_138_roadcut_southeast_of_Clearwater,_Oregon,_USA)_6.jpg"
  },
  "rock.quartzite": {
   "file": "rock.quartzite-9d23ac8a.jpg",
@@ -166,6 +187,13 @@
   "by": "Department of Geology, TalTech",
   "license": "CC BY 4.0",
   "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX329X48"
+ },
+ "rock.scoria": {
+  "file": "rock.scoria-f22691f4.jpg",
+  "id": "commons:163475071",
+  "by": "Mike Davis",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Scoria_(GeoDIL_number_-_138).jpg"
  },
  "rock.slate": {
   "file": "rock.slate-fd080a38.jpg",

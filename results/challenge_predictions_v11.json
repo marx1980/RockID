@@ -1,0 +1,3026 @@
+{
+"c0001": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1742,
+0.1359,
+0.1358
+],
+"ranked": [
+"min.pyrite",
+"rock.chert",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0002": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2066,
+0.1585,
+0.143
+],
+"ranked": [
+"min.fluorite",
+"min.k-feldspar",
+"min.calcite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0003": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2914,
+0.2295,
+0.1204
+],
+"ranked": [
+"min.muscovite",
+"min.gypsum",
+"min.calcite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0004": {
+"form": "natural",
+"form_p": 0.8749,
+"p": [
+0.274,
+0.1415,
+0.1197
+],
+"ranked": [
+"min.k-feldspar",
+"min.pyrite",
+"rock.limestone"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0005": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2938,
+0.2499,
+0.14
+],
+"ranked": [
+"min.fluorite",
+"min.calcite",
+"rock.marble"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0006": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3276,
+0.2526,
+0.2404
+],
+"ranked": [
+"min.calcite",
+"min.fluorite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0007": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3551,
+0.3151,
+0.157
+],
+"ranked": [
+"min.fluorite",
+"min.calcite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0008": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3654,
+0.2014,
+0.1577
+],
+"ranked": [
+"min.calcite",
+"min.quartz",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0009": {
+"form": "natural",
+"form_p": 0.7011,
+"p": [
+0.1948,
+0.1342,
+0.1084
+],
+"ranked": [
+"min.calcite",
+"min.quartz",
+"min.muscovite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0010": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3414,
+0.2153,
+0.2061
+],
+"ranked": [
+"min.azurite",
+"min.chrysocolla",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0011": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3697,
+0.2176,
+0.1444
+],
+"ranked": [
+"min.azurite",
+"min.chrysocolla",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0012": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1399,
+0.1352,
+0.1276
+],
+"ranked": [
+"rock.sandstone",
+"min.hematite",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0013": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.15,
+0.1403,
+0.1321
+],
+"ranked": [
+"rock.quartzite",
+"min.azurite",
+"min.hematite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0014": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.245,
+0.1348,
+0.1216
+],
+"ranked": [
+"rock.basalt",
+"min.magnetite",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0015": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.136,
+0.1352,
+0.1019
+],
+"ranked": [
+"rock.basalt",
+"rock.quartzite",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0016": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1245,
+0.1071,
+0.1054
+],
+"ranked": [
+"min.azurite",
+"min.k-feldspar",
+"rock.marble"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0017": {
+"form": "natural",
+"form_p": 0.8255,
+"p": [
+0.2068,
+0.1872,
+0.1741
+],
+"ranked": [
+"rock.limestone",
+"rock.quartzite",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0018": {
+"form": "polished",
+"form_p": 0.5708,
+"p": [
+0.5105,
+0.1814,
+0.082
+],
+"ranked": [
+"rock.sandstone",
+"rock.slate",
+"rock.granite"
+],
+"restricted": false,
+"status": "identified"
+},
+"c0019": {
+"form": "natural",
+"form_p": 0.9069,
+"p": [
+0.4708,
+0.1078,
+0.0679
+],
+"ranked": [
+"rock.gneiss",
+"rock.coal",
+"rock.petrified-wood"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0020": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2893,
+0.2169,
+0.2072
+],
+"ranked": [
+"min.calcite",
+"min.fluorite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0021": {
+"form": "natural",
+"form_p": 0.8847,
+"p": [
+0.2637,
+0.1621,
+0.1295
+],
+"ranked": [
+"min.gypsum",
+"min.muscovite",
+"min.biotite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0022": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1435,
+0.1114,
+0.1096
+],
+"ranked": [
+"min.magnetite",
+"min.limonite",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0023": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1717,
+0.1037,
+0.0965
+],
+"ranked": [
+"min.pyrite",
+"min.k-feldspar",
+"min.magnetite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0024": {
+"form": "natural",
+"form_p": 0.8923,
+"p": [
+0.439,
+0.3183,
+0.1009
+],
+"ranked": [
+"min.fluorite",
+"min.malachite",
+"min.hematite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0025": {
+"form": "natural",
+"form_p": 0.7816,
+"p": [
+0.1313,
+0.1077,
+0.1058
+],
+"ranked": [
+"min.muscovite",
+"rock.limestone",
+"rock.marble"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0026": {
+"form": "natural",
+"form_p": 0.7984,
+"p": [
+0.1821,
+0.1058,
+0.0967
+],
+"ranked": [
+"min.muscovite",
+"min.pyrite",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0027": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2124,
+0.1441,
+0.1289
+],
+"ranked": [
+"min.hematite",
+"min.quartz",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0028": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2634,
+0.1502,
+0.1155
+],
+"ranked": [
+"min.hematite",
+"min.biotite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0029": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3553,
+0.1409,
+0.107
+],
+"ranked": [
+"min.biotite",
+"min.hematite",
+"min.magnetite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0030": {
+"form": "natural",
+"form_p": 0.9486,
+"p": [
+0.3576,
+0.164,
+0.083
+],
+"ranked": [
+"min.magnetite",
+"rock.scoria",
+"min.azurite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0031": {
+"form": "natural",
+"form_p": 0.9791,
+"p": [
+0.3242,
+0.1347,
+0.1138
+],
+"ranked": [
+"min.magnetite",
+"rock.scoria",
+"min.azurite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0032": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3588,
+0.1237,
+0.1098
+],
+"ranked": [
+"rock.scoria",
+"min.azurite",
+"min.magnetite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0033": {
+"form": "natural",
+"form_p": 0.7976,
+"p": [
+0.3711,
+0.2527,
+0.1826
+],
+"ranked": [
+"min.azurite",
+"min.chrysocolla",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0034": {
+"form": "natural",
+"form_p": 0.95,
+"p": [
+0.2309,
+0.1673,
+0.1219
+],
+"ranked": [
+"rock.gneiss",
+"rock.pumice",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0035": {
+"form": "natural",
+"form_p": 0.9014,
+"p": [
+0.2226,
+0.119,
+0.1085
+],
+"ranked": [
+"rock.gneiss",
+"rock.granite",
+"rock.basalt"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0036": {
+"form": "natural",
+"form_p": 0.7817,
+"p": [
+0.1918,
+0.1625,
+0.1036
+],
+"ranked": [
+"rock.gneiss",
+"rock.quartzite",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0037": {
+"form": "natural",
+"form_p": 0.4683,
+"p": [
+0.2165,
+0.1541,
+0.1119
+],
+"ranked": [
+"rock.granite",
+"min.malachite",
+"min.chrysocolla"
+],
+"restricted": false,
+"status": "unknown"
+},
+"c0038": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3401,
+0.301,
+0.1547
+],
+"ranked": [
+"rock.limestone",
+"rock.sandstone",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0039": {
+"form": "natural",
+"form_p": 0.968,
+"p": [
+0.3247,
+0.2437,
+0.0661
+],
+"ranked": [
+"min.magnetite",
+"min.pyrite",
+"min.calcite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0040": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.163,
+0.1523,
+0.0999
+],
+"ranked": [
+"min.magnetite",
+"rock.gneiss",
+"rock.coal"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0041": {
+"form": "natural",
+"form_p": 0.789,
+"p": [
+0.1358,
+0.0954,
+0.0804
+],
+"ranked": [
+"rock.coal",
+"min.biotite",
+"rock.gneiss"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0042": {
+"form": "natural",
+"form_p": 0.8701,
+"p": [
+0.1823,
+0.0944,
+0.0764
+],
+"ranked": [
+"min.magnetite",
+"min.k-feldspar",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0043": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1963,
+0.1245,
+0.1197
+],
+"ranked": [
+"min.calcite",
+"min.muscovite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0044": {
+"form": "polished",
+"form_p": 0.6191,
+"p": [
+0.3866,
+0.268,
+0.2675
+],
+"ranked": [
+"rock.marble",
+"rock.limestone",
+"rock.granite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0046": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1366,
+0.1006,
+0.0992
+],
+"ranked": [
+"rock.limestone",
+"min.hematite",
+"rock.chert"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0047": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1198,
+0.1176,
+0.1029
+],
+"ranked": [
+"rock.limestone",
+"min.malachite",
+"min.hematite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0048": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1373,
+0.0887,
+0.082
+],
+"ranked": [
+"rock.limestone",
+"min.pyrite",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0049": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2107,
+0.1799,
+0.1347
+],
+"ranked": [
+"rock.basalt",
+"min.pyrite",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0050": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2929,
+0.1405,
+0.1369
+],
+"ranked": [
+"min.k-feldspar",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0051": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2528,
+0.1518,
+0.1456
+],
+"ranked": [
+"rock.limestone",
+"rock.marble",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0052": {
+"form": "natural",
+"form_p": 0.8157,
+"p": [
+0.1642,
+0.1427,
+0.1074
+],
+"ranked": [
+"rock.limestone",
+"rock.granite",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0053": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.313,
+0.1695,
+0.1326
+],
+"ranked": [
+"rock.limestone",
+"rock.pumice",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0054": {
+"form": "natural",
+"form_p": 0.9038,
+"p": [
+0.1952,
+0.1824,
+0.0985
+],
+"ranked": [
+"min.azurite",
+"min.quartz",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0055": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2583,
+0.251,
+0.1446
+],
+"ranked": [
+"min.quartz",
+"min.azurite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0056": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1767,
+0.113,
+0.1124
+],
+"ranked": [
+"rock.marble",
+"min.fluorite",
+"min.calcite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0057": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2915,
+0.1834,
+0.1701
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0058": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2122,
+0.1599,
+0.109
+],
+"ranked": [
+"min.magnetite",
+"rock.basalt",
+"rock.granite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0059": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2913,
+0.2788,
+0.1816
+],
+"ranked": [
+"min.calcite",
+"min.quartz",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0060": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1235,
+0.1192,
+0.0873
+],
+"ranked": [
+"min.biotite",
+"min.muscovite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0061": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.215,
+0.1256,
+0.1212
+],
+"ranked": [
+"min.muscovite",
+"rock.chert",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0062": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.7212,
+0.1046,
+0.0453
+],
+"ranked": [
+"min.gypsum",
+"min.quartz",
+"min.calcite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0063": {
+"form": "natural",
+"form_p": 0.9407,
+"p": [
+0.2727,
+0.166,
+0.1088
+],
+"ranked": [
+"min.pyrite",
+"min.gypsum",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0064": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.753,
+0.0791,
+0.0541
+],
+"ranked": [
+"min.gypsum",
+"min.quartz",
+"min.muscovite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0065": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.4305,
+0.3163,
+0.0881
+],
+"ranked": [
+"min.calcite",
+"min.gypsum",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0066": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.405,
+0.2723,
+0.1839
+],
+"ranked": [
+"min.quartz",
+"min.gypsum",
+"min.calcite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0067": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1452,
+0.1324,
+0.1073
+],
+"ranked": [
+"min.pyrite",
+"min.muscovite",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0068": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2431,
+0.2342,
+0.177
+],
+"ranked": [
+"min.calcite",
+"min.muscovite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0069": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2901,
+0.184,
+0.1528
+],
+"ranked": [
+"min.k-feldspar",
+"rock.chert",
+"min.calcite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0070": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3919,
+0.195,
+0.1317
+],
+"ranked": [
+"min.chrysocolla",
+"min.malachite",
+"min.hematite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0071": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3601,
+0.3325,
+0.1488
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0072": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2588,
+0.2421,
+0.1092
+],
+"ranked": [
+"min.azurite",
+"min.chrysocolla",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0073": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2473,
+0.1396,
+0.136
+],
+"ranked": [
+"min.azurite",
+"rock.gneiss",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0074": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2913,
+0.1694,
+0.1536
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0075": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1729,
+0.1076,
+0.0997
+],
+"ranked": [
+"min.malachite",
+"min.pyrite",
+"rock.coal"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0076": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3112,
+0.2076,
+0.207
+],
+"ranked": [
+"min.azurite",
+"min.pyrite",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0077": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2877,
+0.2556,
+0.0899
+],
+"ranked": [
+"min.azurite",
+"min.malachite",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0078": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2164,
+0.1692,
+0.166
+],
+"ranked": [
+"min.quartz",
+"min.fluorite",
+"min.calcite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0079": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2372,
+0.184,
+0.1835
+],
+"ranked": [
+"min.fluorite",
+"min.calcite",
+"min.magnetite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0080": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3039,
+0.2008,
+0.1908
+],
+"ranked": [
+"min.malachite",
+"min.fluorite",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0081": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2473,
+0.1739,
+0.1535
+],
+"ranked": [
+"min.fluorite",
+"min.muscovite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0082": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2295,
+0.1125,
+0.1012
+],
+"ranked": [
+"min.azurite",
+"min.malachite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0083": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2441,
+0.2383,
+0.0957
+],
+"ranked": [
+"min.magnetite",
+"min.pyrite",
+"min.muscovite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0084": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.4903,
+0.22,
+0.1857
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0085": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.7434,
+0.0686,
+0.0519
+],
+"ranked": [
+"min.pyrite",
+"min.muscovite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0086": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.4736,
+0.2141,
+0.1485
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0087": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3665,
+0.2158,
+0.1842
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0088": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.275,
+0.2157,
+0.1886
+],
+"ranked": [
+"min.azurite",
+"min.chrysocolla",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0089": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2334,
+0.1991,
+0.1653
+],
+"ranked": [
+"min.malachite",
+"min.gypsum",
+"min.calcite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0090": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.4453,
+0.0804,
+0.0791
+],
+"ranked": [
+"min.k-feldspar",
+"min.azurite",
+"min.calcite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0091": {
+"form": "natural",
+"form_p": 0.6909,
+"p": [
+0.3776,
+0.1882,
+0.0877
+],
+"ranked": [
+"min.malachite",
+"min.hematite",
+"min.azurite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0092": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.138,
+0.1368,
+0.123
+],
+"ranked": [
+"min.chrysocolla",
+"min.malachite",
+"min.biotite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0093": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1312,
+0.1209,
+0.1191
+],
+"ranked": [
+"rock.quartzite",
+"rock.chert",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0094": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1385,
+0.1055,
+0.1028
+],
+"ranked": [
+"rock.quartzite",
+"min.k-feldspar",
+"min.muscovite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0095": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1945,
+0.1219,
+0.1115
+],
+"ranked": [
+"min.k-feldspar",
+"rock.quartzite",
+"min.muscovite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0096": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1444,
+0.1398,
+0.1282
+],
+"ranked": [
+"rock.quartzite",
+"min.k-feldspar",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0097": {
+"form": "natural",
+"form_p": 0.9682,
+"p": [
+0.3011,
+0.1803,
+0.1292
+],
+"ranked": [
+"min.azurite",
+"min.malachite",
+"min.magnetite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0098": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3181,
+0.2353,
+0.2329
+],
+"ranked": [
+"min.calcite",
+"min.quartz",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0099": {
+"form": "natural",
+"form_p": 0.9054,
+"p": [
+0.2263,
+0.2079,
+0.1958
+],
+"ranked": [
+"min.hematite",
+"min.magnetite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0100": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3854,
+0.1818,
+0.0833
+],
+"ranked": [
+"min.k-feldspar",
+"min.calcite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0101": {
+"form": "natural",
+"form_p": 0.8821,
+"p": [
+0.1289,
+0.1208,
+0.1068
+],
+"ranked": [
+"min.k-feldspar",
+"min.calcite",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0102": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2537,
+0.2122,
+0.2001
+],
+"ranked": [
+"min.calcite",
+"min.quartz",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0103": {
+"form": "natural",
+"form_p": 0.8498,
+"p": [
+0.3857,
+0.2225,
+0.1474
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0104": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2062,
+0.1509,
+0.0993
+],
+"ranked": [
+"min.k-feldspar",
+"rock.limestone",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0105": {
+"form": "natural",
+"form_p": 0.8977,
+"p": [
+0.3318,
+0.2681,
+0.1282
+],
+"ranked": [
+"min.muscovite",
+"min.biotite",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0106": {
+"form": "natural",
+"form_p": 0.8815,
+"p": [
+0.3373,
+0.2336,
+0.1434
+],
+"ranked": [
+"min.magnetite",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0107": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2019,
+0.0873,
+0.0843
+],
+"ranked": [
+"min.k-feldspar",
+"rock.sandstone",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0108": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1624,
+0.1263,
+0.109
+],
+"ranked": [
+"min.k-feldspar",
+"rock.sandstone",
+"rock.chert"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0109": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2791,
+0.1668,
+0.0717
+],
+"ranked": [
+"min.calcite",
+"min.k-feldspar",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0110": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2814,
+0.2545,
+0.1328
+],
+"ranked": [
+"min.k-feldspar",
+"min.calcite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0111": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2735,
+0.2309,
+0.2247
+],
+"ranked": [
+"min.fluorite",
+"min.quartz",
+"min.calcite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0112": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3147,
+0.1359,
+0.1281
+],
+"ranked": [
+"min.malachite",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0113": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.293,
+0.2117,
+0.1533
+],
+"ranked": [
+"min.azurite",
+"min.malachite",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0114": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1393,
+0.1342,
+0.1102
+],
+"ranked": [
+"min.azurite",
+"min.fluorite",
+"min.malachite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0115": {
+"form": "natural",
+"form_p": 0.9088,
+"p": [
+0.6475,
+0.0556,
+0.0494
+],
+"ranked": [
+"min.malachite",
+"min.muscovite",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0116": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1219,
+0.1178,
+0.1007
+],
+"ranked": [
+"rock.pumice",
+"min.azurite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0117": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3849,
+0.23,
+0.1953
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0118": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1968,
+0.1792,
+0.157
+],
+"ranked": [
+"min.malachite",
+"min.muscovite",
+"min.azurite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0119": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2368,
+0.2288,
+0.0737
+],
+"ranked": [
+"min.calcite",
+"min.muscovite",
+"min.azurite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0120": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1731,
+0.1427,
+0.1346
+],
+"ranked": [
+"min.muscovite",
+"min.calcite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0121": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3709,
+0.1324,
+0.107
+],
+"ranked": [
+"min.muscovite",
+"min.calcite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0122": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3628,
+0.1618,
+0.0847
+],
+"ranked": [
+"min.muscovite",
+"min.pyrite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0123": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.6334,
+0.0729,
+0.072
+],
+"ranked": [
+"min.muscovite",
+"min.pyrite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0124": {
+"form": "natural",
+"form_p": 0.8902,
+"p": [
+0.24,
+0.1653,
+0.1494
+],
+"ranked": [
+"min.fluorite",
+"min.gypsum",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0125": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3141,
+0.2789,
+0.1238
+],
+"ranked": [
+"min.calcite",
+"min.gypsum",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0126": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3512,
+0.1071,
+0.1053
+],
+"ranked": [
+"min.muscovite",
+"min.pyrite",
+"min.k-feldspar"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0127": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3727,
+0.2266,
+0.1762
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0128": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1443,
+0.1361,
+0.1205
+],
+"ranked": [
+"min.malachite",
+"min.azurite",
+"min.biotite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0129": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2554,
+0.2538,
+0.2517
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0130": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2059,
+0.2025,
+0.1717
+],
+"ranked": [
+"min.fluorite",
+"min.calcite",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0131": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.6775,
+0.0891,
+0.0542
+],
+"ranked": [
+"min.pyrite",
+"rock.coal",
+"min.muscovite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0132": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3942,
+0.3734,
+0.1921
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0133": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2102,
+0.1116,
+0.1106
+],
+"ranked": [
+"min.k-feldspar",
+"min.pyrite",
+"min.azurite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0134": {
+"form": "natural",
+"form_p": 0.5248,
+"p": [
+0.2819,
+0.2626,
+0.1847
+],
+"ranked": [
+"min.chrysocolla",
+"min.malachite",
+"min.quartz"
+],
+"restricted": false,
+"status": "unknown"
+},
+"c0135": {
+"form": "natural",
+"form_p": 0.9334,
+"p": [
+0.2875,
+0.1678,
+0.153
+],
+"ranked": [
+"min.gypsum",
+"min.quartz",
+"min.malachite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0136": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1067,
+0.1058,
+0.0952
+],
+"ranked": [
+"rock.coal",
+"min.k-feldspar",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0137": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1867,
+0.1752,
+0.1414
+],
+"ranked": [
+"min.azurite",
+"min.chrysocolla",
+"min.malachite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0138": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1603,
+0.1385,
+0.1251
+],
+"ranked": [
+"min.malachite",
+"min.hematite",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0139": {
+"form": "natural",
+"form_p": 0.8523,
+"p": [
+0.136,
+0.1076,
+0.0937
+],
+"ranked": [
+"rock.gneiss",
+"min.hematite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0140": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2045,
+0.2004,
+0.1238
+],
+"ranked": [
+"rock.basalt",
+"min.limonite",
+"rock.scoria"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0141": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3375,
+0.2378,
+0.2189
+],
+"ranked": [
+"min.calcite",
+"min.gypsum",
+"min.quartz"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0142": {
+"form": "natural",
+"form_p": 0.9296,
+"p": [
+0.2944,
+0.1781,
+0.0745
+],
+"ranked": [
+"min.gypsum",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0143": {
+"form": "natural",
+"form_p": 0.941,
+"p": [
+0.2208,
+0.1557,
+0.113
+],
+"ranked": [
+"min.gypsum",
+"min.calcite",
+"min.malachite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0144": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2901,
+0.1714,
+0.1409
+],
+"ranked": [
+"min.calcite",
+"min.fluorite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0145": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.5815,
+0.1068,
+0.1018
+],
+"ranked": [
+"min.gypsum",
+"min.quartz",
+"min.calcite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0146": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1507,
+0.1137,
+0.1076
+],
+"ranked": [
+"rock.limestone",
+"rock.sandstone",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0147": {
+"form": "natural",
+"form_p": 0.8616,
+"p": [
+0.1055,
+0.1018,
+0.0972
+],
+"ranked": [
+"rock.sandstone",
+"rock.slate",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0148": {
+"form": "natural",
+"form_p": 0.7455,
+"p": [
+0.1782,
+0.1728,
+0.125
+],
+"ranked": [
+"rock.granite",
+"rock.basalt",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0149": {
+"form": "natural",
+"form_p": 0.5014,
+"p": [
+0.1246,
+0.1104,
+0.1071
+],
+"ranked": [
+"rock.marble",
+"rock.slate",
+"rock.chert"
+],
+"restricted": false,
+"status": "unknown"
+},
+"c0150": {
+"form": "natural",
+"form_p": 0.9439,
+"p": [
+0.2026,
+0.168,
+0.0985
+],
+"ranked": [
+"rock.basalt",
+"rock.granite",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0151": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1645,
+0.1627,
+0.1327
+],
+"ranked": [
+"rock.basalt",
+"rock.limestone",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0152": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1251,
+0.0975,
+0.0961
+],
+"ranked": [
+"min.hematite",
+"rock.chert",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0153": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1347,
+0.1124,
+0.1044
+],
+"ranked": [
+"rock.quartzite",
+"rock.sandstone",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0154": {
+"form": "natural",
+"form_p": 0.5197,
+"p": [
+0.1819,
+0.1652,
+0.1251
+],
+"ranked": [
+"rock.sandstone",
+"rock.marble",
+"rock.quartzite"
+],
+"restricted": false,
+"status": "unknown"
+},
+"c0155": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1423,
+0.1338,
+0.119
+],
+"ranked": [
+"rock.basalt",
+"rock.chert",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0156": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1385,
+0.114,
+0.1029
+],
+"ranked": [
+"rock.basalt",
+"rock.pumice",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0157": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.3678,
+0.1446,
+0.1314
+],
+"ranked": [
+"rock.basalt",
+"rock.chert",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0158": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2141,
+0.1928,
+0.1588
+],
+"ranked": [
+"rock.basalt",
+"rock.granite",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0159": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2519,
+0.1673,
+0.1391
+],
+"ranked": [
+"min.muscovite",
+"min.calcite",
+"min.gypsum"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0160": {
+"form": "natural",
+"form_p": 0.7662,
+"p": [
+0.3271,
+0.2967,
+0.0976
+],
+"ranked": [
+"min.calcite",
+"rock.basalt",
+"min.muscovite"
+],
+"restricted": true,
+"status": "unknown"
+},
+"c0161": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1177,
+0.1154,
+0.1137
+],
+"ranked": [
+"rock.limestone",
+"rock.basalt",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0162": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.6625,
+0.0733,
+0.0566
+],
+"ranked": [
+"rock.basalt",
+"rock.scoria",
+"min.limonite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0163": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.357,
+0.2072,
+0.0867
+],
+"ranked": [
+"rock.basalt",
+"min.hematite",
+"min.limonite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0164": {
+"form": "natural",
+"form_p": 0.9302,
+"p": [
+0.1613,
+0.142,
+0.1144
+],
+"ranked": [
+"rock.sandstone",
+"rock.limestone",
+"rock.granite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0165": {
+"form": "natural",
+"form_p": 0.6739,
+"p": [
+0.263,
+0.089,
+0.0797
+],
+"ranked": [
+"min.gypsum",
+"min.muscovite",
+"min.hematite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0166": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1613,
+0.1533,
+0.1413
+],
+"ranked": [
+"rock.limestone",
+"rock.coal",
+"rock.granite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0167": {
+"form": "natural",
+"form_p": 0.9607,
+"p": [
+0.2451,
+0.1613,
+0.1075
+],
+"ranked": [
+"rock.limestone",
+"rock.sandstone",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0168": {
+"form": "natural",
+"form_p": 0.8686,
+"p": [
+0.2511,
+0.1907,
+0.1167
+],
+"ranked": [
+"rock.sandstone",
+"rock.basalt",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0169": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.197,
+0.1677,
+0.1501
+],
+"ranked": [
+"rock.limestone",
+"min.k-feldspar",
+"rock.coal"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0170": {
+"form": "natural",
+"form_p": 0.87,
+"p": [
+0.1768,
+0.1183,
+0.1098
+],
+"ranked": [
+"min.gypsum",
+"rock.limestone",
+"rock.coal"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0171": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1276,
+0.0966,
+0.0814
+],
+"ranked": [
+"rock.limestone",
+"min.hematite",
+"min.biotite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0172": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1496,
+0.1373,
+0.1216
+],
+"ranked": [
+"rock.sandstone",
+"rock.limestone",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0173": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1518,
+0.1358,
+0.1298
+],
+"ranked": [
+"rock.sandstone",
+"rock.quartzite",
+"rock.slate"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0174": {
+"form": "natural",
+"form_p": 0.9532,
+"p": [
+0.4001,
+0.1081,
+0.0969
+],
+"ranked": [
+"rock.limestone",
+"rock.sandstone",
+"rock.slate"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0175": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1275,
+0.1151,
+0.0988
+],
+"ranked": [
+"rock.marble",
+"rock.limestone",
+"min.chrysocolla"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0176": {
+"form": "natural",
+"form_p": 0.779,
+"p": [
+0.4002,
+0.124,
+0.0841
+],
+"ranked": [
+"rock.limestone",
+"rock.sandstone",
+"rock.pumice"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0177": {
+"form": "natural",
+"form_p": 0.8239,
+"p": [
+0.5582,
+0.109,
+0.0759
+],
+"ranked": [
+"rock.gneiss",
+"rock.pumice",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0178": {
+"form": "natural",
+"form_p": 0.6605,
+"p": [
+0.3847,
+0.1718,
+0.1445
+],
+"ranked": [
+"rock.granite",
+"rock.basalt",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0179": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.6652,
+0.0972,
+0.0511
+],
+"ranked": [
+"rock.basalt",
+"rock.scoria",
+"min.limonite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0180": {
+"form": "natural",
+"form_p": 0.9362,
+"p": [
+0.2742,
+0.0925,
+0.0872
+],
+"ranked": [
+"rock.basalt",
+"rock.limestone",
+"rock.petrified-wood"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0181": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2894,
+0.2198,
+0.1464
+],
+"ranked": [
+"min.calcite",
+"min.quartz",
+"min.muscovite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0182": {
+"form": "natural",
+"form_p": 0.994,
+"p": [
+0.8452,
+0.0406,
+0.0194
+],
+"ranked": [
+"rock.basalt",
+"min.limonite",
+"min.pyrite"
+],
+"restricted": true,
+"status": "identified"
+},
+"c0183": {
+"form": "natural",
+"form_p": 0.8911,
+"p": [
+0.3813,
+0.1161,
+0.0843
+],
+"ranked": [
+"rock.basalt",
+"rock.granite",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0184": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.1706,
+0.1289,
+0.1261
+],
+"ranked": [
+"rock.basalt",
+"min.magnetite",
+"rock.quartzite"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0185": {
+"form": "natural",
+"form_p": 0.8255,
+"p": [
+0.2288,
+0.2168,
+0.093
+],
+"ranked": [
+"rock.granite",
+"rock.basalt",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0186": {
+"form": "natural",
+"form_p": 0.6163,
+"p": [
+0.2138,
+0.196,
+0.1103
+],
+"ranked": [
+"rock.granite",
+"rock.basalt",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0187": {
+"form": "natural",
+"form_p": 0.9406,
+"p": [
+0.2571,
+0.1778,
+0.1704
+],
+"ranked": [
+"rock.sandstone",
+"rock.limestone",
+"rock.basalt"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0188": {
+"form": "natural",
+"form_p": 0.6662,
+"p": [
+0.3289,
+0.3156,
+0.0844
+],
+"ranked": [
+"rock.pumice",
+"rock.limestone",
+"rock.sandstone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0189": {
+"form": "natural",
+"form_p": 1.0,
+"p": [
+0.2794,
+0.1377,
+0.1053
+],
+"ranked": [
+"rock.sandstone",
+"rock.basalt",
+"rock.limestone"
+],
+"restricted": true,
+"status": "uncertain"
+},
+"c0190": {
+"form": "natural",
+"form_p": 0.6403,
+"p": [
+0.2958,
+0.2699,
+0.209
+],
+"ranked": [
+"min.quartz",
+"min.calcite",
+"min.fluorite"
+],
+"restricted": true,
+"status": "uncertain"
+}
+}

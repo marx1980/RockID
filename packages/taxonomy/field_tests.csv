@@ -24,3 +24,7 @@ rock.slate,coin|knife,white|black,no,no
 rock.gneiss,none,white,no,no
 rock.quartzite,none,white,no,no
 rock.petrified-wood,none,white,no,no
+rock.obsidian,knife|none,white,no,no
+rock.pumice,knife|none,white,no,no
+rock.scoria,knife|none,white|black|red,no,no
+rock.coal,nail|coin,black,no,no

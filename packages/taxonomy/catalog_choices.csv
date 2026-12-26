@@ -73,7 +73,6 @@ rock.banded-iron-formation,commons:169452534
 rock.blueschist,commons:36438052
 rock.cataclasite,commons:3689864
 rock.chalk,commons:45111832
-rock.coal,commons:102415120
 rock.diatomite,commons:34891093
 rock.diorite,commons:115509
 rock.eclogite,commons:156576469
@@ -89,7 +88,6 @@ rock.metaconglomerate,si:nmnhmineralsciences_1211573:ark:/65665/m38f580cc6dd2b40
 rock.meteorite-stone,commons:83346073
 rock.monzonite,commons:34989180
 rock.norite,commons:124923743
-rock.obsidian,commons:128226892
 rock.oolite,commons:75693499
 rock.phyllite,commons:37728390
 rock.pitchstone,commons:179673997
@@ -97,7 +95,6 @@ rock.pyroxenite,commons:84625735
 rock.quartz-diorite,commons:1544948
 rock.quartz-monzonite,commons:2342588
 rock.rhyolite,commons:163474509
-rock.scoria,commons:163475071
 rock.serpentinite,commons:84501035
 rock.shale,commons:8931730
 rock.siltstone,commons:95333427

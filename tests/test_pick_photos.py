@@ -44,7 +44,8 @@ def test_every_type_the_app_can_name_has_its_typical_photo_with_credit():
     vecs = np.fromfile(ROOT / "app/model/reference.f32", dtype="<f4").reshape(len(meta["items"]), meta["dim"])
     with (ROOT / "data_manifests/reference/reference.csv").open(newline="", encoding="utf-8") as fh:
         rows = {r["asset_id"]: r for r in csv.DictReader(fh)}
-    ranked, choices = rank(vecs, meta["items"]), chosen()
+    own = [n for n, i in enumerate(meta["items"]) if i["id"] in rows]  # build-model picks before it adds the uploaded photos
+    ranked, choices = rank(vecs[own], [meta["items"][n] for n in own]), chosen()
     assert all(rows[a]["taxon_id"] == t for t, a in choices.items())
     assert set(photos) == set(ranked)
     assert {p.name for p in (ROOT / "app/photos").glob("*.jpg")} == {p["file"] for p in photos.values()}
