@@ -3,13 +3,13 @@
  "dtype": "q8",
  "dim": 768,
  "decision": {
-  "ood_similarity": 0.6542991101741791,
-  "accept_probability": 0.4,
+  "ood_similarity": 0.45,
+  "max_other": 0.65,
+  "accept_probability": 0.5,
   "min_margin": 0.0,
-  "min_specimens": 1,
-  "no_match": 0.5
+  "min_specimens": 1
  },
- "calibrated_on": "reference leave-one-specimen-out",
+ "calibrated_on": "reference leave-one-collection-out",
  "target_selective_accuracy": 0.8,
  "met_target": true,
  "reference_photos": 4762,
@@ -26,6 +26,10 @@
   "width": 0.25,
   "prior": 20,
   "weight": 0.5,
+  "floor": 0.003
+ },
+ "classifier": {
+  "weight": 0.7,
   "floor": 0.003
  }
 }

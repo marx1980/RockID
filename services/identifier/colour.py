@@ -17,7 +17,7 @@ class ColourIndex:
     """items: (taxon, measured colours in percent, specimen). written: taxon -> expected share of each colour."""
 
     def __init__(self, items, written: dict[str, list[float]], cfg: dict | None = None):
-        self.cfg = {**COLOUR_DEFAULTS, **(cfg or {})}
+        self.cfg, self.extra = {**COLOUR_DEFAULTS, **(cfg or {})}, None
         self.types = sorted(written)
         at = {t: i for i, t in enumerate(self.types)}
         items = [i for i in items if i[0] in at]
@@ -32,7 +32,9 @@ class ColourIndex:
     def of(cls, meta: dict, extra: dict, cfg: dict | None = None) -> "ColourIndex":
         """From the library's labels (reference.json) and app/model/colours.json."""
         own = [(i["t"], i["c"], i["s"]) for i in meta["items"] if "c" in i]
-        return cls(own + [(t, c, "") for t, cs in extra["photos"].items() for c in cs], extra["written"], cfg)
+        index = cls(own + [(t, c, "") for t, cs in extra["photos"].items() for c in cs], extra["written"], cfg)
+        index.extra = extra
+        return index
 
     def fit(self, colours, without: str | None = None) -> dict[str, float]:
         """How well each type fits these colours (1 = as well as the average type), leaving one stone out."""
