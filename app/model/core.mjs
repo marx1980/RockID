@@ -187,14 +187,42 @@ export function identify(index, q, k = 50, formCfg = {}, vote = null) {
   return { cands: aggregate(near, 0.05, vote ? vote.stones : 3), form, formP, restricted };
 }
 
-export function decide(cands, cfg = {}) {
-  const { ood_similarity = 0.35, no_match = ood_similarity, accept_probability = 0.6, min_margin = 0.2, min_specimens = 2 } = cfg;
+// ---------- classifier ----------
+// Trained on the library's vectors (services/model/classifier.py). The last class, "other", stands for all types that the app does not name.
+export class Classifier {
+  constructor({ dim, types, weights }) {
+    const b = atob(weights), bytes = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) bytes[i] = b.charCodeAt(i);
+    this.dim = dim; this.types = types; this.w = new Float32Array(bytes.buffer);
+    if (this.w.length !== (types.length + 1) * (dim + 1)) throw new Error("classifier weights and types do not match");
+  }
+  // The share of each type among the types, and the share of "other" among all.
+  shares(q) {
+    const D = this.dim, z = [...this.types, null].map((_, k) => { const at = k * (D + 1); let s = this.w[at + D]; for (let d = 0; d < D; d++) s += this.w[at + d] * q[d]; return s; });
+    const top = Math.max(...z), e = z.map(x => Math.exp(x - top)), all = e.reduce((a, b) => a + b, 0), other = e.pop() / all, known = Math.max(all * (1 - other), 1e-12);
+    return { shares: new Map(this.types.map((t, k) => [t, e[k] / known])), other };
+  }
+}
+
+export const BLEND_DEFAULTS = { weight: 0.7, floor: 0.003 };
+
+// Photo search and classifier together, for every type the classifier knows. How similar the nearest photo is
+// says something about the photo, not about one type, so each candidate carries the best similarity of all.
+export function blend(cands, shares, cfg = {}) {
+  const { weight, floor } = { ...BLEND_DEFAULTS, ...cfg }, found = new Map(cands.map(c => [c.taxon, c])), bestSimilarity = Math.max(0, ...cands.map(c => c.bestSimilarity));
+  const all = [...shares].map(([taxon, s]) => { const c = found.get(taxon) || { taxon, p: 0, specimens: [] }; return { ...c, bestSimilarity, p: Math.exp(weight * Math.log(s + floor) + (1 - weight) * Math.log(c.p + floor)) }; });
+  const total = all.reduce((a, c) => a + c.p, 0);
+  return all.map(c => ({ ...c, p: c.p / total })).sort((a, b) => b.p - a.p);
+}
+
+// `other` is the classifier's share of types that the app does not name. Above max_other none is named.
+export function decide(cands, cfg = {}, other = 0) {
+  const { ood_similarity = 0.35, accept_probability = 0.6, min_margin = 0.2, min_specimens = 2, max_other = 1 } = cfg;
   if (!cands.length) return { status: "unknown", candidates: [] };
   const top = cands[0], three = cands.slice(0, 3);
-  if (top.bestSimilarity < no_match) return { status: "unknown", candidates: three };
-  if (top.bestSimilarity < ood_similarity) return { status: "uncertain", candidates: three };
+  if (top.bestSimilarity < ood_similarity || other > max_other) return { status: "unknown", candidates: three };
   const margin = top.p - (cands.length > 1 ? cands[1].p : 0);
-  if (top.p < accept_probability || margin < min_margin) return { status: "uncertain", candidates: three };
+  if (top.p * (1 - other) < accept_probability || margin < min_margin) return { status: "uncertain", candidates: three };
   if (top.specimens.length < min_specimens) return { status: "uncertain", candidates: three };
   return { status: "identified", candidates: three };
 }

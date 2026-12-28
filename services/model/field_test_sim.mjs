@@ -26,8 +26,9 @@ function run(count, wrongShare) {
       answers[id] = answer(tests.find(x => x.id === id), t, wrongShare);
       r = rerank(data, prior, answers);
     }
+    // At 0.6 the app says "Likely".
     top1 += r[0].taxon === t; top3 += r.slice(0, 3).some(x => x.taxon === t);
-    if (r[0].p >= 0.8) { sure++; sureRight += r[0].taxon === t; }
+    if (r[0].p >= 0.6) { sure++; sureRight += r[0].taxon === t; }
   }
   const pc = (a, b) => (100 * a / b).toFixed(0) + "%";
   return [pc(top1, cases.length), pc(top3, cases.length), pc(sure, cases.length), pc(sureRight, sure)];
@@ -37,10 +38,10 @@ const rows = [[0, 0]];
 for (const w of [0.1, 0.2, 0.3]) for (const n of [1, 2, 3]) rows.push([n, w]);
 console.log(`# Field tests: simulated effect on the ranking
 
-${cases.length} reference photos, each ranked without the photos of its own photographer. The person does the test the app
+${cases.length} reference photos, each ranked without the photos of its own collection. The person does the test the app
 suggests and answers as \`field_tests.csv\` expects for the true type, except for the share of wrong answers.
 Simulated answers, so this is what the ranking could gain, not a measurement with people.
 
-| tests done | wrong answers | right first | right in top 3 | at 80% or more | of those right |
+| tests done | wrong answers | right first | right in top 3 | "Likely" (60% or more) | of those right |
 |---|---|---|---|---|---|
 ${rows.map(([n, w]) => `| ${n} | ${n ? w * 100 + "%" : "—"} | ${run(n, w).join(" | ")} |`).join("\n")}`);

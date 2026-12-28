@@ -25,6 +25,8 @@ So a stone in the frame went from 10.6 / 27.8 to 47.8 / 73.6, about what the app
 Museum photos hardly change (from 128 px copies): set A 44.4 / 74.6 to 41.8 / 75.1, set B 45.2 / 68.1 before and after, 320 library photos 47.8 / 70.6 to 49.1 / 70.9.
 
 ## "No match"
+Replaced the same day by the classifier's share of other types, see results/classifier/RESULT.md.
+
 `no_match` is 0.5 now, below the calibrated `ood_similarity` of 0.654. In between the app names its best guess as "Unsure". "Likely" still needs 0.654 and 40%, so wrong answers called "Likely" stay as rare as they were.
 
 | photos called "No match" | limit 0.654 | limit 0.5 |

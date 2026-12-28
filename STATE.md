@@ -182,7 +182,7 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - Label exports can now hold catalog types outside the model. own_photos adds them to reference.csv; build-model still reads only released types.
 
 ## Confidence words, compare, recent scans, favorites, share (2026-12-25)
-- `verdict` in app/index.html gives "Likely", "Unsure" or "No match"; no percentage is shown. Likely = the model's own "identified", or a share of 0.6 after field tests, and no test that disagrees. 0.6 comes from the field-test simulation: 87-89% right with one answer in ten wrong, 81-84% with one in five.
+- `verdict` in app/index.html gives "Likely", "Unsure" or "No match"; no percentage is shown. Likely = the model's own "identified", or a share of 0.6 after field tests, and no test that disagrees. 0.6 comes from the field-test simulation: 89-92% right with one answer in ten wrong, 86-87% with one in five.
 - Compare on the result screen shows two of the matches with every test whose answers never overlap (`apart` in app/fieldtests.mjs). 63 of the 406 pairs of live types have no such test (granite and quartz, for example); they get the differences only.
 - Scans that were not saved are under Collection > Recent, the last 30, in their own IndexedDB (`rockid-recent`). They are not in the backup. Saving a scan moves it to the collection.
 - A favorite is `fav` on the find, so it is in the backup. The sort order is kept in localStorage.
@@ -200,5 +200,11 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 - The camera sends only what stands in the frame. Uploads go in whole. Crop on the result screen opens the photo again to move and zoom; the scan keeps its label and tests.
 - `look` in `app/model/core.mjs` finds the stone in the patches of the image model (`stoneMask`), looks again from closer by when it is small, and averages only its patches. The library's vectors still come from `embed` on the whole photo.
 - No photo is refused any more, except one of a single colour (covered lens). "Too small", "Blurry", "Too dark", "Too bright" and "Glare" are shown beside the answer.
-- `no_match` (0.5) in config.json is the similarity below which no type is named; from there up to `ood_similarity` the answer is "Unsure". build-model writes both.
 - `full` on a scan or find is the id of its photo in full size (up to 1600 px) in `rockid-photos`; `photo` stays the 560 px one for the lists. The backup has both. Finds saved before have only the small one.
+
+## Trained classifier (2026-12-26, results/classifier/RESULT.md)
+- `app/model/classifier.json` weighs in after the photo match and before the colours (`Classifier`, `blend` in `app/model/core.mjs`, mirrored in `services/identifier/classifier.py`). build-model trains it (`services/model/classifier.py`, needs requirements-train.txt) and then calibrates with the photo's own collection left out.
+- It has one class for "other" types. `max_other` in config.json is the share of it above which the answer is "No match"; `ood_similarity` is the similarity below which it is too. There is no `no_match` any more.
+- `data_manifests/private/others.i8/.json`: vectors of 6,859 reviewed photos of types that are not live. Types that go live are skipped by themselves; `KIND_OF` lists kinds of a live type that are not "other". Make the file again with the `others` command after a review round of such types.
+- It must hold exactly the types of the library (tests/test_classifier.py), so a release of a type needs a new training. Only Marko's approval of 2026-12-26 allows training on the CC BY, CC BY-SA and uploaded photos, for this classifier alone (DECISIONS.md).
+- Model v13 = the vectors and colours of v12 with the classifier. compare-model still scores without it.
