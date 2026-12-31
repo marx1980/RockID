@@ -205,11 +205,13 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       assert.notEqual(await text(pg, "#sheet h1"), "Not identified"); assert.equal(await pg.locator(".tests").count(), 0); assert.deepEqual(pg.errors, []);
     }],
     ["types added to the reference set later do not break the result", async () => {
-      const pg = await open({ routes: p => p.route("**/reference.json*", async r => {
-        const j = await (await r.fetch()).json(); j.items[0].t = "ore.vanadinite"; j.items[0].s = "x0"; j.items[1].t = "ore.brand-new"; await r.fulfill({ json: j }); }) });
-      await query(pg, 0); await photo(pg); await shot(pg, "added-type"); assert.equal(await text(pg, "#sheet h1"), "Vanadinite");
-      assert.equal(await pg.locator(".chip").evaluateAll(c => c.filter(x => !x.textContent).length), 0);
-      await pg.click("#retake"); await query(pg, 1); await photo(pg); assert.equal(await text(pg, "#sheet h1"), "Brand new");
+      for (const [id, name] of [["ore.vanadinite", "Vanadinite"], ["ore.brand-new", "Brand new"]]) {  // the second is not in data.json either
+        const rename = (file, change) => p => p.route(`**/${file}*`, async r => { const j = await (await r.fetch()).json(); change(j); await r.fulfill({ json: j }); });
+        const pg = await open({ routes: async p => {
+          await rename("reference.json", j => j.items.forEach(x => { if (x.t === "min.azurite") x.t = id; }))(p); await rename("classifier.json", j => { j.types = j.types.map(t => t === "min.azurite" ? id : t); })(p); } });
+        assert.equal(await query(pg, 0), id); await photo(pg); await shot(pg, "added-type"); assert.equal(await text(pg, "#sheet h1"), name);
+        assert.equal(await pg.locator(".chip").evaluateAll(c => c.filter(x => !x.textContent).length), 0); assert.deepEqual(pg.errors, []);
+      }
     }],
     ["collection from the earlier version is moved over, past 200 photos and past 5 MB", async () => {
       const pg = await open({ init: o => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; localStorage.setItem("rockid.collection.v1", JSON.stringify(o)); } }, arg: Array.from({ length: 200 }, (_, i) => legacy(i)) });

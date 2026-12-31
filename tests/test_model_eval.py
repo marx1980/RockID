@@ -60,7 +60,7 @@ def test_js_and_python_decisions_match(tmp_path):
     queries = rng.normal(size=(20, vec.shape[1]))
     queries /= np.linalg.norm(queries, axis=1, keepdims=True)
     queries[:10] = vec[rng.integers(0, len(vec), 10)] + rng.normal(scale=0.05, size=(10, vec.shape[1]))
-    cfg = {"ood_similarity": 0.5, "no_match": 0.325, "accept_probability": 0.5, "min_margin": 0.1, "min_specimens": 2}
+    cfg = {"ood_similarity": 0.325, "accept_probability": 0.5, "min_margin": 0.1, "min_specimens": 2}
     expected = []
     ref_items = [ReferenceItem(it["id"], it["s"], it["t"]) for it in items]
     for q in queries:
