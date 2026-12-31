@@ -63,7 +63,7 @@ export async function install() {
       const stone = await look(m.model, m.processor, image);
       const r = identify(m.index, stone.vector, 50, cfg.form, cfg.vote);
       const { shares, other } = m.classifier.shares(stone.vector);
-      r.cands = addColour(blend(r.cands, shares, cfg.classifier), m.colours.fit(stone.colours), cfg.colour);
+      r.cands = addColour(blend(r.cands, shares, cfg.classifier, m.classifier.common), m.colours.fit(stone.colours), cfg.colour);
       const d = decide(r.cands, cfg.decision, other);
       return { status: d.status, form: r.form, candidates: d.candidates.map(c => ({ taxon: c.taxon, p: c.p })), ranked: r.cands.map(c => ({ taxon: c.taxon, p: c.p })) };  // the field tests re-rank all types
     },

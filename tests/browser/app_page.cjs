@@ -27,7 +27,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
     await pg.waitForFunction(() => document.getElementById("modelName").textContent.length > 0);
     return pg;
   };
-  // Photo n of the reference set as the query (its own vector), or an unrelated vector.
+  // Photo n of the reference set as the query (its own vector), or an unrelated vector. The model is sure of photo 1, not of 0.
   const query = (pg, n) => pg.evaluate(async n => {
     if (n === null) { window.__vec = Float32Array.from({ length: 768 }, (_, i) => Math.sin(i * 12.9898) * 43758.5453 % 1); return null; }
     const buf = await (await fetch("model/reference.f32")).arrayBuffer();
@@ -464,7 +464,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
       } finally { await ctx.close(); fs.rmSync(tmp, { recursive: true }); }
     }],
     ["confidence is a word, never a percentage", async () => {
-      const pg = await open(); await query(pg, 0); await photo(pg); assert.equal(await verdict(pg), "Likely"); assert.ok(!(await text(pg, "#sheet")).includes("%"));
+      const pg = await open(); await query(pg, 1); await photo(pg); assert.equal(await verdict(pg), "Likely"); assert.ok(!(await text(pg, "#sheet")).includes("%"));
       const base = { "min.pyrite": .43, "min.quartz": .25, "min.calcite": .15 };
       await rank(pg, base); assert.equal(await verdict(pg), "Unsure");
       await pg.evaluate(() => { S.current.status = "identified"; renderResult(); }); assert.equal(await verdict(pg), "Likely");  // the 43% pyrite
@@ -534,7 +534,7 @@ export const AutoModel = { from_pretrained: async () => async () => ({ last_hidd
         window.__text = []; const real = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { window.__text.push(t); return real.call(this, t, ...a); };
         navigator.canShare = () => true; navigator.share = async d => { if (!navigator.userActivation.isActive) throw new Error("no tap"); window.__shared = d.files[0]; if (!window.__ok) throw new DOMException("", "AbortError"); }; } });
       const drawn = async fn => { await pg.evaluate(() => { window.__text = []; }); await fn(); await pg.waitForFunction(() => isOn("give") && !giveGo.disabled && giveImg.complete && giveImg.naturalWidth); return (await pg.evaluate(() => window.__text)).join("|"); };
-      await query(pg, 0); await photo(pg); let t = await drawn(() => pg.click("#share")); assert.ok(t.includes(await text(pg, "#sheet h1")) && t.includes("Likely")); assert.equal(await pg.isVisible("#givePlace"), false); await pg.click("#closeGive");
+      await query(pg, 1); await photo(pg); let t = await drawn(() => pg.click("#share")); assert.ok(t.includes(await text(pg, "#sheet h1")) && t.includes("Likely")); assert.equal(await pg.isVisible("#givePlace"), false); await pg.click("#closeGive");
       await pg.click("#save"); await pg.click("#toast button"); await pg.waitForSelector(".find"); for (const [k, v] of Object.entries(FIND)) await field(pg, k).fill(v);
       t = await drawn(() => pg.click("#share")); assert.ok(t.includes("6 × 4 × 3 cm")); for (const x of ["Đurđevac", "€12", "oak"]) assert.ok(!t.includes(x), x);
       t = await drawn(() => pg.click("#placeSw")); assert.ok(t.includes("Đurđevac")); await shot(pg, "share-360"); assert.ok(await pg.evaluate(() => giveRow.getBoundingClientRect().bottom <= innerHeight && document.querySelector("#give .panel").getBoundingClientRect().top >= 0));

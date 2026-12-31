@@ -1,7 +1,7 @@
 """Calibrate thresholds on the reference set (each photo without its own collection) and score the challenge set.
 
   python -m services.model.evaluate calibrate app/model/reference app/model/config.json results/loso.json \
-      data_manifests/reference/reference.csv data_manifests/private/others
+      data_manifests/reference/reference.csv data_manifests/private/views
   python -m services.model.evaluate score app/model/reference /tmp/challenge vault/challenge.csv \
       app/model/config.json results/baseline.json results/BASELINE.md
 
@@ -24,7 +24,7 @@ from services.identifier.colour import COLOUR_DEFAULTS, ColourIndex, add_colour,
 from services.identifier.knn import FORM_DEFAULTS, Neighbor, ReferenceIndex, ReferenceItem, aggregate, decide, identify
 
 GRID = {
-    "accept_probability": [0.4, 0.5, 0.6, 0.7, 0.8],
+    "accept_probability": [0.5, 0.6, 0.7, 0.8],  # 0.4 reaches the target on the library, but only 69% are right for stones on a ground
     "min_margin": [0.0, 0.1, 0.2, 0.3],
     "min_specimens": [1, 2],
 }
@@ -32,7 +32,7 @@ TARGET_SELECTIVE_ACCURACY = 0.8
 VOTE = {"neighbours": 200, "stones": 8}  # chosen with the colour settings, see results/features/RESULT.md
 # With the classifier: "No match" below this similarity or above this share of other types. Library photos have plain
 # backdrops, so a floor calibrated on them is too high for a stone on the ground. See results/classifier/RESULT.md.
-FLOOR, MAX_OTHER = 0.45, 0.65
+FLOOR, MAX_OTHER = 0.45, 0.75
 
 
 def load(prefix: str | Path) -> tuple[np.ndarray, dict]:
@@ -71,16 +71,16 @@ def ranked(index, colours: ColourIndex | None, classifier, item: dict, vector, c
     cands, form, form_p, restricted = identify(index, vector, 50, config.get("form"), config.get("vote"))
     shares, other = classifier.shares(vector) if classifier else (None, 0.0)
     if classifier:
-        cands = blend(cands, shares, config["classifier"])
+        cands = blend(cands, shares, config["classifier"], classifier.common)
     if colours and "c" in item:
         cands = add_colour(cands, colours.fit(item["c"]), config.get("colour"))
     return cands, form, form_p, restricted, other
 
 
-def loso_candidates(vec: np.ndarray, meta: dict, colours: ColourIndex | None = None, vote: dict | None = None, groups=None, shares=None):
+def loso_candidates(vec: np.ndarray, meta: dict, colours: ColourIndex | None = None, vote: dict | None = None, groups=None, shares=None, common=None):
     """For each reference photo, vote on its form and rank taxa using only *other* specimens,
     exactly as the app does (form vote, then references of that form when the vote is clear). With `groups` the photos of
-    the same group (collection) are left out too; `shares` are the classifier's, from a training without that group."""
+    the same group (collection) are left out too; `shares` are the classifier's, from a training without that group, `common` as in `blend`."""
     items = _items(meta)
     group = np.array(groups if groups is not None else [it.specimen_id for it in items])
     if colours and groups is not None:
@@ -101,7 +101,7 @@ def loso_candidates(vec: np.ndarray, meta: dict, colours: ColourIndex | None = N
             neighbors = [Neighbor(items[j], float(s_i[j])) for j in top(pool, k)]
         cands = aggregate(neighbors, max_specimens_per_taxon=stones)
         if shares:
-            cands = blend(cands, shares[i][0])
+            cands = blend(cands, shares[i][0], common=common)
         if colours and "c" in meta["items"][i]:
             cands = add_colour(cands, colours.fit(meta["items"][i]["c"], without=group[i]), colours.cfg)
         out.append(cands)
@@ -112,17 +112,18 @@ def loso_candidates(vec: np.ndarray, meta: dict, colours: ColourIndex | None = N
     return out, truths, best_correct, pred_forms
 
 
-def calibrate(prefix, config_out, report_out=None, reference_csv=None, others_prefix=None) -> dict:
+def calibrate(prefix, config_out, report_out=None, reference_csv=None, views_prefix=None) -> dict:
     vec, meta = load(prefix)
     colours = colour_index(prefix, meta)
-    groups = shares = others = None
-    if others_prefix:
-        from services.model.classifier import collections, held_out, load_others
+    groups = shares = others = often = None
+    if views_prefix:
+        from services.model.classifier import collections, common, held_out, load_views
         taxa = [it["t"] for it in meta["items"]]
         groups = collections([it["id"] for it in meta["items"]], reference_csv)
-        shares = held_out(vec, taxa, groups, load_others(others_prefix, set(taxa)))
+        shares = held_out(vec, taxa, groups, load_views(views_prefix, set(taxa)))
+        often = dict(zip(sorted(set(taxa)), common(sorted(set(taxa)))))
         others = [o for _s, o in shares]
-    cands, truths, best_correct, pred_forms = loso_candidates(vec, meta, colours, VOTE if colours else None, groups, shares)
+    cands, truths, best_correct, pred_forms = loso_candidates(vec, meta, colours, VOTE if colours else None, groups, shares, often)
     # Out-of-distribution floor: below what 95% of correct matches reach.
     ood = FLOOR if shares else float(np.percentile(best_correct, 5)) if best_correct else 0.35
     fixed = {"ood_similarity": ood, **({"max_other": MAX_OTHER} if shares else {})}

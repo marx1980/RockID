@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from services.model.classifier import collections, held_out, load_others
+from services.model.classifier import collections, common, held_out, load_views
 from services.model.evaluate import colour_index, load, loso_candidates
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,8 +22,9 @@ def rankings() -> dict:
     config = json.loads((ROOT / "app/model/config.json").read_text())
     taxa = [i["t"] for i in meta["items"]]
     groups = collections([i["id"] for i in meta["items"]], ROOT / "data_manifests/reference/reference.csv")
-    shares = held_out(vec, taxa, groups, load_others(ROOT / "data_manifests/private/others", set(taxa)))
-    cands = loso_candidates(vec, meta, colour_index(prefix, meta, config["colour"]), config["vote"], groups, shares)[0]
+    shares = held_out(vec, taxa, groups, load_views(ROOT / "data_manifests/private/views", set(taxa)))
+    often = dict(zip(sorted(set(taxa)), common(sorted(set(taxa)))))
+    cands = loso_candidates(vec, meta, colour_index(prefix, meta, config["colour"]), config["vote"], groups, shares, often)[0]
     # The photographer of an uploaded photo is unknown, so it is no question.
     cases = [{"t": t, "c": [[c.taxon_id, c.probability] for c in found]} for t, g, found in zip(taxa, groups, cands) if not g.startswith("upload:")]
     return {"taxa": sorted(set(taxa)), "cases": cases}
