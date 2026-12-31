@@ -4,7 +4,7 @@
  "dim": 768,
  "decision": {
   "ood_similarity": 0.45,
-  "max_other": 0.65,
+  "max_other": 0.75,
   "accept_probability": 0.5,
   "min_margin": 0.0,
   "min_specimens": 1
@@ -13,7 +13,7 @@
  "target_selective_accuracy": 0.8,
  "met_target": true,
  "reference_photos": 4762,
- "date": "2026-12-26",
+ "date": "2026-12-31",
  "form": {
   "min_form_p": 0.6,
   "min_pool": 30
@@ -29,7 +29,8 @@
   "floor": 0.003
  },
  "classifier": {
-  "weight": 0.7,
-  "floor": 0.003
+  "weight": 0.5,
+  "floor": 0.003,
+  "common": 0.2
  }
 }

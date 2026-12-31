@@ -1,0 +1,54 @@
+{
+ "cases": 189,
+ "ood_cases": 0,
+ "top1": 0.1693121693121693,
+ "top3": 0.19576719576719576,
+ "ranked_top1": 0.582010582010582,
+ "ranked_top3": 0.8201058201058201,
+ "category_accuracy": 0.9047619047619048,
+ "macro_f1": 0.24394209333837819,
+ "per_class_recall": {
+  "min.azurite": 0.25,
+  "min.biotite": 0.0,
+  "min.calcite": 0.06666666666666667,
+  "min.fluorite": 0.08333333333333333,
+  "min.gypsum": 0.07692307692307693,
+  "min.hematite": 0.0,
+  "min.k-feldspar": 0.08695652173913043,
+  "min.magnetite": 0.0,
+  "min.malachite": 0.1111111111111111,
+  "min.muscovite": 0.5,
+  "min.pyrite": 0.4,
+  "min.quartz": 0.2,
+  "rock.basalt": 0.23076923076923078,
+  "rock.gneiss": 0.3,
+  "rock.granite": 0.0,
+  "rock.limestone": 0.0,
+  "rock.quartzite": 0.0,
+  "rock.sandstone": 0.45454545454545453,
+  "rock.slate": 0.3333333333333333
+ },
+ "coverage": 0.20634920634920634,
+ "selective_accuracy": 0.8205128205128205,
+ "confident_error_rate": 0.1794871794871795,
+ "unknown_false_accept_rate": 0.0,
+ "ece": 0.18770769230769235,
+ "not_embedded": 0,
+ "status_counts": {
+  "identified": 39,
+  "uncertain": 143,
+  "unknown": 7
+ },
+ "form_counts": {
+  "natural": 187,
+  "tumbled": 0,
+  "polished": 2
+ },
+ "decision": {
+  "ood_similarity": 0.45,
+  "max_other": 0.75,
+  "accept_probability": 0.5,
+  "min_margin": 0.0,
+  "min_specimens": 1
+ }
+}

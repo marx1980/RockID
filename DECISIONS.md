@@ -207,3 +207,9 @@ Marko chose "Train on all photos": the classifier of this app may learn from the
 - "No match" comes from the classifier's class for other types instead of the similarity limit `no_match`, which is gone. Accepted cost: 5 to 6% of photos of known types get "No match", 12% of stones on the ground.
 - Polished stones are called "Likely" less often (87 to 75%), and are right more often then (78 to 85%).
 - The calibration leaves out the photo's whole collection, not only its stone. Before, "Likely" was right less often on new photos than the calibration said.
+
+## 2026-12-31 The classifier learns the stone alone and on photos of ground
+Reason: v13 did worse on real phone photos than the app without it (25% right first against 36%), because it had only seen whole photos with plain backdrops. Trained also on the stone alone and on stones cut out and put on photos of ground, it gets 34% right first and 60% in the first three (55% without a classifier). Same permission as above: this app's classifier only.
+- Common types get a mild lead (`common` in features.csv, Claude's judgement). A photo of a pale coarse rock is far more often granite than rare pegmatite. Accepted cost: about 1 point on museum and web photos, where all types are equally frequent.
+- The classifier counts less than before (weight 0.5 instead of 0.7), and "No match" needs a share of 75% "other" instead of 65%. Accepted cost: unknown rocks get "No match" in 7 to 20% of cases instead of 20 to 28%, the rest a name marked "Unsure"; in return stones the app does know hardly ever get "No match" on phone photos (1 of 184 instead of 22).
+- Rejected: taking the classifier out again. It gains 5 to 11 points on every set but the phone photos.
