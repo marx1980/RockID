@@ -5,64 +5,64 @@
   "accept_probability": 0.5,
   "min_margin": 0.0,
   "min_specimens": 1,
-  "coverage": 0.28160436791264176,
-  "selective_accuracy": 0.8284862043251305,
-  "top1": 0.23330533389332214
+  "coverage": 0.2772297161264345,
+  "selective_accuracy": 0.8293391430646333,
+  "top1": 0.2299174552043487
  },
  "loso_top1_top3": {
-  "top1": 0.5560688786224276,
-  "top3": 0.8170936581268374
+  "top1": 0.5532514596335817,
+  "top3": 0.8171934769478558
  },
  "by_form": {
   "natural": {
-   "photos": 3802,
-   "form_accuracy": 0.9708048395581274,
-   "top1": 0.5334034718569174,
-   "top3": 0.8022093634928985
+   "photos": 4006,
+   "form_accuracy": 0.9725411882176734,
+   "top1": 0.5309535696455318,
+   "top3": 0.8025461807289066
   },
   "polished": {
-   "photos": 824,
-   "form_accuracy": 0.7560679611650486,
-   "top1": 0.654126213592233,
-   "top3": 0.875
+   "photos": 825,
+   "form_accuracy": 0.7563636363636363,
+   "top1": 0.6545454545454545,
+   "top3": 0.8763636363636363
   },
   "tumbled": {
    "photos": 136,
    "form_accuracy": 0.4264705882352941,
    "top1": 0.5955882352941176,
-   "top3": 0.8823529411764706
+   "top3": 0.8897058823529411
   }
  },
  "per_class_recall": {
-  "min.azurite": 0.4807692307692308,
+  "min.azurite": 0.45871559633027525,
   "min.biotite": 0.5772357723577236,
-  "min.calcite": 0.3238095238095238,
-  "min.chrysocolla": 0.611764705882353,
-  "min.fluorite": 0.40707964601769914,
-  "min.gypsum": 0.34507042253521125,
-  "min.hematite": 0.13114754098360656,
-  "min.k-feldspar": 0.4011627906976744,
-  "min.labradorite": 0.6941176470588235,
-  "min.limonite": 0.3829787234042553,
-  "min.magnetite": 0.31666666666666665,
+  "min.calcite": 0.30952380952380953,
+  "min.chrysocolla": 0.6,
+  "min.fluorite": 0.417910447761194,
+  "min.gypsum": 0.4127906976744186,
+  "min.hematite": 0.17777777777777778,
+  "min.k-feldspar": 0.4619289340101523,
+  "min.labradorite": 0.6976744186046512,
+  "min.limonite": 0.3673469387755102,
+  "min.magnetite": 0.34814814814814815,
   "min.malachite": 0.86,
-  "min.muscovite": 0.6318681318681318,
-  "min.pyrite": 0.562874251497006,
-  "min.quartz": 0.61003861003861,
-  "rock.basalt": 0.645933014354067,
-  "rock.chert": 0.6683937823834197,
-  "rock.coal": 0.4098360655737705,
-  "rock.gneiss": 0.6779661016949152,
+  "min.muscovite": 0.6,
+  "min.pyrite": 0.6141304347826086,
+  "min.quartz": 0.6023166023166023,
+  "rock.basalt": 0.6411483253588517,
+  "rock.chert": 0.6632124352331606,
+  "rock.coal": 0.4453125,
+  "rock.gneiss": 0.679144385026738,
   "rock.granite": 0.78125,
-  "rock.limestone": 0.5872093023255814,
+  "rock.limestone": 0.561046511627907,
   "rock.marble": 0.4934640522875817,
-  "rock.obsidian": 0.5223880597014925,
-  "rock.petrified-wood": 0.5686274509803921,
-  "rock.pumice": 0.6231884057971014,
-  "rock.quartzite": 0.39487179487179486,
-  "rock.sandstone": 0.5388888888888889,
-  "rock.scoria": 0.5263157894736842,
-  "rock.slate": 0.44155844155844154
+  "rock.obsidian": 0.5507246376811594,
+  "rock.petrified-wood": 0.5,
+  "rock.pumice": 0.6376811594202898,
+  "rock.quartzite": 0.365,
+  "rock.sandstone": 0.53,
+  "rock.scoria": 0.525,
+  "rock.slate": 0.44871794871794873
  },
  "sweep": [
   {
@@ -71,9 +71,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.0,
    "min_specimens": 1,
-   "coverage": 0.28160436791264176,
-   "selective_accuracy": 0.8284862043251305,
-   "top1": 0.23330533389332214
+   "coverage": 0.2772297161264345,
+   "selective_accuracy": 0.8293391430646333,
+   "top1": 0.2299174552043487
   },
   {
    "ood_similarity": 0.45,
@@ -81,9 +81,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.0,
    "min_specimens": 2,
-   "coverage": 0.28139437211255774,
-   "selective_accuracy": 0.8283582089552238,
-   "top1": 0.23309533809323812
+   "coverage": 0.2770283873565533,
+   "selective_accuracy": 0.8292151162790697,
+   "top1": 0.22971612643446748
   },
   {
    "ood_similarity": 0.45,
@@ -91,9 +91,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.1,
    "min_specimens": 1,
-   "coverage": 0.28160436791264176,
-   "selective_accuracy": 0.8284862043251305,
-   "top1": 0.23330533389332214
+   "coverage": 0.2772297161264345,
+   "selective_accuracy": 0.8293391430646333,
+   "top1": 0.2299174552043487
   },
   {
    "ood_similarity": 0.45,
@@ -101,9 +101,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.1,
    "min_specimens": 2,
-   "coverage": 0.28139437211255774,
-   "selective_accuracy": 0.8283582089552238,
-   "top1": 0.23309533809323812
+   "coverage": 0.2770283873565533,
+   "selective_accuracy": 0.8292151162790697,
+   "top1": 0.22971612643446748
   },
   {
    "ood_similarity": 0.45,
@@ -111,9 +111,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.2,
    "min_specimens": 1,
-   "coverage": 0.28097438051238977,
-   "selective_accuracy": 0.8288490284005979,
-   "top1": 0.23288534229315414
+   "coverage": 0.27662572981679084,
+   "selective_accuracy": 0.8296943231441049,
+   "top1": 0.22951479766458627
   },
   {
    "ood_similarity": 0.45,
@@ -121,9 +121,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.2,
    "min_specimens": 2,
-   "coverage": 0.28076438471230575,
-   "selective_accuracy": 0.8287210172026926,
-   "top1": 0.23267534649307015
+   "coverage": 0.27642440104690963,
+   "selective_accuracy": 0.8295702840495266,
+   "top1": 0.22931346889470505
   },
   {
    "ood_similarity": 0.45,
@@ -131,9 +131,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.3,
    "min_specimens": 1,
-   "coverage": 0.2771944561108778,
-   "selective_accuracy": 0.831060606060606,
-   "top1": 0.23036539269214615
+   "coverage": 0.2725991544191665,
+   "selective_accuracy": 0.8308714918759232,
+   "top1": 0.22649486611636802
   },
   {
    "ood_similarity": 0.45,
@@ -141,9 +141,9 @@
    "accept_probability": 0.5,
    "min_margin": 0.3,
    "min_specimens": 2,
-   "coverage": 0.27698446031079377,
-   "selective_accuracy": 0.8309325246398787,
-   "top1": 0.23015539689206216
+   "coverage": 0.2723978256492853,
+   "selective_accuracy": 0.8307464892830746,
+   "top1": 0.2262935373464868
   },
   {
    "ood_similarity": 0.45,
@@ -151,9 +151,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.0,
    "min_specimens": 1,
-   "coverage": 0.1877362452750945,
-   "selective_accuracy": 0.8646532438478747,
-   "top1": 0.1623267534649307
+   "coverage": 0.18280652305214415,
+   "selective_accuracy": 0.8678414096916299,
+   "top1": 0.15864707066639822
   },
   {
    "ood_similarity": 0.45,
@@ -161,9 +161,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.0,
    "min_specimens": 2,
-   "coverage": 0.1875262494750105,
-   "selective_accuracy": 0.864501679731243,
-   "top1": 0.1621167576648467
+   "coverage": 0.18260519428226293,
+   "selective_accuracy": 0.8676957001102535,
+   "top1": 0.158445741896517
   },
   {
    "ood_similarity": 0.45,
@@ -171,9 +171,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.1,
    "min_specimens": 1,
-   "coverage": 0.1877362452750945,
-   "selective_accuracy": 0.8646532438478747,
-   "top1": 0.1623267534649307
+   "coverage": 0.18280652305214415,
+   "selective_accuracy": 0.8678414096916299,
+   "top1": 0.15864707066639822
   },
   {
    "ood_similarity": 0.45,
@@ -181,9 +181,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.1,
    "min_specimens": 2,
-   "coverage": 0.1875262494750105,
-   "selective_accuracy": 0.864501679731243,
-   "top1": 0.1621167576648467
+   "coverage": 0.18260519428226293,
+   "selective_accuracy": 0.8676957001102535,
+   "top1": 0.158445741896517
   },
   {
    "ood_similarity": 0.45,
@@ -191,9 +191,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.2,
    "min_specimens": 1,
-   "coverage": 0.1877362452750945,
-   "selective_accuracy": 0.8646532438478747,
-   "top1": 0.1623267534649307
+   "coverage": 0.18280652305214415,
+   "selective_accuracy": 0.8678414096916299,
+   "top1": 0.15864707066639822
   },
   {
    "ood_similarity": 0.45,
@@ -201,9 +201,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.2,
    "min_specimens": 2,
-   "coverage": 0.1875262494750105,
-   "selective_accuracy": 0.864501679731243,
-   "top1": 0.1621167576648467
+   "coverage": 0.18260519428226293,
+   "selective_accuracy": 0.8676957001102535,
+   "top1": 0.158445741896517
   },
   {
    "ood_similarity": 0.45,
@@ -211,9 +211,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.3,
    "min_specimens": 1,
-   "coverage": 0.1877362452750945,
-   "selective_accuracy": 0.8646532438478747,
-   "top1": 0.1623267534649307
+   "coverage": 0.18280652305214415,
+   "selective_accuracy": 0.8678414096916299,
+   "top1": 0.15864707066639822
   },
   {
    "ood_similarity": 0.45,
@@ -221,9 +221,9 @@
    "accept_probability": 0.6,
    "min_margin": 0.3,
    "min_specimens": 2,
-   "coverage": 0.1875262494750105,
-   "selective_accuracy": 0.864501679731243,
-   "top1": 0.1621167576648467
+   "coverage": 0.18260519428226293,
+   "selective_accuracy": 0.8676957001102535,
+   "top1": 0.158445741896517
   },
   {
    "ood_similarity": 0.45,
@@ -231,9 +231,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.0,
    "min_specimens": 1,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -241,9 +241,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.0,
    "min_specimens": 2,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -251,9 +251,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.1,
    "min_specimens": 1,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -261,9 +261,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.1,
    "min_specimens": 2,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -271,9 +271,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.2,
    "min_specimens": 1,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -281,9 +281,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.2,
    "min_specimens": 2,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -291,9 +291,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.3,
    "min_specimens": 1,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -301,9 +301,9 @@
    "accept_probability": 0.7,
    "min_margin": 0.3,
    "min_specimens": 2,
-   "coverage": 0.11927761444771104,
-   "selective_accuracy": 0.9084507042253521,
-   "top1": 0.10835783284334313
+   "coverage": 0.11294543990336219,
+   "selective_accuracy": 0.9073083778966132,
+   "top1": 0.10247634386953895
   },
   {
    "ood_similarity": 0.45,
@@ -311,9 +311,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.0,
    "min_specimens": 1,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -321,9 +321,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.0,
    "min_specimens": 2,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -331,9 +331,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.1,
    "min_specimens": 1,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -341,9 +341,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.1,
    "min_specimens": 2,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -351,9 +351,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.2,
    "min_specimens": 1,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -361,9 +361,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.2,
    "min_specimens": 2,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -371,9 +371,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.3,
    "min_specimens": 1,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   },
   {
    "ood_similarity": 0.45,
@@ -381,9 +381,9 @@
    "accept_probability": 0.8,
    "min_margin": 0.3,
    "min_specimens": 2,
-   "coverage": 0.05375892482150357,
-   "selective_accuracy": 0.94140625,
-   "top1": 0.050608987820243596
+   "coverage": 0.05113750754982887,
+   "selective_accuracy": 0.9448818897637795,
+   "top1": 0.048318904771491845
   }
  ]
 }

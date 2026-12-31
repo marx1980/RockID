@@ -14,11 +14,11 @@
   "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X729"
  },
  "min.calcite": {
-  "file": "min.calcite-02f09f71.jpg",
-  "id": "eu:/11624/TESTXGITXTAMGXGITXESTONIAXG57X35",
-  "by": "The Estonian Museum of Natural History",
-  "license": "CC BY-SA 4.0",
-  "url": "https://www.europeana.eu/item/11624/TESTXGITXTAMGXGITXESTONIAXG57X35"
+  "file": "min.calcite-1168d851.jpg",
+  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX757X1622",
+  "by": "Department of Geology, TalTech",
+  "license": "CC BY 4.0",
+  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX757X1622"
  },
  "min.chrysocolla": {
   "file": "min.chrysocolla-2805758e.jpg",
@@ -98,11 +98,11 @@
   "url": "http://n2t.net/ark:/65665/3a45dbda1-13a1-4b93-a051-9068a22e3d11"
  },
  "min.quartz": {
-  "file": "min.quartz-2caf0bc5.jpg",
-  "id": "si:nmnheducation_10017335:ark:/65665/m3e838e379217442e68e9aa00134143318",
-  "by": "Smithsonian NMNH Education and Outreach",
-  "license": "CC0",
-  "url": "http://n2t.net/ark:/65665/3ff4bb425-9bd2-44cc-a0d8-77e028fcecc0"
+  "file": "min.quartz-9ce30ec7.jpg",
+  "id": "commons:10456833",
+  "by": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Quartz-pb64d.jpg"
  },
  "rock.basalt": {
   "file": "rock.basalt-f7b2a25c.jpg",

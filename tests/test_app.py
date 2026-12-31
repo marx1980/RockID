@@ -32,6 +32,15 @@ def test_only_photos_of_released_types_go_into_the_model(tmp_path):
     (tmp_path / "in.csv").write_text("asset_id,taxon_id\na,min.quartz\nb,min.topaz\nc,min.labradorite\n")
     assert released(tmp_path / "in.csv", tmp_path / "out.csv") == 2
     assert [r["asset_id"] for r in csv.DictReader((tmp_path / "out.csv").open())] == ["a", "c"]
+    (tmp_path / "held_back.csv").write_text("asset_id,taxon_id,reason\na,min.quartz,type has 200 photos\n")
+    assert released(tmp_path / "in.csv", tmp_path / "out.csv", tmp_path / "held_back.csv") == 1
+
+
+def test_held_back_photos_are_reviewed_ones_outside_the_model():
+    rows = lambda name: {r["asset_id"]: r["taxon_id"] for r in csv.DictReader((ROOT / "data_manifests" / name).open(encoding="utf-8"))}
+    held, known = rows("held_back.csv"), rows("reference/reference.csv")
+    assert held and held.items() <= known.items()
+    assert not set(held) & {i["id"] for i in json.loads((ROOT / "app/model/reference.json").read_text())["items"]}
 
 
 def test_app_can_name_every_taxon_of_the_reference_set():
