@@ -213,3 +213,9 @@ Reason: v13 did worse on real phone photos than the app without it (25% right fi
 - Common types get a mild lead (`common` in features.csv, Claude's judgement). A photo of a pale coarse rock is far more often granite than rare pegmatite. Accepted cost: about 1 point on museum and web photos, where all types are equally frequent.
 - The classifier counts less than before (weight 0.5 instead of 0.7), and "No match" needs a share of 75% "other" instead of 65%. Accepted cost: unknown rocks get "No match" in 7 to 20% of cases instead of 20 to 28%, the rest a name marked "Unsure"; in return stones the app does know hardly ever get "No match" on phone photos (1 of 184 instead of 22).
 - Rejected: taking the classifier out again. It gains 5 to 11 points on every set but the phone photos.
+
+## 2026-12-31 New museum photos only for types that have few (Marko chose the sources)
+Marko asked for more photos and chose the Smithsonian's teaching collection and GeoDIL. 937 of 1,589 photos looked at are in the reference set. Of the 441 photos of live types the app gets the 205 of types that had fewer than 200, see results/teaching_photos/RESULT.md.
+- All 441 scored no better in total and made the library larger. The other 236 are listed in `held_back.csv`, so that nobody reviews them again and they can be taken when needed.
+- Accepted cost: 3 points in the first three on one outside set (400 Chinese rock photos), against 7 to 20 points for hematite and K-feldspar on museum and web photos. Phone photos do not change.
+- Gypsum and hematite keep their example photos (`photo_choices.csv`): the most typical new ones are a blue-grey crystal and a rainbow-coloured one.

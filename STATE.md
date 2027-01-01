@@ -205,8 +205,13 @@ H-02: enable Pages, create the token, review at least one taxon on the phone. Th
 ## Trained classifier (2026-12-26, results/classifier/RESULT.md)
 - `app/model/classifier.json` weighs in after the photo match and before the colours (`Classifier`, `blend` in `app/model/core.mjs`, mirrored in `services/identifier/classifier.py`). build-model trains it (`services/model/classifier.py`, needs requirements-train.txt) and then calibrates with the photo's own collection left out.
 - It has one class for "other" types. `max_other` in config.json is the share of it above which the answer is "No match"; `ood_similarity` is the similarity below which it is too. There is no `no_match` any more.
-- `data_manifests/private/views.i8/.json`: vectors of 23,177 further views to train on: the stone alone (`stone`), stones put on photos of ground (`ground`), and whole photos of types that are not live (`whole`). When a type goes live its stone and ground views count for it and its whole photos are skipped, since the library has them; `KIND_OF` lists kinds of a live type that are not "other". Make the views with `tools/views/`, then the file with the `views` command.
+- `data_manifests/private/views.i8/.json`: vectors of 24,372 further views to train on: the stone alone (`stone`), stones put on photos of ground (`ground`), and whole photos of types that are not live (`whole`). When a type goes live its stone and ground views count for it and its whole photos are skipped, since the library has them; `KIND_OF` lists kinds of a live type that are not "other". Make the views with `tools/views/`, then the file with the `views` command.
 - `common` in features.csv (1 to 5) gives common types a mild lead. A new type needs a value.
 - Right on library photos is not right on a phone: test a change on real phone photos and on stones put on ground too (results/classifier/RESULT.md).
 - It must hold exactly the types of the library (tests/test_classifier.py), so a release of a type needs a new training. Only Marko's approval of 2026-12-26 allows training on the CC BY, CC BY-SA and uploaded photos, for this classifier alone (DECISIONS.md).
 - Model v13 = the vectors and colours of v12 with the classifier; v14 = the same library, the classifier trained on the views too. compare-model still scores without it.
+
+## Teaching collection and GeoDIL photos (2026-12-31, results/teaching_photos/RESULT.md)
+- `reference.csv` has 8,359 rows: 937 new ones, all CC0, of the Smithsonian's teaching collection (`Smithsonian NMNH Education and Outreach`), GeoDIL and four shale photos.
+- `data_manifests/held_back.csv` lists reviewed photos of live types that stay out of the app's model; `services/model/released.py` skips them. Take a photo off the list and build the model to use it.
+- Model v15 = v14 with 205 more photos (4,967 in all). The library was put together from vectors measured before, not by a build-model run.

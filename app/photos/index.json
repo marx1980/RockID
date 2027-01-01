@@ -63,11 +63,11 @@
   "url": "https://commons.wikimedia.org/wiki/File:Anorthosite_with_labradorite_(Wiborg_Batholith,_1633_Ma;_Kymi_Province,_Finland)_5.jpg"
  },
  "min.limonite": {
-  "file": "min.limonite-988808e2.jpg",
-  "id": "commons:162609866",
-  "by": "Jan Czeczotka",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Hinsdalit,_Limonit_-_Grube_Sch%C3%B6ne_Aussicht,_Dernbach,_Westerwald_-_70,0_g.jpg"
+  "file": "min.limonite-55d12df8.jpg",
+  "id": "commons:163482865",
+  "by": "Darla Sondrol",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bog_iron_(GeoDIL_number_-_1324).jpg"
  },
  "min.magnetite": {
   "file": "min.magnetite-43868fd0.jpg",
@@ -91,11 +91,11 @@
   "url": "https://commons.wikimedia.org/wiki/File:Estonian_Museum_of_Natural_History_Specimen_No_202380_photo_(g27_g27-743_1_jpg).jpg"
  },
  "min.pyrite": {
-  "file": "min.pyrite-8abd1155.jpg",
-  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX364X433",
-  "by": "Department of Geology, TalTech",
-  "license": "CC BY 4.0",
-  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX364X433"
+  "file": "min.pyrite-69bac5f9.jpg",
+  "id": "si:nmnheducation_10018520:ark:/65665/m3e1eddd0df16a46038dea53cf1f44fea5",
+  "by": "Smithsonian NMNH Education and Outreach",
+  "license": "CC0",
+  "url": "http://n2t.net/ark:/65665/3a45dbda1-13a1-4b93-a051-9068a22e3d11"
  },
  "min.quartz": {
   "file": "min.quartz-9ce30ec7.jpg",
@@ -182,11 +182,11 @@
   "url": "https://commons.wikimedia.org/wiki/File:Sioux_Quartzite_(Paleoproterozoic,_1.65_to_1.70_Ga;_Transcontinental_Arch,_USA)_18.jpg"
  },
  "rock.sandstone": {
-  "file": "rock.sandstone-348cf0a5.jpg",
-  "id": "eu:/11624/TESTXGITXTALTECHXGITXESTONIAX329X48",
-  "by": "Department of Geology, TalTech",
-  "license": "CC BY 4.0",
-  "url": "https://www.europeana.eu/item/11624/TESTXGITXTALTECHXGITXESTONIAX329X48"
+  "file": "rock.sandstone-33c5338d.jpg",
+  "id": "si:nmnheducation_10024859:ark:/65665/m37083cfa97640473d8be4bd0b4e0a9687",
+  "by": "Smithsonian NMNH Education and Outreach",
+  "license": "CC0",
+  "url": "http://n2t.net/ark:/65665/3a14e9bee-483d-4f2a-aaac-54d529a21ac4"
  },
  "rock.scoria": {
   "file": "rock.scoria-f22691f4.jpg",

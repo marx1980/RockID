@@ -12,7 +12,7 @@
  "calibrated_on": "reference leave-one-collection-out",
  "target_selective_accuracy": 0.8,
  "met_target": true,
- "reference_photos": 4762,
+ "reference_photos": 4967,
  "date": "2026-12-31",
  "form": {
   "min_form_p": 0.6,
