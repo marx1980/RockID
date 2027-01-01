@@ -190,10 +190,10 @@ export function identify(index, q, k = 50, formCfg = {}, vote = null) {
 // ---------- classifier ----------
 // Trained on the library's vectors (services/model/classifier.py). The last class, "other", stands for all types that the app does not name.
 export class Classifier {
-  constructor({ dim, types, weights }) {
+  constructor({ dim, types, weights, common = [] }) {
     const b = atob(weights), bytes = new Uint8Array(b.length);
     for (let i = 0; i < b.length; i++) bytes[i] = b.charCodeAt(i);
-    this.dim = dim; this.types = types; this.w = new Float32Array(bytes.buffer);
+    this.dim = dim; this.types = types; this.common = new Map(types.map((t, i) => [t, common[i]])); this.w = new Float32Array(bytes.buffer);
     if (this.w.length !== (types.length + 1) * (dim + 1)) throw new Error("classifier weights and types do not match");
   }
   // The share of each type among the types, and the share of "other" among all.
@@ -204,13 +204,14 @@ export class Classifier {
   }
 }
 
-export const BLEND_DEFAULTS = { weight: 0.7, floor: 0.003 };
+export const BLEND_DEFAULTS = { weight: 0.5, floor: 0.003, common: 0.2 };
 
 // Photo search and classifier together, for every type the classifier knows. How similar the nearest photo is
 // says something about the photo, not about one type, so each candidate carries the best similarity of all.
-export function blend(cands, shares, cfg = {}) {
-  const { weight, floor } = { ...BLEND_DEFAULTS, ...cfg }, found = new Map(cands.map(c => [c.taxon, c])), bestSimilarity = Math.max(0, ...cands.map(c => c.bestSimilarity));
-  const all = [...shares].map(([taxon, s]) => { const c = found.get(taxon) || { taxon, p: 0, specimens: [] }; return { ...c, bestSimilarity, p: Math.exp(weight * Math.log(s + floor) + (1 - weight) * Math.log(c.p + floor)) }; });
+// `common`: how often people meet the type, 1 to 5, each step five times as often; it counts with the power of the setting.
+export function blend(cands, shares, cfg = {}, common = new Map()) {
+  const { weight, floor, common: power } = { ...BLEND_DEFAULTS, ...cfg }, found = new Map(cands.map(c => [c.taxon, c])), bestSimilarity = Math.max(0, ...cands.map(c => c.bestSimilarity));
+  const all = [...shares].map(([taxon, s]) => { const c = found.get(taxon) || { taxon, p: 0, specimens: [] }; return { ...c, bestSimilarity, p: Math.exp(weight * Math.log(s + floor) + (1 - weight) * Math.log(c.p + floor) + power * Math.log(5) * ((common.get(taxon) ?? 3) - 3)) }; });
   const total = all.reduce((a, c) => a + c.p, 0);
   return all.map(c => ({ ...c, p: c.p / total })).sort((a, b) => b.p - a.p);
 }
